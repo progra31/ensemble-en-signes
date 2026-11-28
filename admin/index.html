@@ -76,8 +76,8 @@ const PAL=[['🔠','Heading','<h2>Your heading</h2>'],['📝','Text','<p>Write y
 ['▶','YouTube',()=>{const u=prompt('YouTube video URL'),m=u&&u.match(/(?:v=|youtu\.be\/|embed\/)([\w-]{11})/);return m?`<iframe src="https://www.youtube.com/embed/${m[1]}" width="560" height="315" style="max-width:100%;border:0" allowfullscreen></iframe>`:null}],
 ['&lt;/&gt;','Embed code',()=>prompt('Paste HTML / embed code (map, form, widget…)')]];
 $('pal').insertAdjacentHTML('beforeend',PAL.map((p,i)=>`<button draggable="true" data-i="${i}" title="Click to add, or drag onto the page">${p[0]} ${p[1]}</button>`).join(''));
-$('pal').ondragstart=e=>{if(e.target.dataset.i)e.dataTransfer.setData('text/x-add',e.target.dataset.i)};
-$('pal').onclick=e=>{const i=e.target.dataset.i;if(i==null||!doc)return;const n=mk(PAL[i][2]);if(!n)return;snap();sel?sel.after(n):doc.body.append(n);pick(n);n.scrollIntoView({block:'center'})};
+$('pal').ondragstart=e=>{moving=null;if(e.target.dataset.i)e.dataTransfer.setData('text/x-add',e.target.dataset.i)};
+$('pal').onclick=e=>{const i=e.target.dataset.i;if(i==null||!doc)return;const n=mk(PAL[i][2]);if(!n)return;snap();sel&&sel.isConnected?sel.after(n):doc.body.append(n);pick(n);n.scrollIntoView({block:'center'})};
 function mk(x){const h=typeof x=='function'?x():x;if(!h)return null;const t=doc.createElement('template');t.innerHTML=h.trim();return t.content.firstElementChild}
 
 /* ---- login / GitHub ---- */
@@ -123,7 +123,7 @@ function ser(){
 }
 async function save(){
  if(!path)return;const msg=$('msg').value||'Update via site editor';$('save').disabled=true;st('Saving…');
- try{for(const p in pend)await put(p,pend[p],msg+' (image)');
+ try{const used=[...doc.querySelectorAll('img[data-pend]')].map(i=>i.dataset.pend);for(const p in pend)if(used.includes(p))await put(p,pend[p],msg+' (image)');
   sha=await put(path,b64(ser()),msg,sha);pend={};dirty=false;st('Saved ✓ — the live site updates in a minute or two');
  }catch(e){st('Error: '+e.message)}
  $('save').disabled=false;
@@ -145,7 +145,7 @@ function key(e){
  else if(c&&k=='z'&&!ty){e.preventDefault();e.shiftKey?rd():ud()}
  else if(c&&k=='y'&&!ty){e.preventDefault();rd()}
  else if(c&&k=='d'&&!ty&&sel){e.preventDefault();struct('dup')}
- else if(e.key=='Delete'&&!ty&&sel)struct('del');
+ else if((e.key=='Delete'||e.key=='Backspace')&&!ty&&sel)struct('del');
  else if(e.key=='Escape'){$('cm').hidden=true;doc.activeElement&&doc.activeElement.blur&&doc.activeElement.blur();pick(null)}
 }
 document.addEventListener('keydown',key);
@@ -164,7 +164,7 @@ $('fr').onload=()=>{
  D.addEventListener('drop',e=>{
   e.preventDefault();const t=e.target,aft=t.getAttribute('data-drop')=='after';clr();
   const ai=e.dataTransfer.getData('text/x-add');let n;
-  if(ai!=='')n=mk(PAL[ai][2]);else if(moving&&!moving.contains(t))n=moving;
+  if(ai!=='')n=mk(PAL[ai][2]);else if(e.dataTransfer.getData('text/plain')=='m'&&moving&&moving.isConnected&&!moving.contains(t))n=moving;
   if(!n)return;snap();
   if(t===D.body||t===D.documentElement)D.body.append(n);else aft?t.after(n):t.before(n);
   moving=null;pick(n);
@@ -184,6 +184,7 @@ function fld(p,k,o){
 }
 const attr=(a,l,v)=>`<label><span>${l}</span><input type="text" data-a="${a}" value="${esc(v)}"></label>`;
 function pick(el){
+ moving=null;
  if(doc)doc.querySelectorAll('[data-sel]').forEach(x=>{x.removeAttribute('data-sel');x.removeAttribute('draggable')});
  const P=$('el');
  if(!el||!doc||el===doc.body||el===doc.documentElement){sel=null;P.innerHTML='<p class="h">👆 Click any element on the page to edit it.<br>Double-click text to type.<br>Add new blocks from the left (click or drag).<br>Press <b>? Help</b> for all tips.</p>';return}
