@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Site Editor</title>
+<style>
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;font:13px system-ui,sans-serif;display:grid;grid-template:46px 1fr/150px 1fr 310px;height:100vh;color:#111;background:#e5e7eb}
+header{grid-column:1/4;background:#1e1b4b;color:#fff;display:flex;gap:6px;align-items:center;padding:0 10px;overflow-x:auto;white-space:nowrap}
+input,select,button,textarea{font:inherit;padding:4px 7px;border-radius:6px;border:1px solid #cbd5e1;min-width:0}
+button{cursor:pointer;background:#fff;color:#111}button:hover{background:#ede9fe}button:disabled{opacity:.35;cursor:default}
+button.p{background:#7c3aed;color:#fff;border-color:#7c3aed}
+#st{margin-left:auto;font-size:12px;opacity:.9}#msg{width:170px}
+#pal{background:#fff;padding:8px;overflow:auto;border-right:1px solid #ddd}
+#pal h4{margin:4px 0 8px}#pal button{display:block;width:100%;text-align:left;margin-bottom:5px;cursor:grab}
+#cv{display:flex;justify-content:center;overflow:auto}#fr{height:100%;width:100%;border:0;background:#fff;transition:width .2s}
+aside{background:#fff;padding:10px;overflow:auto;border-left:1px solid #ddd}
+.h{color:#555;line-height:1.5}.bc{font-size:12px;margin-bottom:8px}.bc a{cursor:pointer;color:#7c3aed}
+.row{display:flex;gap:4px;flex-wrap:wrap;margin-bottom:8px}
+details{border-top:1px solid #eee;padding:2px 0}summary{cursor:pointer;font-weight:600;padding:6px 0}
+aside label{display:grid;grid-template-columns:92px 1fr 22px;gap:4px;align-items:center;margin:3px 0;font-size:12px}
+label span{text-transform:capitalize}.x{padding:1px 0;color:#888}aside textarea{width:100%;height:80px;font:11px monospace}
+#login{position:fixed;inset:0;background:linear-gradient(135deg,#4c1d95,#be185d);display:grid;place-items:center;z-index:9}
+#lf{background:#fff;padding:26px;border-radius:14px;width:min(420px,92vw);display:grid;gap:10px}
+#lf h2{margin:0}#lf label{display:grid;gap:3px;font-weight:600}#lf .two{display:grid;gap:8px}#lf .ck{display:flex;gap:6px;font-weight:400}
+#lf button{padding:10px;font-size:15px}#err{color:#b91c1c;min-height:1em}#lf small{color:#555;line-height:1.4}
+</style></head><body>
+<div id="login"><form id="lf"><h2>✏️ Site Editor</h2>
+<div>Enter your GitHub token to edit your site visually. Every save is committed to your repository.</div>
+<label>GitHub token<input id="tok" type="password" autocomplete="current-password" required></label>
+<label>Repository<input id="repo" value="progra31/ensemble-en-signes"></label>
+<div class="two"><label>Branch<input id="br" value="main"></label><label>Live site URL (for images &amp; CSS)<input id="base" value="https://progra31.github.io/ensemble-en-signes/"></label></div>
+<label class="ck"><input type="checkbox" id="rem" checked> Remember on this browser</label>
+<button class="p">Connect</button><div id="err"></div>
+<small>Create a token: GitHub → Settings → Developer settings → Fine-grained tokens → select only this repo → Permission “Contents: Read and write”.</small></form></div>
+<header><b>✏️ Site Editor</b><select id="files"></select>
+<button data-w="100%" title="Desktop view">🖥</button><button data-w="820px" title="Tablet view">▭</button><button data-w="390px" title="Phone view">📱</button>
+<button id="undo" title="Undo (Ctrl+Z)">↶</button><button id="redo" title="Redo (Ctrl+Y)">↷</button><button id="prev">👁 Preview</button><button id="help">? Help</button>
+<span id="st"></span><input id="msg" value="Update via site editor" title="Commit message"><button id="save" class="p">💾 Save to GitHub</button><button id="out" title="Log out &amp; forget token">⏻</button></header>
+<nav id="pal"><h4>Add elements</h4></nav>
+<main id="cv"><iframe id="fr" sandbox="allow-same-origin" title="page"></iframe></main>
+<aside><div id="el"></div><div id="pg"></div></aside>
+<script>
+const $=id=>document.getElementById(id),esc=s=>String(s??'').replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');
+let cfg={},doc,sel,BC=[],undo=[],redo=[],pend={},path='',sha='',dirty=false,moving=null,prev=false,pen=false;
+const st=t=>$('st').textContent=t,CS=e=>doc.defaultView.getComputedStyle(e);
+const hex=c=>{const m=(c||'').match(/[\d.]+/g);return m&&m.length>=3&&m[3]!=='0'?'#'+m.slice(0,3).map(n=>(+n|0).toString(16).padStart(2,'0')).join(''):'#ffffff'};
+const b64=s=>{const u=new TextEncoder().encode(s);let r='';for(let i=0;i<u.length;i+=8192)r+=String.fromCharCode(...u.subarray(i,i+8192));return btoa(r)};
+const unb64=s=>new TextDecoder().decode(Uint8Array.from(atob(s.replace(/\n/g,'')),c=>c.charCodeAt(0)));
+const api=(p,o={})=>fetch('https://api.github.com/repos/'+cfg.repo+p,{...o,headers:{Authorization:'Bearer '+cfg.tok,Accept:'application/vnd.github+json','Content-Type':'application/json'}});
+const cp=p=>'/contents/'+p.split('/').map(encodeURIComponent).join('/');
+const A=['data-hov','data-sel','data-drop','contenteditable','draggable'];
+const clean=r=>r.querySelectorAll(A.map(a=>`[${a}]`).join()).forEach(x=>A.forEach(a=>x.removeAttribute(a)));
+const FONTS='Inherit=inherit|Arial|Georgia|Verdana|Trebuchet MS|Times New Roman|Courier New|Impact|Comic Sans MS|Segoe UI|system-ui';
+const opts=(o,v)=>o.split('|').map(x=>{const j=x.indexOf('='),a=j<0?x:x.slice(0,j),b=j<0?x:x.slice(j+1);return `<option value="${esc(b)}"${v==b?' selected':''}>${a}</option>`}).join('');
+const SEC=[
+['Text',[['font-family','s',FONTS],['font-size','t'],['font-weight','s','Normal=normal|Light=300|Medium=500|Semi-bold=600|Bold=bold|Black=900'],['font-style','s','Normal=normal|Italic=italic'],['color','c'],['text-align','s','Left=left|Center=center|Right=right|Justify=justify'],['line-height','t'],['letter-spacing','t'],['text-decoration','s','None=none|Underline=underline|Strikethrough=line-through'],['text-transform','s','None=none|UPPERCASE=uppercase|lowercase=lowercase|Capitalize=capitalize']]],
+['Background & border',[['background-color','c'],['background-image','t'],['border','t'],['border-radius','t'],['box-shadow','s','None=none|Soft=0 2px 8px rgba(0,0,0,.2)|Strong=0 10px 30px rgba(0,0,0,.35)'],['opacity','t']]],
+['Size & spacing',[['width','t'],['height','t'],['min-height','t'],['max-width','t'],['padding','t'],['margin','t'],['overflow','s','Visible=visible|Hidden=hidden|Scroll=auto']]],
+['Layout',[['display','s','Block=block|Inline=inline|Inline-block=inline-block|Flex=flex|Grid=grid|Hide=none'],['flex-direction','s','Row=row|Column=column'],['flex-wrap','s','No wrap=nowrap|Wrap=wrap'],['justify-content','s','Start=flex-start|Center=center|End=flex-end|Space between=space-between|Space around=space-around'],['align-items','s','Start=flex-start|Center=center|End=flex-end|Stretch=stretch'],['gap','t'],['grid-template-columns','t'],['position','s','Static=static|Relative=relative|Absolute=absolute|Sticky=sticky|Fixed=fixed'],['z-index','t']]]];
+const IMG='data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="600" height="360"><rect width="100%" height="100%" fill="#ddd6fe"/><text x="50%" y="50%" text-anchor="middle" font-size="26" fill="#6d28d9" font-family="sans-serif">Select me, then upload an image</text></svg>');
+const TD='style="border:1px solid #ccc;padding:8px"';
+const PAL=[['🔠','Heading','<h2>Your heading</h2>'],['📝','Text','<p>Write your text here.</p>'],
+['🔘','Button','<a href="#" style="display:inline-block;padding:12px 24px;background:#7c3aed;color:#fff;border-radius:8px;text-decoration:none">Button</a>'],
+['🖼','Image',`<img src="${IMG}" alt="" style="max-width:100%">`],
+['▭','Section','<section style="padding:48px 24px;background:#f5f3ff"><h2>Section title</h2><p>Section text.</p></section>'],
+['◫','2 columns','<div style="display:flex;gap:16px;flex-wrap:wrap"><div style="flex:1;min-width:200px;padding:12px"><p>Column 1</p></div><div style="flex:1;min-width:200px;padding:12px"><p>Column 2</p></div></div>'],
+['☰','List','<ul><li>Item 1</li><li>Item 2</li><li>Item 3</li></ul>'],
+['❝','Quote','<blockquote style="border-left:4px solid #7c3aed;margin:16px 0;padding:8px 16px">A nice quote.</blockquote>'],
+['⬚','Table',`<table style="border-collapse:collapse;width:100%"><tr><th ${TD}>Title</th><th ${TD}>Title</th></tr><tr><td ${TD}>Cell</td><td ${TD}>Cell</td></tr></table>`],
+['➖','Divider','<hr>'],['↕','Spacer','<div style="height:40px"></div>'],
+['▶','YouTube',()=>{const u=prompt('YouTube video URL'),m=u&&u.match(/(?:v=|youtu\.be\/|embed\/)([\w-]{11})/);return m?`<iframe src="https://www.youtube.com/embed/${m[1]}" width="560" height="315" style="max-width:100%;border:0" allowfullscreen></iframe>`:null}],
+['&lt;/&gt;','Embed code',()=>prompt('Paste HTML / embed code (map, form, widget…)')]];
+$('pal').insertAdjacentHTML('beforeend',PAL.map((p,i)=>`<button draggable="true" data-i="${i}" title="Click to add, or drag onto the page">${p[0]} ${p[1]}</button>`).join(''));
+$('pal').ondragstart=e=>{if(e.target.dataset.i)e.dataTransfer.setData('text/x-add',e.target.dataset.i)};
+$('pal').onclick=e=>{const i=e.target.dataset.i;if(i==null||!doc)return;const n=mk(PAL[i][2]);if(!n)return;snap();sel?sel.after(n):doc.body.append(n);pick(n);n.scrollIntoView({block:'center'})};
+function mk(x){const h=typeof x=='function'?x():x;if(!h)return null;const t=doc.createElement('template');t.innerHTML=h.trim();return t.content.firstElementChild}
+
+/* ---- login / GitHub ---- */
+const saved=JSON.parse(localStorage.getItem('ed')||sessionStorage.getItem('ed')||'null');
+if(saved){for(const k in saved)if($(k))$(k).value=saved[k];if(saved.tok)connect()}
+$('lf').onsubmit=e=>{e.preventDefault();connect()};
+$('out').onclick=()=>{if(dirty&&!confirm('Unsaved changes will be lost. Log out?'))return;localStorage.removeItem('ed');sessionStorage.removeItem('ed');dirty=false;location.reload()};
+async function connect(){
+ cfg={tok:$('tok').value.trim(),repo:$('repo').value.trim(),br:$('br').value.trim()||'main',base:$('base').value.trim()};
+ if(cfg.base&&!cfg.base.endsWith('/'))cfg.base+='/';
+ $('err').textContent='Connecting…';
+ try{
+  const r=await api('/git/trees/'+encodeURIComponent(cfg.br)+'?recursive=1');
+  if(!r.ok)throw new Error(r.status==401?'Invalid or expired token.':r.status==404?'Repository or branch not found (private repo? the token needs access to it).':'GitHub error '+r.status);
+  const files=(await r.json()).tree.filter(f=>/\.html?$/i.test(f.path)).map(f=>f.path);
+  const on=$('rem').checked,s=JSON.stringify({tok:cfg.tok,repo:cfg.repo,br:cfg.br,base:cfg.base});
+  (on?localStorage:sessionStorage).setItem('ed',s);(on?sessionStorage:localStorage).removeItem('ed');
+  $('login').hidden=true;$('files').innerHTML=files.map(f=>`<option>${esc(f)}</option>`).join('');
+  files.length?openFile(files.includes('index.html')?'index.html':files[0]):st('No HTML file found in this repo');
+ }catch(e){$('login').hidden=false;$('err').textContent=e.message}
+}
+$('files').onchange=()=>{if(dirty&&!confirm('Discard unsaved changes?')){$('files').value=path;return}openFile($('files').value)};
+async function openFile(p){
+ st('Loading…');const r=await api(cp(p)+'?ref='+encodeURIComponent(cfg.br));if(!r.ok)return st('Error '+r.status);
+ const j=await r.json();let h=unb64(j.content);
+ path=p;sha=j.sha;undo=[];redo=[];pend={};dirty=false;$('files').value=p;
+ const dir=p.includes('/')?p.slice(0,p.lastIndexOf('/')+1):'';
+ const inj=(cfg.base?`<base data-admin href="${esc(cfg.base+dir)}">`:'')+'<style data-admin>[data-hov]{outline:2px dashed #7c3aed!important;cursor:pointer}[data-sel]{outline:3px solid #db2777!important}[contenteditable]{outline:3px solid #2563eb!important;cursor:text}[data-drop=before]{box-shadow:0 -4px 0 #db2777!important}[data-drop=after]{box-shadow:0 4px 0 #db2777!important}</style>';
+ h=/<head[^>]*>/i.test(h)?h.replace(/<head[^>]*>/i,m=>m+inj):inj+h;
+ $('fr').srcdoc=h;
+}
+async function put(p,content,msg,s){
+ if(!s){const g=await api(cp(p)+'?ref='+encodeURIComponent(cfg.br));if(g.ok)s=(await g.json()).sha}
+ const r=await api(cp(p),{method:'PUT',body:JSON.stringify({message:msg,content,branch:cfg.br,sha:s})});
+ if(!r.ok)throw new Error(p+': '+r.status+' '+((await r.json()).message||''));
+ return (await r.json()).content.sha;
+}
+function ser(){
+ const c=doc.documentElement.cloneNode(true);c.querySelectorAll('[data-admin]').forEach(x=>x.remove());clean(c);
+ const d='../'.repeat(path.split('/').length-1);
+ c.querySelectorAll('img[data-pend]').forEach(i=>{i.setAttribute('src',d+i.dataset.pend);i.removeAttribute('data-pend')});
+ return '<!DOCTYPE html>\n'+c.outerHTML;
+}
+async function save(){
+ if(!path)return;const msg=$('msg').value||'Update via site editor';$('save').disabled=true;st('Saving…');
+ try{for(const p in pend)await put(p,pend[p],msg+' (image)');
+  sha=await put(path,b64(ser()),msg,sha);pend={};dirty=false;st('Saved ✓ — the live site updates in a minute or two');
+ }catch(e){st('Error: '+e.message)}
+ $('save').disabled=false;
+}
+$('save').onclick=save;
+
+/* ---- editor core ---- */
+function ui(){$('undo').disabled=!undo.length;$('redo').disabled=!redo.length;if(dirty)st('● Unsaved changes')}
+function snap(){undo.push(doc.body.innerHTML);if(undo.length>60)undo.shift();redo=[];dirty=true;ui()}
+const swap=(a,b)=>{if(!a.length)return;b.push(doc.body.innerHTML);doc.body.innerHTML=a.pop();clean(doc);pick(null);dirty=true;ui()};
+const ud=()=>swap(undo,redo),rd=()=>swap(redo,undo);
+$('undo').onclick=ud;$('redo').onclick=rd;
+$('prev').onclick=()=>{prev=!prev;$('prev').style.background=prev?'#fbcfe8':'';pick(null);if(doc.querySelector('[data-admin]')){let s=doc.getElementById('pv');if(!s){s=doc.createElement('style');s.id='pv';s.setAttribute('data-admin','');doc.head.append(s)}s.textContent=prev?'*{outline:none!important}':''}};
+document.querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>$('fr').style.width=b.dataset.w);
+$('help').onclick=()=>alert('HOW TO USE\n\n• Click an element to select it; its tools appear on the right.\n• Double-click text to type (select words, then use B / I / U / 🔗).\n• Add blocks from the left: click, or drag them onto the page.\n• Drag a selected element to move it (pink line = drop position).\n• Breadcrumb at the top of the right panel selects parent elements.\n• Panels: Text, Background, Size & spacing, Layout, Advanced (CSS / HTML).\n• 🖥 ▭ 📱 preview different screen sizes. 👁 hides editing outlines.\n• Shortcuts: Ctrl+Z undo, Ctrl+Y redo, Ctrl+D duplicate, Del delete, Ctrl+S save, Esc deselect.\n• 💾 Save commits the page (and uploaded images) to GitHub.\n\nNote: the site\'s own scripts are disabled while editing.');
+function key(e){
+ if(!doc)return;const t=e.target,ty=(t.matches&&t.matches('input,textarea,select'))||t.isContentEditable,c=e.ctrlKey||e.metaKey,k=e.key.toLowerCase();
+ if(c&&k=='s'){e.preventDefault();save()}
+ else if(c&&k=='z'&&!ty){e.preventDefault();e.shiftKey?rd():ud()}
+ else if(c&&k=='y'&&!ty){e.preventDefault();rd()}
+ else if(c&&k=='d'&&!ty&&sel){e.preventDefault();struct('dup')}
+ else if(e.key=='Delete'&&!ty&&sel)struct('del');
+ else if(e.key=='Escape'){doc.activeElement&&doc.activeElement.blur&&doc.activeElement.blur();pick(null)}
+}
+document.addEventListener('keydown',key);
+onbeforeunload=e=>{if(dirty){e.preventDefault();return''}};
+$('fr').onload=()=>{
+ if(!path)return;doc=$('fr').contentDocument;sel=null;prev=false;$('prev').style.background='';pick(null);pg();ui();if(!dirty)st('Editing '+path);
+ const D=doc,hov=()=>D.querySelectorAll('[data-hov]').forEach(x=>x.removeAttribute('data-hov')),clr=()=>D.querySelectorAll('[data-drop]').forEach(x=>x.removeAttribute('data-drop'));
+ D.addEventListener('keydown',key);
+ D.addEventListener('mouseover',e=>{if(prev)return;hov();if(e.target!==D.body&&e.target!==D.documentElement)e.target.setAttribute('data-hov','')});
+ D.addEventListener('mouseout',hov);
+ D.addEventListener('click',e=>{if(prev||!e.target.closest('[contenteditable]'))e.preventDefault();if(prev||e.target.closest('[contenteditable]'))return;pick(e.target)});
+ D.addEventListener('dblclick',e=>{if(prev||e.target===D.body||e.target.tagName=='IMG')return;e.preventDefault();pick(e.target);edit(e.target)});
+ D.addEventListener('dragstart',e=>{if(e.target===sel){moving=sel;e.dataTransfer.setData('text/plain','m')}else e.preventDefault()});
+ D.addEventListener('dragover',e=>{e.preventDefault();clr();const t=e.target;if(t===D.body||t===D.documentElement)return;const r=t.getBoundingClientRect();t.setAttribute('data-drop',e.clientY<r.top+r.height/2?'before':'after')});
+ D.addEventListener('dragend',()=>{clr();moving=null});
+ D.addEventListener('drop',e=>{
+  e.preventDefault();const t=e.target,aft=t.getAttribute('data-drop')=='after';clr();
+  const ai=e.dataTransfer.getData('text/x-add');let n;
+  if(ai!=='')n=mk(PAL[ai][2]);else if(moving&&!moving.contains(t))n=moving;
+  if(!n)return;snap();
+  if(t===D.body||t===D.documentElement)D.body.append(n);else aft?t.after(n):t.before(n);
+  moving=null;pick(n);
+ });
+};
+function edit(el){snap();el.removeAttribute('draggable');el.setAttribute('contenteditable','true');el.focus();el.onblur=()=>{el.removeAttribute('contenteditable');if(sel===el)el.setAttribute('draggable','true')}}
+
+/* ---- properties panel ---- */
+const F=(k,t,ti)=>`<button class="fmt" data-f="${k}" title="${ti}">${t}</button>`,S=(k,t,ti)=>`<button data-s="${k}" title="${ti}">${t}</button>`;
+const PB=(l,h,o)=>`<details${o?' open':''}><summary>${l}</summary>${h}</details>`;
+function fld(p,k,o){
+ const v=sel.style.getPropertyValue(p),cs=CS(sel)[p];let i;
+ if(k=='c')i=`<input type="color" data-p="${p}" value="${hex(cs)}">`;
+ else if(k=='s')i=`<select data-p="${p}"><option value="">—</option>${opts(o,v)}</select>`;
+ else i=`<input type="text" data-p="${p}" value="${esc(v)}" placeholder="${esc(cs)}">`;
+ return `<label title="${p}"><span>${p.replace(/-/g,' ')}</span>${i}<button class="x" data-x="${p}" title="Reset">×</button></label>`;
+}
+const attr=(a,l,v)=>`<label><span>${l}</span><input type="text" data-a="${a}" value="${esc(v)}"></label>`;
+function pick(el){
+ if(doc)doc.querySelectorAll('[data-sel]').forEach(x=>{x.removeAttribute('data-sel');x.removeAttribute('draggable')});
+ const P=$('el');
+ if(!el||!doc||el===doc.body||el===doc.documentElement){sel=null;P.innerHTML='<p class="h">👆 Click any element on the page to edit it.<br>Double-click text to type.<br>Add new blocks from the left (click or drag).<br>Press <b>? Help</b> for all tips.</p>';return}
+ sel=el;el.setAttribute('data-sel','');if(!el.hasAttribute('contenteditable'))el.setAttribute('draggable','true');
+ BC=[];for(let e=el;e&&e!==doc.body;e=e.parentElement)BC.unshift(e);
+ const tg=el.tagName,src=el.getAttribute('src')||'';
+ let h=`<div class="bc">${BC.map((e,i)=>`<a data-bc="${i}">${e.tagName.toLowerCase()}</a>`).join(' › ')}</div>
+ <div class="row">${F('b','<b>B</b>','Bold')}${F('i','<i>I</i>','Italic')}${F('u','<u>U</u>','Underline')}${F('l','⇤','Align left')}${F('c','↔','Center')}${F('r','⇥','Align right')}${F('a-','A−','Smaller text')}${F('a+','A+','Bigger text')}${F('link','🔗','Link: double-click text, select words, click here')}</div>
+ <div class="row">${S('edit','✎ Edit text','Or double-click')}${S('up','↑','Move up')}${S('down','↓','Move down')}${S('dup','⧉','Duplicate (Ctrl+D)')}${S('wrap','▣ Group','Wrap in a container')}${S('del','🗑','Delete (Del)')}</div>`;
+ if(tg=='IMG')h+=PB('Image',attr('src','image URL',src.startsWith('data:')?'':src)+attr('alt','alt text',el.getAttribute('alt'))+`<label><span>upload</span><input type="file" id="up" accept="image/*"></label>`+fld('object-fit','s','Cover=cover|Contain=contain|Fill=fill'),1);
+ if(tg=='A')h+=PB('Link',attr('href','link URL',el.getAttribute('href'))+`<label><span>new tab</span><input type="checkbox" id="tgt"${el.target=='_blank'?' checked':''}></label>`,1);
+ SEC.forEach((s,i)=>h+=PB(s[0],s[1].map(f=>fld(...f)).join(''),!i&&tg!='IMG'));
+ const w=doc.createElement('div'),c=el.cloneNode(true);w.append(c);clean(w);
+ h+=PB('Advanced',attr('id','id',el.id)+attr('class','class',el.getAttribute('class'))+`<div>Inline CSS</div><textarea id="css">${esc(el.getAttribute('style'))}</textarea><div>HTML of this element</div><textarea id="html">${esc(w.innerHTML)}</textarea><button id="ah">Apply HTML</button>`);
+ P.innerHTML=h;
+}
+$('el').onmousedown=e=>{if(e.target.dataset.f)e.preventDefault()};
+$('el').onclick=e=>{
+ const t=e.target,d=t.dataset;if(!sel)return;
+ if(d.bc!=null)return pick(BC[d.bc]);
+ if(d.x){snap();sel.style.removeProperty(d.x);return pick(sel)}
+ if(d.f)return fmt(d.f);if(d.s)return struct(d.s);
+ if(t.id=='ah'){const n=mk($('html').value);if(n){snap();sel.replaceWith(n);pick(n)}}
+};
+$('el').oninput=e=>{const t=e.target;if(t.type=='color'&&sel){if(!pen){snap();pen=true}sel.style.setProperty(t.dataset.p,t.value)}};
+$('el').onchange=e=>{
+ const t=e.target,p=t.dataset.p,a=t.dataset.a;if(!sel||t.id=='ah')return;
+ if(t.id=='up')return upload(t.files[0]);
+ if(!pen)snap();pen=false;
+ if(p)sel.style.setProperty(p,t.value);
+ else if(a)t.value?sel.setAttribute(a,t.value):sel.removeAttribute(a);
+ else if(t.id=='css')t.value?sel.setAttribute('style',t.value):sel.removeAttribute('style');
+ else if(t.id=='tgt')t.checked?sel.setAttribute('target','_blank'):sel.removeAttribute('target');
+ if(a=='src')sel.removeAttribute('data-pend');
+};
+function upload(f){
+ if(!f||!sel||sel.tagName!='IMG')return;const r=new FileReader();
+ r.onload=()=>{snap();const p='images/'+f.name.replace(/[^\w.-]/g,'_');pend[p]=r.result.split(',')[1];sel.src=r.result;sel.dataset.pend=p;sel.removeAttribute('srcset');pick(sel)};
+ r.readAsDataURL(f);
+}
+function fmt(f){
+ const ed=sel.hasAttribute('contenteditable')&&!doc.getSelection().isCollapsed;
+ if(ed&&{b:1,i:1,u:1}[f]){doc.execCommand({b:'bold',i:'italic',u:'underline'}[f]);dirty=true;return ui()}
+ if(f=='link'){if(ed){const u=prompt('Link URL','https://');if(u){doc.execCommand('createLink',false,u);dirty=true;ui()}}else alert('Double-click the text, select some words, then click 🔗.');return}
+ snap();const cs=CS(sel),s=sel.style;
+ if(f=='b')s.fontWeight=cs.fontWeight>=600?'400':'700';
+ if(f=='i')s.fontStyle=cs.fontStyle=='italic'?'normal':'italic';
+ if(f=='u')s.textDecoration=cs.textDecorationLine.includes('underline')?'none':'underline';
+ if('lcr'.includes(f))s.textAlign={l:'left',c:'center',r:'right'}[f];
+ if(f=='a-'||f=='a+')s.fontSize=Math.max(6,parseFloat(cs.fontSize)+(f=='a+'?2:-2))+'px';
+ const keep=sel.hasAttribute('contenteditable');pick(sel);if(keep){sel.setAttribute('contenteditable','true');sel.removeAttribute('draggable')}
+}
+function struct(s){
+ if(s=='edit')return edit(sel);
+ if(s=='del'&&!confirm('Delete this element?'))return;
+ snap();
+ if(s=='up'&&sel.previousElementSibling)sel.parentNode.insertBefore(sel,sel.previousElementSibling);
+ if(s=='down'&&sel.nextElementSibling)sel.nextElementSibling.after(sel);
+ if(s=='dup'){const c=sel.cloneNode(true);clean(c.parentNode||c);c.removeAttribute('data-sel');c.removeAttribute('draggable');sel.after(c);return pick(c)}
+ if(s=='del'){sel.remove();return pick(null)}
+ if(s=='wrap'){const w=doc.createElement('div');sel.before(w);w.append(sel);return pick(w)}
+}
+/* ---- page settings ---- */
+function pg(){
+ const m=doc.querySelector('meta[name=description]');
+ $('pg').innerHTML=PB('⚙ Page settings',`<label><span>title</span><input type="text" id="pt" value="${esc(doc.title)}"></label><label><span>description</span><input type="text" id="pd" value="${esc(m?m.content:'')}"></label><label><span>background</span><input type="color" id="pb" value="${hex(CS(doc.body).backgroundColor)}"></label><label><span>font</span><select id="pf"><option value="">—</option>${opts(FONTS,doc.body.style.fontFamily)}</select></label>`);
+}
+$('pg').oninput=e=>{
+ const t=e.target;if(!doc)return;
+ if(t.id=='pt')doc.title=t.value;
+ if(t.id=='pd'){let m=doc.querySelector('meta[name=description]');if(!m){m=doc.createElement('meta');m.name='description';doc.head.append(m)}m.content=t.value}
+ if(t.id=='pb')doc.body.style.backgroundColor=t.value;
+ if(t.id=='pf')doc.body.style.fontFamily=t.value;
+ dirty=true;ui();
+};
+</script></body></html>
