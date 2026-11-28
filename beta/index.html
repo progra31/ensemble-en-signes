@@ -54,15 +54,15 @@
 
             <!-- Navigation éditoriale fluide -->
             <nav aria-label="Navigation principale" class="pt-4 flex flex-wrap items-center gap-x-6 gap-y-2 text-xs font-medium uppercase tracking-[0.15em]">
-                <a href="#cafes-signes" class="hover:text-vermilion transition-colors py-1">01. Cafés Signes</a>
-                <a href="#tips-lsf" class="hover:text-vermilion transition-colors py-1">02. Tips LSF</a>
-                <a href="#guide-lsf" class="hover:text-vermilion transition-colors py-1">03. Essentiels & Alphabet</a>
-                <a href="#quiz-lsf" class="hover:text-vermilion transition-colors py-1">04. Quiz</a>
-                <a href="#culture-sourde" class="hover:text-vermilion transition-colors py-1">05. Culture Sourde</a>
+                <span class="py-1 font-semibold text-ink">Cafés signes</span>
+                <span class="text-ink/30" aria-hidden="true">/</span>
+                <a href="#tips-lsf" class="hover:text-vermilion transition-colors py-1">01. Tips LSF</a>
+                <a href="#guide-lsf" class="hover:text-vermilion transition-colors py-1">02. Essentiels & Alphabet</a>
+                <a href="#culture-sourde" class="hover:text-vermilion transition-colors py-1">03. Culture Sourde</a>
             </nav>
         </header>
 
-        <!-- HERO ÉDITORIAL : TITRE & MISSION -->
+        <!-- HERO ÉDITORIAL : TITRE & REPÈRES -->
         <section class="pt-14 sm:pt-20 pb-16 border-b border-ink">
             <h1 class="font-serif text-5xl sm:text-7xl md:text-[5.5rem] leading-[0.96] tracking-tight text-ink font-normal">
                 Ensemble en Signes<br>
@@ -70,102 +70,30 @@
             </h1>
 
             <!-- Repère géométrique tricolore minimaliste (Bleu foncé / Rouge / Jaune) -->
-            <div class="mt-10 mb-10 flex items-center" aria-hidden="true">
+            <div class="mt-10 mb-8 flex items-center" aria-hidden="true">
                 <div class="h-[2px] w-28 bg-ink"></div>
                 <div class="h-[2px] w-12 bg-vermilion"></div>
                 <div class="h-3 w-3 bg-ochre ml-2"></div>
             </div>
 
-            <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-start">
-                <div class="md:col-span-4">
-                    <span class="text-xs font-semibold uppercase tracking-[0.18em] text-vermilion">
-                        Présentation & Mission
-                    </span>
-                </div>
-                <div class="md:col-span-8 space-y-4 text-base sm:text-lg leading-relaxed text-ink/90">
-                    <p>
-                        Basée à <strong class="font-semibold text-ink">Saint-Gaudens</strong>, l’association <strong class="font-semibold text-ink">Ensemble en Signes Comminges</strong> œuvre pour la rencontre, le partage et la valorisation de la Langue des Signes Française (LSF) au cœur du territoire commingeois.
-                    </p>
-                    <p class="text-sm sm:text-base text-ink/80">
-                        Notre vocation est de créer des passerelles durables entre personnes sourdes, malentendantes et entendantes à travers des moments conviviaux, accessibles et sans barrière de communication.
-                    </p>
-                </div>
+            <div class="flex flex-wrap items-center gap-x-6 gap-y-2 text-xs font-semibold uppercase tracking-[0.18em] text-ink">
+                <span>Saint-Gaudens</span>
+                <span class="w-1.5 h-1.5 bg-vermilion inline-block" aria-hidden="true"></span>
+                <span>Cafés signes</span>
             </div>
         </section>
 
-        <!-- 2. SECTION CAFÉS SIGNES -->
-        <section id="cafes-signes" class="py-16 border-b border-ink scroll-mt-6">
-            <div class="flex flex-wrap items-baseline justify-between gap-4 mb-10">
-                <div>
-                    <span class="text-xs font-semibold uppercase tracking-[0.18em] text-vermilion block mb-2">
-                        01 — Rencontres locales
-                    </span>
-                    <h2 class="font-serif text-4xl sm:text-5xl text-ink font-normal">
-                        Les Cafés Signes à Saint-Gaudens
-                    </h2>
-                </div>
-                <span class="inline-block px-3 py-1 bg-ochre text-ink border border-ink text-xs font-semibold uppercase tracking-[0.15em]">
-                    Ouvert à toutes et tous
-                </span>
-            </div>
-
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
-                <!-- Explication du concept -->
-                <div class="lg:col-span-7 space-y-5 text-base leading-relaxed text-ink/90">
-                    <p>
-                        Les <strong class="font-semibold text-ink">Cafés Signes</strong> sont des rendez-vous informels organisés à Saint-Gaudens autour d’un verre. L’objectif est simple : échanger, pratiquer et faire vivre la LSF dans une atmosphère chaleureuse et détendue.
-                    </p>
-                    <p>
-                        Que vous soyez <strong class="font-semibold text-ink">sourd(e), malentendant(e), entendant(e) confirmé(e) ou grand(e) débutant(e)</strong> curieux de découvrir vos premiers signes, chacun trouve sa place autour de la table.
-                    </p>
-                    <div class="border-l-2 border-vermilion pl-5 py-1 bg-ink/[0.03]">
-                        <p class="text-sm font-medium text-ink">
-                            Le principe « Sans voix » : pour favoriser une véritable immersion visuelle et inclure pleinement les personnes sourdes dans chaque conversation, nous privilégions les échanges en signes, en mimiques et en gestuelle naturelle, sans utiliser la voix.
-                        </p>
-                    </div>
-                </div>
-
-                <!-- Encadré infos pratiques style affiche suisse -->
-                <div class="lg:col-span-5 border border-ink bg-paper p-6 sm:p-8 flex flex-col justify-between">
-                    <div>
-                        <div class="flex items-center justify-between border-b border-ink pb-3 mb-5">
-                            <span class="text-xs font-semibold uppercase tracking-[0.18em]">Infos pratiques</span>
-                            <span class="w-2 h-2 bg-ochre border border-ink"></span>
-                        </div>
-                        <ul class="space-y-4 text-sm">
-                            <li class="flex items-start justify-between gap-4 border-b border-ink/15 pb-3">
-                                <span class="uppercase tracking-wider text-xs text-ink/70 font-medium">Lieu</span>
-                                <span class="font-semibold text-right">Saint-Gaudens (Comminges)</span>
-                            </li>
-                            <li class="flex items-start justify-between gap-4 border-b border-ink/15 pb-3">
-                                <span class="uppercase tracking-wider text-xs text-ink/70 font-medium">Public</span>
-                                <span class="font-semibold text-right">Sourds, malentendants & entendants (tous niveaux)</span>
-                            </li>
-                            <li class="flex items-start justify-between gap-4 border-b border-ink/15 pb-3">
-                                <span class="uppercase tracking-wider text-xs text-ink/70 font-medium">Accès</span>
-                                <span class="font-semibold text-right">Entrée libre, sans inscription préalable</span>
-                            </li>
-                            <li class="flex items-start justify-between gap-4">
-                                <span class="uppercase tracking-wider text-xs text-ink/70 font-medium">Esprit</span>
-                                <span class="font-semibold text-right">Bienveillance, entraide & convivialité</span>
-                            </li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- 3. SECTION TIPS & CONSEILS LSF -->
+        <!-- 1. SECTION TIPS & CONSEILS LSF -->
         <section id="tips-lsf" class="py-16 border-b border-ink scroll-mt-6">
             <div class="mb-10">
                 <span class="text-xs font-semibold uppercase tracking-[0.18em] text-vermilion block mb-2">
-                    02 — Bonnes pratiques
+                    01 — Bonnes pratiques
                 </span>
                 <h2 class="font-serif text-4xl sm:text-5xl text-ink font-normal">
                     Tips & Conseils pour bien signer
                 </h2>
                 <p class="mt-3 text-sm sm:text-base text-ink/80 max-w-2xl">
-                    La LSF est une langue visuelle et spatiale à part entière. Voici les règles d’or pour communiquer avec naturel et respect lors d’un Café Signes ou au quotidien.
+                    La LSF est une langue visuelle et spatiale à part entière. Voici les règles d’or pour communiquer avec naturel et respect.
                 </p>
             </div>
 
@@ -178,9 +106,9 @@
                             <span class="text-xs font-bold uppercase tracking-[0.18em] text-vermilion">TIP 01</span>
                             <span class="w-2 h-2 bg-ink"></span>
                         </div>
-                        <h3 class="font-serif text-2xl text-ink mb-2">Attirer l’attention visuellement</h3>
+                        <h3 class="font-serif text-2xl text-ink mb-2">Maintenir le contact visuel</h3>
                         <p class="text-sm leading-relaxed text-ink/85">
-                            Ne criez jamais derrière une personne sourde. Entrez dans son champ de vision, faites un léger signe de la main, tapotez doucement son épaule ou effleurez la table pour créer une vibration légère.
+                            Regardez votre interlocuteur dans les yeux, et non ses mains. La vision périphérique perçoit naturellement les mouvements des mains tandis que le regard capte les nuances du visage.
                         </p>
                     </div>
                 </article>
@@ -192,9 +120,9 @@
                             <span class="text-xs font-bold uppercase tracking-[0.18em] text-vermilion">TIP 02</span>
                             <span class="w-2 h-2 bg-ochre border border-ink"></span>
                         </div>
-                        <h3 class="font-serif text-2xl text-ink mb-2">L’expression du visage est grammaticale</h3>
+                        <h3 class="font-serif text-2xl text-ink mb-2">L’expressivité du visage</h3>
                         <p class="text-sm leading-relaxed text-ink/85">
-                            En LSF, les sourcils, le regard et la posture portent la grammaire : sourcils froncés pour une question ouverte (qui, quoi, où), sourcils levés pour une question fermée (oui/non), et intensité de l’émotion.
+                            En LSF, les sourcils, le regard et la posture portent la grammaire : sourcils froncés pour une question ouverte (qui, quoi, où), sourcils levés pour une question fermée (oui/non) et intensité de l’émotion.
                         </p>
                     </div>
                 </article>
@@ -206,9 +134,9 @@
                             <span class="text-xs font-bold uppercase tracking-[0.18em] text-vermilion">TIP 03</span>
                             <span class="w-2 h-2 bg-vermilion"></span>
                         </div>
-                        <h3 class="font-serif text-2xl text-ink mb-2">Maintenir le contact visuel</h3>
+                        <h3 class="font-serif text-2xl text-ink mb-2">Attirer l’attention visuellement</h3>
                         <p class="text-sm leading-relaxed text-ink/85">
-                            Regardez votre interlocuteur dans les yeux, et non ses mains ! La vision périphérique perçoit naturellement les mouvements des mains tandis que le regard capte les nuances du visage.
+                            Ne criez jamais derrière une personne sourde. Entrez dans son champ de vision, faites un léger signe de la main, tapotez doucement son épaule ou effleurez la table pour créer une vibration légère.
                         </p>
                     </div>
                 </article>
@@ -220,9 +148,9 @@
                             <span class="text-xs font-bold uppercase tracking-[0.18em] text-vermilion">TIP 04</span>
                             <span class="w-2 h-2 bg-ink"></span>
                         </div>
-                        <h3 class="font-serif text-2xl text-ink mb-2">Ne pas parler en même temps</h3>
+                        <h3 class="font-serif text-2xl text-ink mb-2">Articulation naturelle & sans voix</h3>
                         <p class="text-sm leading-relaxed text-ink/85">
-                            Le français et la LSF ont deux syntaxes différentes. Parler à voix haute tout en signant brouille le message. Libérez-vous de la voix et laissez votre corps structurer l’idée visuellement.
+                            Évitez de parler à voix haute en signant ou d’articuler de façon exagérée. Le français et la LSF ont deux syntaxes propres : laissez vos mains et votre visage structurer visuellement le message.
                         </p>
                     </div>
                 </article>
@@ -234,7 +162,7 @@
                             <span class="text-xs font-bold uppercase tracking-[0.18em] text-vermilion">TIP 05</span>
                             <span class="w-2 h-2 bg-ochre border border-ink"></span>
                         </div>
-                        <h3 class="font-serif text-2xl text-ink mb-2">Soigner l’éclairage et l’espace</h3>
+                        <h3 class="font-serif text-2xl text-ink mb-2">Soigner l’environnement lumineux</h3>
                         <p class="text-sm leading-relaxed text-ink/85">
                             Évitez de vous placer dos à une fenêtre lumineuse (contre-jour) et dégagez l’espace devant votre buste (du haut de la tête jusqu’à la taille) pour que vos signes restent parfaitement lisibles.
                         </p>
@@ -248,20 +176,20 @@
                             <span class="text-xs font-bold uppercase tracking-[0.18em] text-vermilion">TIP 06</span>
                             <span class="w-2 h-2 bg-vermilion"></span>
                         </div>
-                        <h3 class="font-serif text-2xl text-ink mb-2">Miser sur la clarté plutôt que la vitesse</h3>
+                        <h3 class="font-serif text-2xl text-ink mb-2">Ne pas couper ni parler sur un interprète</h3>
                         <p class="text-sm leading-relaxed text-ink/85">
-                            Inutile de signer vite : un rythme posé, des mouvements nets et le recours au mime ou au pointage lorsque vous manquez d’un mot rendent l’échange fluide et agréable pour tous.
+                            En présence d’un interprète LSF, adressez-vous directement à la personne sourde, gardez un rythme posé et veillez à ce qu’une seule personne s’exprime à la fois pour préserver la clarté de l’échange.
                         </p>
                     </div>
                 </article>
             </div>
         </section>
 
-        <!-- 4. MINI-GUIDE INTERACTIF : LES ESSENTIELS DE LA LSF & ALPHABET DACTYLOLOGIQUE -->
+        <!-- 2. MINI-GUIDE INTERACTIF : LES ESSENTIELS DE LA LSF & ALPHABET DACTYLOLOGIQUE -->
         <section id="guide-lsf" class="py-16 border-b border-ink scroll-mt-6">
             <div class="mb-10">
                 <span class="text-xs font-semibold uppercase tracking-[0.18em] text-vermilion block mb-2">
-                    03 — Pratique interactive
+                    02 — Pratique interactive
                 </span>
                 <h2 class="font-serif text-4xl sm:text-5xl text-ink font-normal">
                     Les essentiels de la LSF
@@ -279,8 +207,8 @@
                 <button type="button" data-category="politesse" class="lsf-filter-btn px-4 py-2 text-xs font-semibold uppercase tracking-[0.15em] border border-ink bg-paper text-ink hover:bg-ochre transition-colors">
                     Politesse & Bases
                 </button>
-                <button type="button" data-category="cafe" class="lsf-filter-btn px-4 py-2 text-xs font-semibold uppercase tracking-[0.15em] border border-ink bg-paper text-ink hover:bg-ochre transition-colors">
-                    Au Café Signes
+                <button type="button" data-category="rencontres" class="lsf-filter-btn px-4 py-2 text-xs font-semibold uppercase tracking-[0.15em] border border-ink bg-paper text-ink hover:bg-ochre transition-colors">
+                    Rencontres & Échanges
                 </button>
                 <button type="button" data-category="expressions" class="lsf-filter-btn px-4 py-2 text-xs font-semibold uppercase tracking-[0.15em] border border-ink bg-paper text-ink hover:bg-ochre transition-colors">
                     Expressions clés
@@ -354,72 +282,11 @@
             </div>
         </section>
 
-        <!-- 5. QUIZ INTERACTIF RAPIDE : TESTEZ VOS RÉFLEXES LSF & CULTURE SOURDE -->
-        <section id="quiz-lsf" class="py-16 border-b border-ink scroll-mt-6">
-            <div class="mb-10">
-                <span class="text-xs font-semibold uppercase tracking-[0.18em] text-vermilion block mb-2">
-                    04 — Quiz ludique
-                </span>
-                <h2 class="font-serif text-4xl sm:text-5xl text-ink font-normal">
-                    Testez vos réflexes LSF & Culture Sourde
-                </h2>
-                <p class="mt-3 text-sm sm:text-base text-ink/80 max-w-2xl">
-                    5 questions rapides pour vérifier vos connaissances avant votre prochain Café Signes à Saint-Gaudens.
-                </p>
-            </div>
-
-            <div class="border border-ink p-6 sm:p-10 bg-paper max-w-3xl">
-                <!-- Barre de progression éditoriale -->
-                <div class="flex items-center justify-between text-xs font-semibold uppercase tracking-[0.16em] pb-4 mb-6 border-b border-ink">
-                    <span id="quiz-progress-label">Question 1 sur 5</span>
-                    <span id="quiz-score-label" class="text-vermilion">Score : 0 / 5</span>
-                </div>
-
-                <!-- Conteneur de question -->
-                <div id="quiz-container">
-                    <h3 id="quiz-question" class="font-serif text-2xl sm:text-3xl text-ink mb-6 leading-snug">
-                        <!-- Question chargée en JS -->
-                    </h3>
-
-                    <div id="quiz-options" class="space-y-3 mb-6">
-                        <!-- Options chargées en JS -->
-                    </div>
-
-                    <!-- Explication immédiate -->
-                    <div id="quiz-feedback" class="hidden border-l-2 border-ink bg-ochre/20 p-4 mb-6 text-sm leading-relaxed text-ink">
-                        <!-- Feedback chargé en JS -->
-                    </div>
-
-                    <div class="flex justify-end">
-                        <button type="button" id="quiz-next-btn" class="hidden px-6 py-2.5 bg-ink text-paper border border-ink text-xs font-semibold uppercase tracking-[0.18em] hover:bg-vermilion hover:border-vermilion transition-colors">
-                            Question suivante →
-                        </button>
-                    </div>
-                </div>
-
-                <!-- Écran de résultat final -->
-                <div id="quiz-result" class="hidden text-center py-6">
-                    <span class="inline-block px-3 py-1 bg-ochre border border-ink text-xs font-semibold uppercase tracking-[0.18em] mb-4">
-                        Résultat final
-                    </span>
-                    <h3 id="quiz-final-score" class="font-serif text-4xl sm:text-5xl text-ink mb-3">
-                        4 / 5
-                    </h3>
-                    <p id="quiz-final-message" class="text-base text-ink/85 max-w-lg mx-auto mb-8">
-                        Bravo ! Vous avez déjà de très bons réflexes visuels.
-                    </p>
-                    <button type="button" id="quiz-restart-btn" class="px-6 py-2.5 bg-ochre text-ink border border-ink text-xs font-semibold uppercase tracking-[0.18em] hover:bg-vermilion hover:text-paper hover:border-vermilion transition-colors">
-                        Recommencer le quiz
-                    </button>
-                </div>
-            </div>
-        </section>
-
-        <!-- 6. COMPRENDRE LA CULTURE SOURDE & RESSOURCES -->
+        <!-- 3. COMPRENDRE LA CULTURE SOURDE & RESSOURCES -->
         <section id="culture-sourde" class="py-16 scroll-mt-6">
             <div class="mb-10">
                 <span class="text-xs font-semibold uppercase tracking-[0.18em] text-vermilion block mb-2">
-                    05 — Repères & Histoire
+                    03 — Repères & Histoire
                 </span>
                 <h2 class="font-serif text-4xl sm:text-5xl text-ink font-normal">
                     Comprendre la Culture Sourde
@@ -456,20 +323,21 @@
             </div>
         </section>
 
-        <!-- 7. PIED DE PAGE ÉDITORIAL COMPLET AVEC BOUTON OPEN BETA -->
+        <!-- 4. PIED DE PAGE ÉDITORIAL SOBRE AVEC BOUTON OPEN BETA MASQUÉ PAR DÉFAUT (CTRL+B) -->
         <footer class="border-t border-ink pt-8 mt-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
             <div class="space-y-1">
                 <div class="text-xs font-semibold uppercase tracking-[0.16em] text-ink">
                     Ensemble en Signes Comminges — Site officiel
                 </div>
                 <div class="text-xs uppercase tracking-[0.14em] text-ink/70">
-                    Saint-Gaudens • Cafés Signes & Culture LSF
+                    Saint-Gaudens • Cafés signes
                 </div>
             </div>
 
-            <!-- Lien vers ./beta depuis la racine -->
-            <a href="./beta"
-               class="inline-flex items-center gap-3 px-5 py-2.5 bg-ochre text-ink border border-ink text-xs font-semibold uppercase tracking-[0.18em] transition-colors duration-150 hover:bg-vermilion hover:text-paper hover:border-vermilion focus:outline-none focus:ring-2 focus:ring-ink focus:ring-offset-2 focus:ring-offset-paper">
+            <!-- Lien vers ./beta révélé uniquement via Ctrl+B / Cmd+B -->
+            <a id="open-beta-btn"
+               href="./beta"
+               class="hidden inline-flex items-center gap-3 px-5 py-2.5 bg-ochre text-ink border border-ink text-xs font-semibold uppercase tracking-[0.18em] transition-colors duration-150 hover:bg-vermilion hover:text-paper hover:border-vermilion focus:outline-none focus:ring-2 focus:ring-ink focus:ring-offset-2 focus:ring-offset-paper">
                 <span>OPEN BETA</span>
                 <span aria-hidden="true">→</span>
             </a>
@@ -477,9 +345,20 @@
 
     </div>
 
-    <!-- Script interactif : Guide LSF, Alphabet Dactylologique & Quiz -->
+    <!-- Script interactif : Guide LSF, Alphabet Dactylologique & Raccourci Ctrl+B -->
     <script>
         document.addEventListener('DOMContentLoaded', () => {
+            // 0. RACCOURCI CLAVIER SECRET (CTRL+B / CMD+B) POUR LE BOUTON OPEN BETA
+            const openBetaBtn = document.getElementById('open-beta-btn');
+            document.addEventListener('keydown', (e) => {
+                if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'b') {
+                    e.preventDefault();
+                    if (openBetaBtn) {
+                        openBetaBtn.classList.toggle('hidden');
+                    }
+                }
+            });
+
             // 1. DONNÉES DU MINI-GUIDE LSF
             const signsData = [
                 {
@@ -516,24 +395,24 @@
                 },
                 {
                     word: "Café",
-                    category: "cafe",
-                    categoryLabel: "Au Café Signes",
+                    category: "rencontres",
+                    categoryLabel: "Rencontres & Échanges",
                     handshape: "Deux poings fermés (moulin à café)",
                     execution: "Placez un poing fermé au-dessus de l'autre et faites tourner la main supérieure en cercle comme si vous tourniez la manivelle d'un moulin à café.",
-                    tip: "Un signe incontournable dès votre arrivée aux rencontres de Saint-Gaudens !"
+                    tip: "Un mouvement circulaire net et posé suffit."
                 },
                 {
                     word: "Signer / LSF",
-                    category: "cafe",
-                    categoryLabel: "Au Café Signes",
+                    category: "rencontres",
+                    categoryLabel: "Rencontres & Échanges",
                     handshape: "Deux mains ouvertes, doigts légèrement écartés",
                     execution: "Les deux mains face à face devant le buste effectuent de petits cercles alternés vers l'intérieur, illustrant le flux des signes dans l'espace.",
                     tip: "Permet de proposer : « On discute en signes ? »."
                 },
                 {
                     word: "Enchanté",
-                    category: "cafe",
-                    categoryLabel: "Au Café Signes",
+                    category: "rencontres",
+                    categoryLabel: "Rencontres & Échanges",
                     handshape: "Main ouverte passant devant le visage",
                     execution: "Passez la main ouverte verticalement de haut en bas devant le visage tout en affichant un large sourire ravi.",
                     tip: "Idéal juste après avoir épelé son prénom en dactylologie."
@@ -544,7 +423,7 @@
                     categoryLabel: "Expressions clés",
                     handshape: "Main en griffe près de la tempe",
                     execution: "Placez la main près de la tempe et effectuez un mouvement d'ouverture/secousse vers l'extérieur tout en fronçant légèrement les sourcils.",
-                    tip: "N'hésitez jamais à l'utiliser en Café Signes : chacun prendra le temps de reformuler."
+                    tip: "Permet de demander naturellement à reformuler."
                 },
                 {
                     word: "Répéter / Encore",
@@ -695,158 +574,6 @@
                 nameInput.focus();
             });
             updateSpeller();
-
-            // 3. QUIZ INTERACTIF (5 QUESTIONS)
-            const quizData = [
-                {
-                    question: "Comment attirer poliment l'attention d'une personne sourde qui vous tourne le dos ?",
-                    options: [
-                        "Lui tapoter doucement l'épaule ou entrer dans son champ de vision",
-                        "Parler plus fort en articulant exagérément",
-                        "Claquer des doigts près de son oreille"
-                    ],
-                    correct: 0,
-                    explanation: "Exact ! En culture sourde, un léger contact sur l'épaule, un geste de la main dans le champ visuel ou une petite vibration sur la table sont les réflexes naturels et respectueux."
-                },
-                {
-                    question: "Quel rôle joue l'expression du visage en Langue des Signes Française ?",
-                    options: [
-                        "Elle est purement décorative",
-                        "Elle est indispensable : elle porte la grammaire (questions, négation, intensité)",
-                        "Il vaut mieux garder un visage neutre pour ne pas distraire"
-                    ],
-                    correct: 1,
-                    explanation: "Tout à fait ! Sans les expressions du visage (sourcils levés ou froncés, regard, posture), une phrase en LSF perd sa structure grammaticale et ses nuances."
-                },
-                {
-                    question: "La langue des signes est-elle universelle dans le monde entier ?",
-                    options: [
-                        "Oui, toutes les personnes sourdes utilisent exactement les mêmes signes",
-                        "Non, chaque pays possède sa propre langue des signes (LSF, ASL, BSL…)",
-                        "Oui, elle a été inventée en 2005 par l'ONU"
-                    ],
-                    correct: 1,
-                    explanation: "Bonne réponse ! Chaque communauté nationale a développé sa propre langue des signes avec son histoire et sa grammaire (LSF en France, ASL aux États-Unis, etc.)."
-                },
-                {
-                    question: "À quoi sert principalement l'alphabet dactylologique en LSF ?",
-                    options: [
-                        "À épeler tous les mots de la phrase lettre par lettre",
-                        "À épeler les noms propres (prénoms, villes comme Saint-Gaudens) ou des mots sans signe établi",
-                        "À compter jusqu'à cent"
-                    ],
-                    correct: 1,
-                    explanation: "Bravo ! La dactylologie permet d'épeler les prénoms, les noms de lieux ou certains termes techniques, tandis que le reste de la conversation utilise des signes lexicaux."
-                },
-                {
-                    question: "Quelle est la règle d'or lors d'un Café Signes organisé par l'association ?",
-                    options: [
-                        "Échanger « sans voix » pour favoriser l'immersion visuelle et inclure tout le monde",
-                        "Savoir déjà signer couramment avant de venir",
-                        "Écrire toutes ses phrases sur un cahier"
-                    ],
-                    correct: 0,
-                    explanation: "Parfait ! Les Cafés Signes à Saint-Gaudens sont ouverts à tous les niveaux et privilégient l'échange sans voix dans une ambiance bienveillante."
-                }
-            ];
-
-            let currentQuestionIdx = 0;
-            let score = 0;
-            let answeredCurrent = false;
-
-            const quizProgressLabel = document.getElementById('quiz-progress-label');
-            const quizScoreLabel = document.getElementById('quiz-score-label');
-            const quizQuestionEl = document.getElementById('quiz-question');
-            const quizOptionsEl = document.getElementById('quiz-options');
-            const quizFeedbackEl = document.getElementById('quiz-feedback');
-            const quizNextBtn = document.getElementById('quiz-next-btn');
-            const quizContainer = document.getElementById('quiz-container');
-            const quizResult = document.getElementById('quiz-result');
-            const quizFinalScore = document.getElementById('quiz-final-score');
-            const quizFinalMessage = document.getElementById('quiz-final-message');
-            const quizRestartBtn = document.getElementById('quiz-restart-btn');
-
-            function loadQuestion() {
-                answeredCurrent = false;
-                const q = quizData[currentQuestionIdx];
-                quizProgressLabel.textContent = `Question ${currentQuestionIdx + 1} sur ${quizData.length}`;
-                quizScoreLabel.textContent = `Score : ${score} / ${quizData.length}`;
-                quizQuestionEl.textContent = q.question;
-                quizFeedbackEl.classList.add('hidden');
-                quizNextBtn.classList.add('hidden');
-
-                quizOptionsEl.innerHTML = q.options.map((opt, idx) => `
-                    <button type="button" data-idx="${idx}"
-                        class="quiz-opt-btn w-full text-left p-4 border border-ink bg-paper text-sm sm:text-base font-medium text-ink hover:bg-ochre/30 transition-colors flex items-start gap-3">
-                        <span class="inline-flex items-center justify-center w-6 h-6 shrink-0 border border-ink text-xs font-bold">${String.fromCharCode(65 + idx)}</span>
-                        <span>${opt}</span>
-                    </button>
-                `).join('');
-
-                document.querySelectorAll('.quiz-opt-btn').forEach(btn => {
-                    btn.addEventListener('click', () => handleAnswer(parseInt(btn.dataset.idx, 10)));
-                });
-            }
-
-            function handleAnswer(selectedIdx) {
-                if (answeredCurrent) return;
-                answeredCurrent = true;
-
-                const q = quizData[currentQuestionIdx];
-                const isCorrect = selectedIdx === q.correct;
-                if (isCorrect) {
-                    score++;
-                    quizScoreLabel.textContent = `Score : ${score} / ${quizData.length}`;
-                }
-
-                document.querySelectorAll('.quiz-opt-btn').forEach((btn, idx) => {
-                    btn.disabled = true;
-                    btn.classList.remove('hover:bg-ochre/30');
-                    if (idx === q.correct) {
-                        btn.classList.remove('bg-paper');
-                        btn.classList.add('bg-ochre', 'font-semibold');
-                    } else if (idx === selectedIdx && !isCorrect) {
-                        btn.classList.remove('bg-paper');
-                        btn.classList.add('bg-vermilion', 'text-paper', 'border-vermilion');
-                    } else {
-                        btn.classList.add('opacity-60');
-                    }
-                });
-
-                quizFeedbackEl.innerHTML = `<strong class="uppercase tracking-wider text-xs block mb-1">${isCorrect ? 'Bonne réponse !' : 'À retenir :'}</strong>${q.explanation}`;
-                quizFeedbackEl.classList.remove('hidden');
-
-                quizNextBtn.textContent = currentQuestionIdx < quizData.length - 1 ? 'Question suivante →' : 'Voir mon résultat →';
-                quizNextBtn.classList.remove('hidden');
-            }
-
-            quizNextBtn.addEventListener('click', () => {
-                currentQuestionIdx++;
-                if (currentQuestionIdx < quizData.length) {
-                    loadQuestion();
-                } else {
-                    quizContainer.classList.add('hidden');
-                    quizResult.classList.remove('hidden');
-                    quizFinalScore.textContent = `${score} / ${quizData.length}`;
-                    if (score === 5) {
-                        quizFinalMessage.textContent = "Sans faute ! Vous êtes fin prêt(e) pour échanger lors des Cafés Signes à Saint-Gaudens.";
-                    } else if (score >= 3) {
-                        quizFinalMessage.textContent = "Très beau score ! Vous maîtrisez déjà les essentiels de la communication visuelle et de la culture sourde.";
-                    } else {
-                        quizFinalMessage.textContent = "Un bon début ! Parcourez les Tips LSF ci-dessus et rejoignez-nous à Saint-Gaudens pour pratiquer en douceur.";
-                    }
-                }
-            });
-
-            quizRestartBtn.addEventListener('click', () => {
-                currentQuestionIdx = 0;
-                score = 0;
-                quizResult.classList.add('hidden');
-                quizContainer.classList.remove('hidden');
-                loadQuestion();
-            });
-
-            loadQuestion();
         });
     </script>
 
