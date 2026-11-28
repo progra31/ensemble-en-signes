@@ -3,97 +3,510 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ensemble en Signes Comminges — Site officiel</title>
-    <meta name="description" content="Site officiel de l'association Ensemble en Signes Comminges à Saint-Gaudens. Cafés signes.">
-    
+    <title>Soon...</title>
     <!-- Chargement de Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
-    
-    <!-- Typographies éditoriales : Instrument Serif & Inter -->
+    <!-- Chargement des polices Inter et JetBrains Mono -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
     
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        serif: ['"Instrument Serif"', 'Georgia', 'serif'],
-                        sans: ['Inter', 'system-ui', 'sans-serif'],
-                    },
-                    colors: {
-                        paper: '#FAF9F6',
-                        ink: '#0F2342',
-                        vermilion: '#C81D25',
-                        ochre: '#F4B400',
-                    }
-                }
+    <style>
+        /* Configuration de base et variables (Palette : Bleu foncé, Jaune, Rouge sur fond noir) */
+        :root {
+            --bg-dark: #050508;
+            --accent-deep-blue: #1e3a8a;
+            --accent-bright-blue: #2563eb;
+            --accent-yellow: #facc15;
+            --accent-red: #ef4444;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: #f8fafc;
+            font-family: 'Inter', sans-serif;
+            overflow: hidden;
+            user-select: none;
+        }
+
+        .font-mono-code {
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        /* Grille subtile teintée en bleu foncé en arrière-plan */
+        .bg-grid-pattern {
+            background-size: 60px 60px;
+            background-image: 
+                linear-gradient(to right, rgba(30, 58, 138, 0.22) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(30, 58, 138, 0.22) 1px, transparent 1px);
+            mask-image: radial-gradient(circle at center, black 35%, transparent 85%);
+            -webkit-mask-image: radial-gradient(circle at center, black 35%, transparent 85%);
+        }
+
+        /* Animations des éléments ambiants générés dynamiquement */
+        @keyframes floatAndFade {
+            0% {
+                opacity: 0;
+                transform: translateY(25px) scale(0.95);
+            }
+            20% {
+                opacity: var(--target-opacity, 0.25);
+                transform: translateY(0px) scale(1);
+            }
+            80% {
+                opacity: var(--target-opacity, 0.25);
+                transform: translateY(-20px) scale(1.02);
+            }
+            100% {
+                opacity: 0;
+                transform: translateY(-45px) scale(0.98);
             }
         }
-    </script>
+
+        @keyframes pulseRing {
+            0% {
+                opacity: 0;
+                transform: scale(0.6);
+            }
+            30% {
+                opacity: var(--target-opacity, 0.2);
+            }
+            100% {
+                opacity: 0;
+                transform: scale(1.6);
+            }
+        }
+
+        @keyframes codeScroll {
+            0% {
+                opacity: 0;
+                transform: translateX(-15px);
+            }
+            15% {
+                opacity: var(--target-opacity, 0.28);
+                transform: translateX(0);
+            }
+            85% {
+                opacity: var(--target-opacity, 0.28);
+                transform: translateX(10px);
+            }
+            100% {
+                opacity: 0;
+                transform: translateX(25px);
+            }
+        }
+
+        .ambient-float {
+            animation: floatAndFade var(--duration, 9s) cubic-bezier(0.22, 1, 0.36, 1) forwards;
+            will-change: transform, opacity;
+        }
+
+        .ambient-pulse {
+            animation: pulseRing var(--duration, 8s) ease-out forwards;
+            will-change: transform, opacity;
+        }
+
+        .ambient-code {
+            animation: codeScroll var(--duration, 10s) ease-in-out forwards;
+            will-change: transform, opacity;
+        }
+
+        /* Effet de lueur bleu foncé / jaune / rouge sur le bouton principal */
+        .neon-btn {
+            position: relative;
+            background: linear-gradient(135deg, rgba(15, 44, 89, 0.85) 0%, rgba(23, 37, 84, 0.9) 100%);
+            border: 1px solid rgba(250, 204, 21, 0.65);
+            box-shadow: 0 0 22px rgba(29, 78, 216, 0.35), inset 0 0 12px rgba(250, 204, 21, 0.12);
+            transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .neon-btn:hover {
+            border-color: #facc15;
+            background: linear-gradient(135deg, rgba(29, 78, 216, 0.45) 0%, rgba(220, 38, 38, 0.28) 100%);
+            box-shadow: 0 0 30px rgba(250, 204, 21, 0.35), 0 0 45px rgba(239, 68, 68, 0.25);
+            transform: translateY(-2px);
+        }
+
+        .neon-btn:active {
+            transform: translateY(0px) scale(0.98);
+        }
+
+        /* Halo central protecteur pour garantir une lisibilité parfaite */
+        .center-backdrop {
+            background: radial-gradient(circle at center, rgba(5, 5, 8, 0.93) 0%, rgba(5, 5, 8, 0.78) 55%, rgba(5, 5, 8, 0) 100%);
+        }
+    </style>
 </head>
-<body class="bg-paper text-ink font-sans antialiased min-h-screen flex flex-col justify-between selection:bg-ochre selection:text-ink">
+<body class="relative w-screen h-screen flex items-center justify-center overflow-hidden selection:bg-yellow-400/30 selection:text-yellow-200">
 
-    <!-- Conteneur éditorial principal -->
-    <div class="w-full max-w-4xl mx-auto px-6 sm:px-12 pt-10 sm:pt-16 pb-12 flex-grow flex flex-col justify-between">
+    <!-- Couche 1 : Grille bleu foncé et halos lumineux bleu foncé, jaune et rouge -->
+    <div class="fixed inset-0 bg-grid-pattern pointer-events-none z-0"></div>
+    <div class="fixed top-1/4 left-1/4 w-[28rem] h-[28rem] bg-blue-900/25 rounded-full blur-[130px] pointer-events-none z-0"></div>
+    <div class="fixed bottom-1/4 right-1/4 w-96 h-96 bg-red-600/10 rounded-full blur-[130px] pointer-events-none z-0"></div>
+    <div class="fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-80 h-80 bg-yellow-400/5 rounded-full blur-[110px] pointer-events-none z-0"></div>
+
+    <!-- Couche 2 : Conteneur dynamique des animations d'arrière-plan (Code, Formes, SVG Comminges & Signes) -->
+    <div id="ambient-layer" class="fixed inset-0 pointer-events-none z-10 overflow-hidden transition-transform duration-300 ease-out"></div>
+
+    <!-- Couche 3 : Contenu Principal Centré -->
+    <main class="relative z-20 w-full max-w-4xl px-6 sm:px-10 py-12 flex flex-col items-center text-center center-backdrop rounded-3xl">
         
-        <!-- EN-TÊTE SOBRE -->
-        <header class="border-b border-ink pb-6 flex flex-wrap items-baseline justify-between gap-4">
-            <div class="flex items-center gap-3">
-                <span class="inline-block w-2.5 h-2.5 bg-vermilion" aria-hidden="true"></span>
-                <span class="text-xs font-medium uppercase tracking-[0.2em] text-ink">
-                    Site officiel
-                </span>
-            </div>
-            <div class="text-xs font-medium uppercase tracking-[0.18em] text-ink/80">
-                Saint-Gaudens
-            </div>
-        </header>
+        <!-- Badge de statut -->
+        <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-blue-950/50 border border-blue-800/60 backdrop-blur-md mb-8 shadow-lg">
+            <span class="relative flex h-2.5 w-2.5">
+                <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-red-500 opacity-75"></span>
+                <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-yellow-400"></span>
+            </span>
+            <span class="text-xs sm:text-sm font-medium tracking-wider uppercase text-yellow-200/90">
+                En cours de préparation • Comminges
+            </span>
+        </div>
 
-        <!-- CORPS ÉDITORIAL : TITRE & ACTIVITÉ -->
-        <main class="my-16 sm:my-24">
-            <!-- Titre principal -->
-            <h1 class="font-serif text-5xl sm:text-7xl md:text-[5.5rem] leading-[0.98] tracking-tight text-ink font-normal">
-                Ensemble en Signes<br>
-                <span class="italic">Comminges</span>
-            </h1>
+        <!-- Titre Principal -->
+        <h1 class="text-3xl sm:text-5xl md:text-6xl font-extrabold tracking-tight leading-[1.15] text-white mb-6 drop-shadow-[0_4px_24px_rgba(0,0,0,0.9)]">
+            Ouverture du site de 
+            <span class="block mt-2 bg-gradient-to-r from-blue-400 via-yellow-400 to-red-500 bg-clip-text text-transparent">
+                Ensemble en Signes Comminges
+            </span>
+            <span class="block mt-2 text-yellow-400 font-bold">bientôt</span>
+        </h1>
 
-            <!-- Repère géométrique tricolore minimaliste (Bleu foncé / Rouge / Jaune) -->
-            <div class="mt-10 mb-12 flex items-center" aria-hidden="true">
-                <div class="h-[2px] w-24 bg-ink"></div>
-                <div class="h-[2px] w-10 bg-vermilion"></div>
-                <div class="h-2.5 w-2.5 bg-ochre ml-2"></div>
+        <!-- Sous-titre discret -->
+        <p class="text-sm sm:text-base md:text-lg text-slate-300 max-w-xl mb-10 font-light leading-relaxed">
+            Un nouvel espace numérique dédié à la Langue des Signes, au partage et à l'accessibilité au cœur de nos montagnes.
+        </p>
+
+        <!-- Bouton d'action interactif -->
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-4 w-full sm:w-auto">
+            <button id="test-access-btn" type="button" class="neon-btn group w-full sm:w-auto px-8 py-4 rounded-2xl text-base sm:text-lg font-semibold text-yellow-300 flex items-center justify-center gap-3 cursor-pointer">
+                <span>Accéder a la version de test</span>
+                <svg class="w-5 h-5 text-red-400 transition-transform duration-300 group-hover:translate-x-1 group-hover:text-yellow-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"></path>
+                </svg>
+            </button>
+        </div>
+    </main>
+
+    <!-- Modale élégante pour l'accès à la version de test -->
+    <div id="test-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/85 backdrop-blur-md transition-opacity duration-300 opacity-0" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        <div id="modal-card" class="relative w-full max-w-md rounded-3xl bg-[#070b19] border border-blue-800/70 p-6 sm:p-8 shadow-[0_0_50px_rgba(30,58,138,0.45)] transform scale-95 transition-all duration-300">
+            
+            <!-- Liseré supérieur tricolore (Bleu foncé / Jaune / Rouge) -->
+            <div class="absolute top-0 left-8 right-8 h-[2px] bg-gradient-to-r from-blue-600 via-yellow-400 to-red-500 rounded-full"></div>
+
+            <!-- Bouton fermer -->
+            <button id="close-modal-btn" type="button" aria-label="Fermer" class="absolute top-5 right-5 p-2 rounded-xl text-slate-400 hover:text-yellow-300 hover:bg-blue-950/60 transition-colors cursor-pointer">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                </svg>
+            </button>
+
+            <!-- Icône de prévisualisation -->
+            <div class="w-12 h-12 rounded-2xl bg-blue-950/80 border border-yellow-400/40 flex items-center justify-center text-yellow-400 mb-5 shadow-[0_0_20px_rgba(250,204,21,0.15)]">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"></path>
+                </svg>
             </div>
 
-            <!-- Mention de l'activité : Cafés signes -->
-            <section aria-labelledby="activite-heading" class="border-t border-ink/20 pt-8 max-w-xl">
-                <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2 sm:gap-8">
-                    <span class="text-xs font-medium uppercase tracking-[0.18em] text-vermilion shrink-0">
-                        Activité
-                    </span>
-                    <h2 id="activite-heading" class="font-serif text-3xl sm:text-4xl text-ink font-normal">
-                        Cafés signes
-                    </h2>
+            <h2 id="modal-title" class="text-xl sm:text-2xl font-bold text-white mb-2">
+                Environnement de Test <span class="text-yellow-400">(Bêta)</span>
+            </h2>
+            <p class="text-sm text-slate-300 leading-relaxed mb-6">
+                La version de prévisualisation de <strong class="text-yellow-300 font-medium">Ensemble en Signes Comminges</strong> est actuellement en cours de déploiement privé. Vous pouvez saisir un code d'accès anticipé ou revenir très prochainement.
+            </p>
+
+            <!-- Formulaire simulé d'accès bêta -->
+            <form id="beta-form" class="space-y-4">
+                <div>
+                    <label for="beta-code" class="block text-xs font-medium uppercase tracking-wider text-blue-300 mb-1.5">
+                        Code d'invitation (optionnel)
+                    </label>
+                    <input id="beta-code" type="text" placeholder="Ex: COMMINGES-2026" class="w-full px-4 py-3 rounded-xl bg-blue-950/40 border border-blue-800/70 text-white placeholder-slate-500 focus:outline-none focus:border-yellow-400 focus:ring-1 focus:ring-yellow-400 font-mono-code text-sm transition-all">
                 </div>
-            </section>
-        </main>
-
-        <!-- PIED DE PAGE AVEC BOUTON OPEN BETA -->
-        <footer class="border-t border-ink pt-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
-            <div class="text-xs uppercase tracking-[0.14em] text-ink/75">
-                Ensemble en Signes Comminges — Saint-Gaudens
-            </div>
-
-            <!-- Lien vers ./beta depuis la racine -->
-            <a href="./beta"
-               class="inline-flex items-center gap-3 px-5 py-2.5 bg-ochre text-ink border border-ink text-xs font-semibold uppercase tracking-[0.18em] transition-colors duration-150 hover:bg-vermilion hover:text-paper hover:border-vermilion focus:outline-none focus:ring-2 focus:ring-ink focus:ring-offset-2 focus:ring-offset-paper">
-                <span>OPEN BETA</span>
-                <span aria-hidden="true">→</span>
-            </a>
-        </footer>
-
+                <div id="beta-feedback" class="hidden text-xs rounded-xl px-3.5 py-2.5 border"></div>
+                <div class="flex items-center justify-end gap-3 pt-2">
+                    <button type="button" id="cancel-modal-btn" class="px-4 py-2.5 rounded-xl text-sm font-medium text-slate-300 hover:text-white hover:bg-blue-950/60 transition-colors cursor-pointer">
+                        Fermer
+                    </button>
+                    <button type="submit" class="px-5 py-2.5 rounded-xl text-sm font-bold bg-gradient-to-r from-yellow-400 to-amber-500 hover:from-yellow-300 hover:to-yellow-400 text-slate-950 shadow-[0_0_20px_rgba(250,204,21,0.3)] transition-all cursor-pointer">
+                        Vérifier l'accès
+                    </button>
+                </div>
+            </form>
+        </div>
     </div>
 
+    <script>
+        /**
+         * Gestionnaire des animations ambiantes en arrière-plan
+         * Palette exclusive : Bleu foncé (#0f2c59, #1d4ed8), Jaune (#facc15), Rouge (#ef4444)
+         */
+        document.addEventListener('DOMContentLoaded', () => {
+            const ambientLayer = document.getElementById('ambient-layer');
+            const maxConcurrentElements = 12;
+
+            // Extraits de code réalistes liés au projet
+            const codeSnippets = [
+                `const association = "Ensemble en Signes Comminges";`,
+                `function initLSF(region = "Comminges") {\n  return { accessibilite: true, partage: "100%" };\n}`,
+                `<SignLanguage wave="active" theme="comminges" />`,
+                `// Connexion des mains et des regards\nexport const bridge = createCommunication();`,
+                `@keyframes signeDoux {\n  0% { transform: translateY(0); }\n  100% { transform: translateY(-8px); }\n}`,
+                `const palette = ["#0f2c59", "#facc15", "#ef4444"];`,
+                `await deploySite({ target: "ensemble-en-signes.fr" });`,
+                `01001100 01010011 01000110 // Langue des Signes`
+            ];
+
+            // Styles de blocs de code alternant bleu foncé, jaune et rouge
+            const codeThemes = [
+                'text-blue-300 bg-blue-950/50 border-blue-700/50',
+                'text-yellow-300 bg-blue-950/40 border-yellow-400/40',
+                'text-red-300 bg-red-950/30 border-red-500/40'
+            ];
+
+            // Illustrations SVG vectorielles stylisées (Comminges, Signes/Mains, Ondes) avec dégradés bleu foncé / jaune / rouge
+            const svgTemplates = [
+                // 1. Chaîne de montagnes minimaliste (Comminges / Pyrénées) - Bleu foncé & Jaune
+                `<svg class="w-36 h-24" viewBox="0 0 180 100" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <defs>
+                        <linearGradient id="gradMountain" x1="0%" y1="0%" x2="100%" y2="0%">
+                            <stop offset="0%" stop-color="#1d4ed8" />
+                            <stop offset="55%" stop-color="#facc15" />
+                            <stop offset="100%" stop-color="#ef4444" />
+                        </linearGradient>
+                    </defs>
+                    <path d="M10 85 L55 30 L85 65 L115 20 L170 85" stroke="url(#gradMountain)" />
+                    <path d="M43 45 L55 52 L67 44" stroke="#facc15" stroke-opacity="0.85" />
+                    <path d="M101 38 L115 46 L128 36" stroke="#ef4444" stroke-opacity="0.85" />
+                    <line x1="5" y1="85" x2="175" y2="85" stroke="#1e3a8a" stroke-opacity="0.7" />
+                </svg>`,
+
+                // 2. Main stylisée / Symbole d'expression et de signe - Jaune & Rouge
+                `<svg class="w-24 h-24" viewBox="0 0 100 100" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M35 55 V25 C35 21 41 21 41 25 V50" stroke="#facc15" />
+                    <path d="M41 48 V18 C41 14 47 14 47 18 V48" stroke="#facc15" />
+                    <path d="M47 48 V22 C47 18 53 18 53 22 V50" stroke="#facc15" />
+                    <path d="M53 52 V30 C53 26 59 26 59 30 V58 C59 72 48 82 36 82 C25 82 18 73 18 62 V50 C18 46 24 46 24 50 V58" stroke="#2563eb" />
+                    <path d="M68 25 C75 32 75 44 68 51" stroke="#ef4444" stroke-dasharray="3 3" />
+                    <path d="M75 19 C85 30 85 46 75 57" stroke="#ef4444" stroke-opacity="0.75" />
+                </svg>`,
+
+                // 3. Ondes de communication visuelle & connexion - Bleu foncé, Jaune & Rouge
+                `<svg class="w-28 h-28" viewBox="0 0 120 120" fill="none" stroke-width="1.6">
+                    <circle cx="60" cy="60" r="14" stroke="#facc15" />
+                    <circle cx="60" cy="60" r="28" stroke="#2563eb" stroke-dasharray="6 4" />
+                    <circle cx="60" cy="60" r="44" stroke="#ef4444" stroke-opacity="0.75" />
+                    <circle cx="60" cy="32" r="3.5" fill="#facc15" />
+                    <circle cx="84" cy="74" r="3.5" fill="#ef4444" />
+                </svg>`,
+
+                // 4. Étoile / Boussole du Comminges et constellation - Rouge & Jaune
+                `<svg class="w-24 h-24" viewBox="0 0 100 100" fill="none" stroke-width="1.6">
+                    <polygon points="50,10 58,42 90,50 58,58 50,90 42,58 10,50 42,42" stroke="#ef4444" />
+                    <circle cx="50" cy="50" r="7" stroke="#facc15" fill="#0f2c59" />
+                </svg>`
+            ];
+
+            /**
+             * Calcule une position aléatoire en évitant le centre direct pour préserver la lisibilité
+             */
+            function getSafePosition() {
+                let x, y;
+                const zone = Math.floor(Math.random() * 4);
+                switch (zone) {
+                    case 0: // Haut
+                        x = 5 + Math.random() * 85;
+                        y = 4 + Math.random() * 20;
+                        break;
+                    case 1: // Bas
+                        x = 5 + Math.random() * 85;
+                        y = 74 + Math.random() * 18;
+                        break;
+                    case 2: // Gauche
+                        x = 3 + Math.random() * 20;
+                        y = 15 + Math.random() * 68;
+                        break;
+                    case 3: // Droite
+                        x = 74 + Math.random() * 20;
+                        y = 15 + Math.random() * 68;
+                        break;
+                }
+                return { x, y };
+            }
+
+            /**
+             * Crée et insère un élément ambiant (code, forme ou illustration SVG)
+             */
+            function spawnAmbientElement() {
+                if (!ambientLayer || ambientLayer.children.length >= maxConcurrentElements) return;
+
+                const typeRoll = Math.random();
+                const el = document.createElement('div');
+                const pos = getSafePosition();
+                const duration = (7 + Math.random() * 6).toFixed(1);
+
+                el.style.position = 'absolute';
+                el.style.left = `${pos.x}%`;
+                el.style.top = `${pos.y}%`;
+                el.style.setProperty('--duration', `${duration}s`);
+
+                if (typeRoll < 0.38) {
+                    // Type 1 : Ligne/bloc de code coloré (Bleu foncé, Jaune ou Rouge)
+                    const snippet = codeSnippets[Math.floor(Math.random() * codeSnippets.length)];
+                    const themeClass = codeThemes[Math.floor(Math.random() * codeThemes.length)];
+                    el.className = `ambient-code font-mono-code text-[11px] sm:text-xs ${themeClass} border px-3 py-2 rounded-lg backdrop-blur-[2px] whitespace-pre shadow-sm`;
+                    el.style.setProperty('--target-opacity', (0.28 + Math.random() * 0.18).toFixed(2));
+                    el.textContent = snippet;
+                } else if (typeRoll < 0.72) {
+                    // Type 2 : Illustration SVG thématique
+                    const svg = svgTemplates[Math.floor(Math.random() * svgTemplates.length)];
+                    el.className = 'ambient-float';
+                    el.style.setProperty('--target-opacity', (0.32 + Math.random() * 0.22).toFixed(2));
+                    el.innerHTML = svg;
+                } else {
+                    // Type 3 : Forme géométrique abstraite (Cercles, Triangles, Carrés, Grilles)
+                    const shapeType = Math.floor(Math.random() * 4);
+                    const colorChoice = Math.floor(Math.random() * 3); // 0: bleu foncé, 1: jaune, 2: rouge
+
+                    if (shapeType === 0) {
+                        // Cercle concentrique pulsant
+                        const size = 60 + Math.floor(Math.random() * 90);
+                        const borderClass = colorChoice === 0
+                            ? 'border-blue-600/60'
+                            : colorChoice === 1
+                                ? 'border-yellow-400/50'
+                                : 'border-red-500/50';
+                        el.style.width = `${size}px`;
+                        el.style.height = `${size}px`;
+                        el.className = `ambient-pulse rounded-full border-2 ${borderClass}`;
+                        el.style.setProperty('--target-opacity', '0.35');
+                    } else if (shapeType === 1) {
+                        // Petite grille de points tricolores
+                        el.className = 'ambient-float grid grid-cols-4 gap-2.5';
+                        el.style.setProperty('--target-opacity', '0.38');
+                        const dotColors = ['bg-blue-600', 'bg-yellow-400', 'bg-red-500'];
+                        for (let i = 0; i < 16; i++) {
+                            const dot = document.createElement('span');
+                            dot.className = `w-1.5 h-1.5 rounded-full ${dotColors[i % 3]}`;
+                            el.appendChild(dot);
+                        }
+                    } else if (shapeType === 2) {
+                        // Carré / Losange géométrique
+                        const size = 44 + Math.floor(Math.random() * 40);
+                        const styleClass = colorChoice === 0
+                            ? 'border-blue-700 bg-blue-950/30'
+                            : colorChoice === 1
+                                ? 'border-yellow-400/70 bg-yellow-400/5'
+                                : 'border-red-500/70 bg-red-500/5';
+                        el.style.width = `${size}px`;
+                        el.style.height = `${size}px`;
+                        el.className = `ambient-float rounded-xl border ${styleClass} rotate-12`;
+                        el.style.setProperty('--target-opacity', '0.32');
+                    } else {
+                        // Triangle SVG géométrique
+                        const strokeHex = colorChoice === 0 ? '#1d4ed8' : colorChoice === 1 ? '#facc15' : '#ef4444';
+                        el.className = 'ambient-float';
+                        el.style.setProperty('--target-opacity', '0.38');
+                        el.innerHTML = `<svg class="w-16 h-16" viewBox="0 0 60 60" fill="none">
+                            <polygon points="30,6 54,50 6,50" stroke="${strokeHex}" stroke-width="1.8" />
+                        </svg>`;
+                    }
+                }
+
+                ambientLayer.appendChild(el);
+
+                // Nettoyage automatique à la fin de l'animation
+                setTimeout(() => {
+                    if (el.parentNode) {
+                        el.parentNode.removeChild(el);
+                    }
+                }, parseFloat(duration) * 1000 + 100);
+            }
+
+            // Lancement initial échelonné pour habiller immédiatement l'espace
+            for (let i = 0; i < 6; i++) {
+                setTimeout(spawnAmbientElement, i * 550);
+            }
+
+            // Apparition régulière de nouveaux éléments
+            setInterval(spawnAmbientElement, 1800);
+
+            // Effet de parallaxe très doux au mouvement de la souris
+            document.addEventListener('mousemove', (e) => {
+                const moveX = (e.clientX / window.innerWidth - 0.5) * -18;
+                const moveY = (e.clientY / window.innerHeight - 0.5) * -18;
+                ambientLayer.style.transform = `translate3d(${moveX}px, ${moveY}px, 0)`;
+            });
+
+            /**
+             * Gestion de la modale interactive "Accéder a la version de test"
+             */
+            const testBtn = document.getElementById('test-access-btn');
+            const modal = document.getElementById('test-modal');
+            const modalCard = document.getElementById('modal-card');
+            const closeBtn = document.getElementById('close-modal-btn');
+            const cancelBtn = document.getElementById('cancel-modal-btn');
+            const betaForm = document.getElementById('beta-form');
+            const betaInput = document.getElementById('beta-code');
+            const betaFeedback = document.getElementById('beta-feedback');
+
+            function openModal() {
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+                betaFeedback.classList.add('hidden');
+                betaInput.value = '';
+                requestAnimationFrame(() => {
+                    modal.classList.remove('opacity-0');
+                    modalCard.classList.remove('scale-95');
+                    modalCard.classList.add('scale-100');
+                });
+            }
+
+            function closeModal() {
+                modal.classList.add('opacity-0');
+                modalCard.classList.remove('scale-100');
+                modalCard.classList.add('scale-95');
+                setTimeout(() => {
+                    modal.classList.add('hidden');
+                    modal.classList.remove('flex');
+                }, 300);
+            }
+
+            testBtn.addEventListener('click', openModal);
+            closeBtn.addEventListener('click', closeModal);
+            cancelBtn.addEventListener('click', closeModal);
+
+            // Fermer en cliquant sur l'arrière-plan de la modale
+            modal.addEventListener('click', (e) => {
+                if (e.target === modal) closeModal();
+            });
+
+            // Fermer avec la touche Échap
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape' && !modal.classList.contains('hidden')) {
+                    closeModal();
+                }
+            });
+
+            // Gestion du formulaire de code de test (Messages harmonisés en Jaune et Rouge)
+            betaForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const code = betaInput.value.trim();
+                betaFeedback.classList.remove(
+                    'hidden',
+                    'border-red-500/40', 'bg-red-950/40', 'text-red-200',
+                    'border-yellow-400/40', 'bg-yellow-950/30', 'text-yellow-200'
+                );
+
+                if (!code) {
+                    betaFeedback.classList.add('border-yellow-400/40', 'bg-yellow-950/30', 'text-yellow-200');
+                    betaFeedback.textContent = "L'accès public à la version de test sera activé très prochainement. Merci de votre patience !";
+                } else {
+                    betaFeedback.classList.add('border-red-500/40', 'bg-red-950/40', 'text-red-200');
+                    betaFeedback.textContent = `Le code « ${code} » n'est pas encore actif ou le serveur de prévisualisation est en maintenance.`;
+                }
+            });
+        });
+    </script>
 </body>
 </html>
