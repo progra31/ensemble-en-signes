@@ -3,513 +3,359 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Soon...</title>
-    <!-- Chargement de Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Chargement des polices Inter et JetBrains Mono -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-    
+    <title>Soon... - Ensemble en Signes Comminges</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Fira+Code:wght@400;700&display=swap" rel="stylesheet">
     <style>
-        /* Configuration de base et variables (Palette : Bleu foncé, Jaune, Rouge sur fond noir) */
         :root {
-            --bg-dark: #050508;
-            --accent-deep-blue: #1e3a8a;
-            --accent-bright-blue: #2563eb;
-            --accent-yellow: #facc15;
-            --accent-red: #ef4444;
+            --bg-color: #050508;
+            --blue-dark: #1e3a8a;
+            --blue-glow: #3b82f6;
+            --yellow: #facc15;
+            --red: #ef4444;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
         }
 
         body {
-            background-color: var(--bg-dark);
-            color: #f8fafc;
-            font-family: 'Inter', sans-serif;
-            overflow: hidden;
-            user-select: none;
-        }
-
-        .font-mono-code {
-            font-family: 'JetBrains Mono', monospace;
-        }
-
-        /* Grille subtile teintée en bleu foncé en arrière-plan */
-        .bg-grid-pattern {
-            background-size: 60px 60px;
-            background-image: 
-                linear-gradient(to right, rgba(30, 58, 138, 0.22) 1px, transparent 1px),
-                linear-gradient(to bottom, rgba(30, 58, 138, 0.22) 1px, transparent 1px);
-            mask-image: radial-gradient(circle at center, black 35%, transparent 85%);
-            -webkit-mask-image: radial-gradient(circle at center, black 35%, transparent 85%);
-        }
-
-        /* Animations des éléments ambiants générés dynamiquement */
-        @keyframes floatAndFade {
-            0% {
-                opacity: 0;
-                transform: translateY(25px) scale(0.95);
-            }
-            20% {
-                opacity: var(--target-opacity, 0.25);
-                transform: translateY(0px) scale(1);
-            }
-            80% {
-                opacity: var(--target-opacity, 0.25);
-                transform: translateY(-20px) scale(1.02);
-            }
-            100% {
-                opacity: 0;
-                transform: translateY(-45px) scale(0.98);
-            }
-        }
-
-        @keyframes pulseRing {
-            0% {
-                opacity: 0;
-                transform: scale(0.6);
-            }
-            30% {
-                opacity: var(--target-opacity, 0.2);
-            }
-            100% {
-                opacity: 0;
-                transform: scale(1.6);
-            }
-        }
-
-        @keyframes codeScroll {
-            0% {
-                opacity: 0;
-                transform: translateX(-15px);
-            }
-            15% {
-                opacity: var(--target-opacity, 0.28);
-                transform: translateX(0);
-            }
-            85% {
-                opacity: var(--target-opacity, 0.28);
-                transform: translateX(10px);
-            }
-            100% {
-                opacity: 0;
-                transform: translateX(25px);
-            }
-        }
-
-        .ambient-float {
-            animation: floatAndFade var(--duration, 9s) cubic-bezier(0.22, 1, 0.36, 1) forwards;
-            will-change: transform, opacity;
-        }
-
-        .ambient-pulse {
-            animation: pulseRing var(--duration, 8s) ease-out forwards;
-            will-change: transform, opacity;
-        }
-
-        .ambient-code {
-            animation: codeScroll var(--duration, 10s) ease-in-out forwards;
-            will-change: transform, opacity;
-        }
-
-        /* Effet de lueur bleu foncé / jaune / rouge sur le bouton principal */
-        .neon-btn {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            font-family: 'Outfit', sans-serif;
+            min-height: 100vh;
+            overflow-x: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
             position: relative;
-            background: linear-gradient(135deg, rgba(15, 44, 89, 0.85) 0%, rgba(23, 37, 84, 0.9) 100%);
-            border: 1px solid rgba(250, 204, 21, 0.65);
-            box-shadow: 0 0 22px rgba(29, 78, 216, 0.35), inset 0 0 12px rgba(250, 204, 21, 0.12);
-            transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
         }
 
-        .neon-btn:hover {
-            border-color: #facc15;
-            background: linear-gradient(135deg, rgba(29, 78, 216, 0.45) 0%, rgba(220, 38, 38, 0.28) 100%);
-            box-shadow: 0 0 30px rgba(250, 204, 21, 0.35), 0 0 45px rgba(239, 68, 68, 0.25);
-            transform: translateY(-2px);
+        /* Arrière-plan animé dynamique */
+        .background-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+            overflow: hidden;
+            opacity: 0.25;
         }
 
-        .neon-btn:active {
-            transform: translateY(0px) scale(0.98);
+        .floating-code {
+            position: absolute;
+            font-family: 'Fira Code', monospace;
+            font-size: 0.85rem;
+            color: var(--blue-glow);
+            white-space: nowrap;
+            animation: floatCode 20s linear infinite;
+            opacity: 0.4;
         }
 
-        /* Halo central protecteur pour garantir une lisibilité parfaite */
-        .center-backdrop {
-            background: radial-gradient(circle at center, rgba(5, 5, 8, 0.93) 0%, rgba(5, 5, 8, 0.78) 55%, rgba(5, 5, 8, 0) 100%);
+        @keyframes floatCode {
+            0% { transform: translateY(105vh) translateX(0); opacity: 0; }
+            10% { opacity: 0.6; }
+            90% { opacity: 0.6; }
+            100% { transform: translateY(-10vh) translateX(50px); opacity: 0; }
+        }
+
+        .floating-shape {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(40px);
+            animation: pulseShape 8s ease-in-out infinite alternate;
+        }
+
+        @keyframes pulseShape {
+            0% { transform: scale(1) translate(0, 0); opacity: 0.3; }
+            100% { transform: scale(1.3) translate(30px, -30px); opacity: 0.6; }
+        }
+
+        .svg-decor {
+            position: absolute;
+            opacity: 0.2;
+            animation: floatSvg 12s ease-in-out infinite alternate;
+        }
+
+        @keyframes floatSvg {
+            0% { transform: translateY(0) rotate(0deg); }
+            100% { transform: translateY(-20px) rotate(5deg); }
+        }
+
+        /* Contenu Principal */
+        .container {
+            position: relative;
+            z-index: 10;
+            text-align: center;
+            padding: 2rem;
+            max-width: 900px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 2rem;
+        }
+
+        .badge {
+            background: linear-gradient(135deg, rgba(30, 58, 138, 0.4), rgba(239, 68, 68, 0.2));
+            border: 1px solid var(--yellow);
+            color: var(--yellow);
+            padding: 0.5rem 1.25rem;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            box-shadow: 0 0 15px rgba(250, 204, 21, 0.2);
+            animation: badgeGlow 3s ease-in-out infinite alternate;
+        }
+
+        @keyframes badgeGlow {
+            0% { box-shadow: 0 0 10px rgba(250, 204, 21, 0.2); }
+            100% { box-shadow: 0 0 25px rgba(239, 68, 68, 0.4); }
+        }
+
+        h1 {
+            font-size: clamp(2.2rem, 5vw, 4.2rem);
+            font-weight: 800;
+            line-height: 1.2;
+            letter-spacing: -0.02em;
+            background: linear-gradient(135deg, var(--text-main) 30%, var(--yellow) 70%, var(--red) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+
+        p.subtitle {
+            font-size: 1.15rem;
+            color: var(--text-muted);
+            max-width: 600px;
+            line-height: 1.6;
+        }
+
+        /* Bouton Stylé Bleu/Jaune/Rouge */
+        .btn-test {
+            margin-top: 1rem;
+            background: linear-gradient(135deg, var(--blue-dark), #0f172a);
+            color: var(--text-main);
+            border: 2px solid var(--yellow);
+            padding: 1rem 2.5rem;
+            font-size: 1.1rem;
+            font-weight: 600;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 4px 20px rgba(30, 58, 138, 0.5);
+            display: inline-flex;
+            align-items: center;
+            gap: 0.75rem;
+            text-decoration: none;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-test::before {
+            content: '';
+            position: absolute;
+            top: 0; left: -100%;
+            width: 100%; height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(250, 204, 21, 0.2), transparent);
+            transition: 0.5s;
+        }
+
+        .btn-test:hover::before {
+            left: 100%;
+        }
+
+        .btn-test:hover {
+            border-color: var(--red);
+            background: linear-gradient(135deg, #1e293b, var(--blue-dark));
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(239, 68, 68, 0.4);
+        }
+
+        /* Écran de compte à rebours (overlay) */
+        .countdown-overlay {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(5, 5, 8, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 100;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: 1.5rem;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.4s ease;
+        }
+
+        .countdown-overlay.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .timer-circle {
+            width: 140px;
+            height: 140px;
+            border-radius: 50%;
+            border: 4px solid var(--blue-dark);
+            border-top: 4px solid var(--yellow);
+            border-right: 4px solid var(--red);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 3rem;
+            font-weight: 800;
+            font-family: 'Fira Code', monospace;
+            color: var(--yellow);
+            animation: spinTimer 1s linear infinite;
+            box-shadow: 0 0 30px rgba(59, 130, 246, 0.3);
+        }
+
+        @keyframes spinTimer {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Ajustement interne pour stopper la rotation du texte du timer */
+        .timer-text {
+            animation: counterSpin 1s linear infinite;
+        }
+        @keyframes counterSpin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(-360deg); }
+        }
+
+        .countdown-message {
+            font-size: 1.25rem;
+            color: var(--text-main);
+            text-align: center;
+            max-width: 450px;
+            line-height: 1.5;
+        }
+
+        .countdown-message span {
+            color: var(--yellow);
+            font-weight: 700;
+        }
+
+        footer {
+            position: absolute;
+            bottom: 1.5rem;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            letter-spacing: 0.5px;
+            z-index: 10;
         }
     </style>
 </head>
-<body class="relative w-screen h-screen flex items-center justify-center overflow-hidden selection:bg-yellow-400/30 selection:text-yellow-200">
+<body>
 
-    <!-- Couche 1 : Grille bleu foncé et halos lumineux bleu foncé, jaune et rouge -->
-    <div class="fixed inset-0 bg-grid-pattern pointer-events-none z-0"></div>
-    <div class="fixed top-1/4 left-1/4 w-[28rem] h-[28rem] bg-blue-900/25 rounded-full blur-[130px] pointer-events-none z-0"></div>
-    <div class="fixed bottom-1/4 right-1/4 w-96 h-96 bg-red-600/10 rounded-full blur-[130px] pointer-events-none z-0"></div>
-    <div class="fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-80 h-80 bg-yellow-400/5 rounded-full blur-[110px] pointer-events-none z-0"></div>
+    <!-- Arrière-plan animé (Formes, Code & Éléments SVG) -->
+    <div class="background-canvas" id="bgCanvas">
+        <!-- Formes lumineuses colorées -->
+        <div class="floating-shape" style="top: 10%; left: 15%; width: 250px; height: 250px; background: var(--blue-dark);"></div>
+        <div class="floating-shape" style="bottom: 20%; right: 15%; width: 300px; height: 300px; background: var(--red); animation-delay: -3s;"></div>
+        <div class="floating-shape" style="top: 50%; right: 30%; width: 200px; height: 200px; background: var(--yellow); animation-delay: -5s; opacity: 0.2;"></div>
 
-    <!-- Couche 2 : Conteneur dynamique des animations d'arrière-plan (Code, Formes, SVG Comminges & Signes) -->
-    <div id="ambient-layer" class="fixed inset-0 pointer-events-none z-10 overflow-hidden transition-transform duration-300 ease-out"></div>
+        <!-- Illustration Montagnes / Comminges Stylisées -->
+        <svg class="svg-decor" style="bottom: 5%; left: 5%; width: 350px;" viewBox="0 0 500 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M0 200L120 100L200 150L350 50L500 200H0Z" fill="var(--blue-dark)" opacity="0.4"/>
+            <path d="M80 200L220 120L310 170L420 90L500 200H80Z" stroke="var(--yellow)" stroke-width="2" opacity="0.3"/>
+        </svg>
 
-    <!-- Couche 3 : Contenu Principal Centré -->
-    <main class="relative z-20 w-full max-w-4xl px-6 sm:px-10 py-12 flex flex-col items-center text-center center-backdrop rounded-3xl">
+        <!-- Illustration Mains / Signes -->
+        <svg class="svg-decor" style="top: 15%; right: 8%; width: 180px;" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="100" cy="100" r="80" stroke="var(--red)" stroke-width="3" stroke-dasharray="10 15" opacity="0.5"/>
+            <path d="M60 120C60 90 90 70 110 90C130 110 110 140 90 140C70 140 60 130 60 120Z" fill="var(--blue-glow)" opacity="0.4"/>
+        </svg>
+    </div>
+
+    <!-- Contenu Principal -->
+    <main class="container">
+        <div class="badge">Bientôt disponible</div>
+        <h1>Ouverture du site de Ensemble en Signes Comminges bientôt</h1>
+        <p class="subtitle">Découvrez prochainement notre espace dédié à la Langue des Signes Française et au partage dans le Comminges.</p>
         
-        <!-- Badge de statut -->
-        <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-blue-950/50 border border-blue-800/60 backdrop-blur-md mb-8 shadow-lg">
-            <span class="relative flex h-2.5 w-2.5">
-                <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-red-500 opacity-75"></span>
-                <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-yellow-400"></span>
-            </span>
-            <span class="text-xs sm:text-sm font-medium tracking-wider uppercase text-yellow-200/90">
-                En cours de préparation • Comminges
-            </span>
-        </div>
-
-        <!-- Titre Principal -->
-        <h1 class="text-3xl sm:text-5xl md:text-6xl font-extrabold tracking-tight leading-[1.15] text-white mb-6 drop-shadow-[0_4px_24px_rgba(0,0,0,0.9)]">
-            Ouverture du site de 
-            <span class="block mt-2 bg-gradient-to-r from-blue-400 via-yellow-400 to-red-500 bg-clip-text text-transparent">
-                Ensemble en Signes Comminges
-            </span>
-            <span class="block mt-2 text-yellow-400 font-bold">bientôt</span>
-        </h1>
-
-        <!-- Sous-titre discret -->
-        <p class="text-sm sm:text-base md:text-lg text-slate-300 max-w-xl mb-10 font-light leading-relaxed">
-            Un nouvel espace numérique dédié à la Langue des Signes, au partage et à l'accessibilité au cœur de nos montagnes.
-        </p>
-
-        <!-- Bouton d'action interactif -->
-        <div class="flex flex-col sm:flex-row items-center justify-center gap-4 w-full sm:w-auto">
-            <button id="test-access-btn" type="button" class="neon-btn group w-full sm:w-auto px-8 py-4 rounded-2xl text-base sm:text-lg font-semibold text-yellow-300 flex items-center justify-center gap-3 cursor-pointer">
-                <span>Accéder a la version de test</span>
-                <svg class="w-5 h-5 text-red-400 transition-transform duration-300 group-hover:translate-x-1 group-hover:text-yellow-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"></path>
-                </svg>
-            </button>
-        </div>
+        <button class="btn-test" id="testBtn">
+            <span>Accéder a la version de test</span>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </button>
     </main>
 
-    <!-- Modale élégante pour l'accès à la version de test -->
-    <div id="test-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/85 backdrop-blur-md transition-opacity duration-300 opacity-0" role="dialog" aria-modal="true" aria-labelledby="modal-title">
-        <div id="modal-card" class="relative w-full max-w-md rounded-3xl bg-[#070b19] border border-blue-800/70 p-6 sm:p-8 shadow-[0_0_50px_rgba(30,58,138,0.45)] transform scale-95 transition-all duration-300">
-            
-            <!-- Liseré supérieur tricolore (Bleu foncé / Jaune / Rouge) -->
-            <div class="absolute top-0 left-8 right-8 h-[2px] bg-gradient-to-r from-blue-600 via-yellow-400 to-red-500 rounded-full"></div>
-
-            <!-- Bouton fermer -->
-            <button id="close-modal-btn" type="button" aria-label="Fermer" class="absolute top-5 right-5 p-2 rounded-xl text-slate-400 hover:text-yellow-300 hover:bg-blue-950/60 transition-colors cursor-pointer">
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
-                </svg>
-            </button>
-
-            <!-- Icône de prévisualisation -->
-            <div class="w-12 h-12 rounded-2xl bg-blue-950/80 border border-yellow-400/40 flex items-center justify-center text-yellow-400 mb-5 shadow-[0_0_20px_rgba(250,204,21,0.15)]">
-                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"></path>
-                </svg>
-            </div>
-
-            <h2 id="modal-title" class="text-xl sm:text-2xl font-bold text-white mb-2">
-                Environnement de Test <span class="text-yellow-400">(Bêta)</span>
-            </h2>
-            <p class="text-sm text-slate-300 leading-relaxed mb-6">
-                La version de prévisualisation de <strong class="text-yellow-300 font-medium">Ensemble en Signes Comminges</strong> est actuellement en cours de déploiement privé. Vous pouvez saisir un code d'accès anticipé ou revenir très prochainement.
-            </p>
-
-            <!-- Formulaire simulé d'accès bêta -->
-            <form id="beta-form" class="space-y-4">
-                <div>
-                    <label for="beta-code" class="block text-xs font-medium uppercase tracking-wider text-blue-300 mb-1.5">
-                        Code d'invitation (optionnel)
-                    </label>
-                    <input id="beta-code" type="text" placeholder="Ex: LSF-asso" class="w-full px-4 py-3 rounded-xl bg-blue-950/40 border border-blue-800/70 text-white placeholder-slate-500 focus:outline-none focus:border-yellow-400 focus:ring-1 focus:ring-yellow-400 font-mono-code text-sm transition-all">
-                </div>
-                <div id="beta-feedback" class="hidden text-xs rounded-xl px-3.5 py-2.5 border"></div>
-                <div class="flex items-center justify-end gap-3 pt-2">
-                    <button type="button" id="cancel-modal-btn" class="px-4 py-2.5 rounded-xl text-sm font-medium text-slate-300 hover:text-white hover:bg-blue-950/60 transition-colors cursor-pointer">
-                        Fermer
-                    </button>
-                    <button type="submit" class="px-5 py-2.5 rounded-xl text-sm font-bold bg-gradient-to-r from-yellow-400 to-amber-500 hover:from-yellow-300 hover:to-yellow-400 text-slate-950 shadow-[0_0_20px_rgba(250,204,21,0.3)] transition-all cursor-pointer">
-                        Vérifier l'accès
-                    </button>
-                </div>
-            </form>
+    <!-- Overlay de Compte à Rebours (15 secondes) -->
+    <div class="countdown-overlay" id="countdownOverlay">
+        <div class="timer-circle">
+            <div class="timer-text" id="timerNumber">15</div>
+        </div>
+        <div class="countdown-message">
+            Préparation de l'accès à la version de test...<br>Redirection dans <span id="secondsText">15</span> secondes.
         </div>
     </div>
 
+    <footer>
+        &copy; 2026 Ensemble en Signes Comminges - Tous droits réservés
+    </footer>
+
+    <!-- Script pour le code flottant et la redirection différée de 15s -->
     <script>
-        /**
-         * Gestionnaire des animations ambiantes en arrière-plan
-         * Palette exclusive : Bleu foncé (#0f2c59, #1d4ed8), Jaune (#facc15), Rouge (#ef4444)
-         */
-        document.addEventListener('DOMContentLoaded', () => {
-            const ambientLayer = document.getElementById('ambient-layer');
-            const maxConcurrentElements = 12;
+        // Génération dynamique de lignes de code en arrière-plan
+        const codeSnippets = [
+            "import { SignLanguage } from 'comminges.lsf';",
+            "const association = 'Ensemble en Signes';",
+            "function initBetaAccess() { return true; }",
+            "<div class='lsf-comminges'></div>",
+            "git commit -m 'Ouverture imminente 🚀'",
+            "styles.setColor('--yellow', '#facc15');",
+            "const region = 'Haute-Garonne';",
+            "let isReady = false; // Bientôt true"
+        ];
 
-            // Extraits de code réalistes liés au projet
-            const codeSnippets = [
-                `const association = "Ensemble en Signes Comminges";`,
-                `function initLSF(region = "Comminges") {\n  return { accessibilite: true, partage: "100%" };\n}`,
-                `<SignLanguage wave="active" theme="comminges" />`,
-                `// Connexion des mains et des regards\nexport const bridge = createCommunication();`,
-                `@keyframes signeDoux {\n  0% { transform: translateY(0); }\n  100% { transform: translateY(-8px); }\n}`,
-                `const palette = ["#0f2c59", "#facc15", "#ef4444"];`,
-                `await deploySite({ target: "ensemble-en-signes.fr" });`,
-                `01001100 01010011 01000110 // Langue des Signes`
-            ];
+        const canvas = document.getElementById('bgCanvas');
+        for (let i = 0; i < 12; i++) {
+            const div = document.createElement('div');
+            div.className = 'floating-code';
+            div.innerText = codeSnippets[Math.floor(Math.random() * codeSnippets.length)];
+            div.style.left = Math.random() * 85 + 'vw';
+            div.style.top = Math.random() * 100 + 'vh';
+            div.style.animationDuration = (15 + Math.random() * 15) + 's';
+            div.style.animationDelay = (Math.random() * 10) + 's';
+            canvas.appendChild(div);
+        }
 
-            // Styles de blocs de code alternant bleu foncé, jaune et rouge
-            const codeThemes = [
-                'text-blue-300 bg-blue-950/50 border-blue-700/50',
-                'text-yellow-300 bg-blue-950/40 border-yellow-400/40',
-                'text-red-300 bg-red-950/30 border-red-500/40'
-            ];
+        // Logique du bouton et du compte à rebours de 15 secondes
+        const testBtn = document.getElementById('testBtn');
+        const countdownOverlay = document.getElementById('countdownOverlay');
+        const timerNumber = document.getElementById('timerNumber');
+        const secondsText = document.getElementById('secondsText');
+        const targetUrl = 'https://ensemble-en-signes.comminges.workers.dev/beta';
 
-            // Illustrations SVG vectorielles stylisées (Comminges, Signes/Mains, Ondes) avec dégradés bleu foncé / jaune / rouge
-            const svgTemplates = [
-                // 1. Chaîne de montagnes minimaliste (Comminges / Pyrénées) - Bleu foncé & Jaune
-                `<svg class="w-36 h-24" viewBox="0 0 180 100" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                    <defs>
-                        <linearGradient id="gradMountain" x1="0%" y1="0%" x2="100%" y2="0%">
-                            <stop offset="0%" stop-color="#1d4ed8" />
-                            <stop offset="55%" stop-color="#facc15" />
-                            <stop offset="100%" stop-color="#ef4444" />
-                        </linearGradient>
-                    </defs>
-                    <path d="M10 85 L55 30 L85 65 L115 20 L170 85" stroke="url(#gradMountain)" />
-                    <path d="M43 45 L55 52 L67 44" stroke="#facc15" stroke-opacity="0.85" />
-                    <path d="M101 38 L115 46 L128 36" stroke="#ef4444" stroke-opacity="0.85" />
-                    <line x1="5" y1="85" x2="175" y2="85" stroke="#1e3a8a" stroke-opacity="0.7" />
-                </svg>`,
+        let countdownInterval;
 
-                // 2. Main stylisée / Symbole d'expression et de signe - Jaune & Rouge
-                `<svg class="w-24 h-24" viewBox="0 0 100 100" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M35 55 V25 C35 21 41 21 41 25 V50" stroke="#facc15" />
-                    <path d="M41 48 V18 C41 14 47 14 47 18 V48" stroke="#facc15" />
-                    <path d="M47 48 V22 C47 18 53 18 53 22 V50" stroke="#facc15" />
-                    <path d="M53 52 V30 C53 26 59 26 59 30 V58 C59 72 48 82 36 82 C25 82 18 73 18 62 V50 C18 46 24 46 24 50 V58" stroke="#2563eb" />
-                    <path d="M68 25 C75 32 75 44 68 51" stroke="#ef4444" stroke-dasharray="3 3" />
-                    <path d="M75 19 C85 30 85 46 75 57" stroke="#ef4444" stroke-opacity="0.75" />
-                </svg>`,
+        testBtn.addEventListener('click', () => {
+            let timeLeft = 15;
+            timerNumber.innerText = timeLeft;
+            secondsText.innerText = timeLeft;
+            countdownOverlay.classList.add('active');
 
-                // 3. Ondes de communication visuelle & connexion - Bleu foncé, Jaune & Rouge
-                `<svg class="w-28 h-28" viewBox="0 0 120 120" fill="none" stroke-width="1.6">
-                    <circle cx="60" cy="60" r="14" stroke="#facc15" />
-                    <circle cx="60" cy="60" r="28" stroke="#2563eb" stroke-dasharray="6 4" />
-                    <circle cx="60" cy="60" r="44" stroke="#ef4444" stroke-opacity="0.75" />
-                    <circle cx="60" cy="32" r="3.5" fill="#facc15" />
-                    <circle cx="84" cy="74" r="3.5" fill="#ef4444" />
-                </svg>`,
+            clearInterval(countdownInterval);
+            countdownInterval = setInterval(() => {
+                timeLeft--;
+                timerNumber.innerText = timeLeft;
+                secondsText.innerText = timeLeft;
 
-                // 4. Étoile / Boussole du Comminges et constellation - Rouge & Jaune
-                `<svg class="w-24 h-24" viewBox="0 0 100 100" fill="none" stroke-width="1.6">
-                    <polygon points="50,10 58,42 90,50 58,58 50,90 42,58 10,50 42,42" stroke="#ef4444" />
-                    <circle cx="50" cy="50" r="7" stroke="#facc15" fill="#0f2c59" />
-                </svg>`
-            ];
-
-            /**
-             * Calcule une position aléatoire en évitant le centre direct pour préserver la lisibilité
-             */
-            function getSafePosition() {
-                let x, y;
-                const zone = Math.floor(Math.random() * 4);
-                switch (zone) {
-                    case 0: // Haut
-                        x = 5 + Math.random() * 85;
-                        y = 4 + Math.random() * 20;
-                        break;
-                    case 1: // Bas
-                        x = 5 + Math.random() * 85;
-                        y = 74 + Math.random() * 18;
-                        break;
-                    case 2: // Gauche
-                        x = 3 + Math.random() * 20;
-                        y = 15 + Math.random() * 68;
-                        break;
-                    case 3: // Droite
-                        x = 74 + Math.random() * 20;
-                        y = 15 + Math.random() * 68;
-                        break;
+                if (timeLeft <= 0) {
+                    clearInterval(countdownInterval);
+                    window.location.href = targetUrl;
                 }
-                return { x, y };
-            }
-
-            /**
-             * Crée et insère un élément ambiant (code, forme ou illustration SVG)
-             */
-            function spawnAmbientElement() {
-                if (!ambientLayer || ambientLayer.children.length >= maxConcurrentElements) return;
-
-                const typeRoll = Math.random();
-                const el = document.createElement('div');
-                const pos = getSafePosition();
-                const duration = (7 + Math.random() * 6).toFixed(1);
-
-                el.style.position = 'absolute';
-                el.style.left = `${pos.x}%`;
-                el.style.top = `${pos.y}%`;
-                el.style.setProperty('--duration', `${duration}s`);
-
-                if (typeRoll < 0.38) {
-                    // Type 1 : Ligne/bloc de code coloré (Bleu foncé, Jaune ou Rouge)
-                    const snippet = codeSnippets[Math.floor(Math.random() * codeSnippets.length)];
-                    const themeClass = codeThemes[Math.floor(Math.random() * codeThemes.length)];
-                    el.className = `ambient-code font-mono-code text-[11px] sm:text-xs ${themeClass} border px-3 py-2 rounded-lg backdrop-blur-[2px] whitespace-pre shadow-sm`;
-                    el.style.setProperty('--target-opacity', (0.28 + Math.random() * 0.18).toFixed(2));
-                    el.textContent = snippet;
-                } else if (typeRoll < 0.72) {
-                    // Type 2 : Illustration SVG thématique
-                    const svg = svgTemplates[Math.floor(Math.random() * svgTemplates.length)];
-                    el.className = 'ambient-float';
-                    el.style.setProperty('--target-opacity', (0.32 + Math.random() * 0.22).toFixed(2));
-                    el.innerHTML = svg;
-                } else {
-                    // Type 3 : Forme géométrique abstraite (Cercles, Triangles, Carrés, Grilles)
-                    const shapeType = Math.floor(Math.random() * 4);
-                    const colorChoice = Math.floor(Math.random() * 3); // 0: bleu foncé, 1: jaune, 2: rouge
-
-                    if (shapeType === 0) {
-                        // Cercle concentrique pulsant
-                        const size = 60 + Math.floor(Math.random() * 90);
-                        const borderClass = colorChoice === 0
-                            ? 'border-blue-600/60'
-                            : colorChoice === 1
-                                ? 'border-yellow-400/50'
-                                : 'border-red-500/50';
-                        el.style.width = `${size}px`;
-                        el.style.height = `${size}px`;
-                        el.className = `ambient-pulse rounded-full border-2 ${borderClass}`;
-                        el.style.setProperty('--target-opacity', '0.35');
-                    } else if (shapeType === 1) {
-                        // Petite grille de points tricolores
-                        el.className = 'ambient-float grid grid-cols-4 gap-2.5';
-                        el.style.setProperty('--target-opacity', '0.38');
-                        const dotColors = ['bg-blue-600', 'bg-yellow-400', 'bg-red-500'];
-                        for (let i = 0; i < 16; i++) {
-                            const dot = document.createElement('span');
-                            dot.className = `w-1.5 h-1.5 rounded-full ${dotColors[i % 3]}`;
-                            el.appendChild(dot);
-                        }
-                    } else if (shapeType === 2) {
-                        // Carré / Losange géométrique
-                        const size = 44 + Math.floor(Math.random() * 40);
-                        const styleClass = colorChoice === 0
-                            ? 'border-blue-700 bg-blue-950/30'
-                            : colorChoice === 1
-                                ? 'border-yellow-400/70 bg-yellow-400/5'
-                                : 'border-red-500/70 bg-red-500/5';
-                        el.style.width = `${size}px`;
-                        el.style.height = `${size}px`;
-                        el.className = `ambient-float rounded-xl border ${styleClass} rotate-12`;
-                        el.style.setProperty('--target-opacity', '0.32');
-                    } else {
-                        // Triangle SVG géométrique
-                        const strokeHex = colorChoice === 0 ? '#1d4ed8' : colorChoice === 1 ? '#facc15' : '#ef4444';
-                        el.className = 'ambient-float';
-                        el.style.setProperty('--target-opacity', '0.38');
-                        el.innerHTML = `<svg class="w-16 h-16" viewBox="0 0 60 60" fill="none">
-                            <polygon points="30,6 54,50 6,50" stroke="${strokeHex}" stroke-width="1.8" />
-                        </svg>`;
-                    }
-                }
-
-                ambientLayer.appendChild(el);
-
-                // Nettoyage automatique à la fin de l'animation
-                setTimeout(() => {
-                    if (el.parentNode) {
-                        el.parentNode.removeChild(el);
-                    }
-                }, parseFloat(duration) * 1000 + 100);
-            }
-
-            // Lancement initial échelonné pour habiller immédiatement l'espace
-            for (let i = 0; i < 6; i++) {
-                setTimeout(spawnAmbientElement, i * 550);
-            }
-
-            // Apparition régulière de nouveaux éléments
-            setInterval(spawnAmbientElement, 1800);
-
-            // Effet de parallaxe très doux au mouvement de la souris
-            document.addEventListener('mousemove', (e) => {
-                const moveX = (e.clientX / window.innerWidth - 0.5) * -18;
-                const moveY = (e.clientY / window.innerHeight - 0.5) * -18;
-                ambientLayer.style.transform = `translate3d(${moveX}px, ${moveY}px, 0)`;
-            });
-
-            /**
-             * Gestion de la modale interactive "Accéder a la version de test"
-             */
-            const testBtn = document.getElementById('test-access-btn');
-            const modal = document.getElementById('test-modal');
-            const modalCard = document.getElementById('modal-card');
-            const closeBtn = document.getElementById('close-modal-btn');
-            const cancelBtn = document.getElementById('cancel-modal-btn');
-            const betaForm = document.getElementById('beta-form');
-            const betaInput = document.getElementById('beta-code');
-            const betaFeedback = document.getElementById('beta-feedback');
-
-            function openModal() {
-                modal.classList.remove('hidden');
-                modal.classList.add('flex');
-                betaFeedback.classList.add('hidden');
-                betaInput.value = '';
-                requestAnimationFrame(() => {
-                    modal.classList.remove('opacity-0');
-                    modalCard.classList.remove('scale-95');
-                    modalCard.classList.add('scale-100');
-                });
-            }
-
-            function closeModal() {
-                modal.classList.add('opacity-0');
-                modalCard.classList.remove('scale-100');
-                modalCard.classList.add('scale-95');
-                setTimeout(() => {
-                    modal.classList.add('hidden');
-                    modal.classList.remove('flex');
-                }, 300);
-            }
-
-            testBtn.addEventListener('click', openModal);
-            closeBtn.addEventListener('click', closeModal);
-            cancelBtn.addEventListener('click', closeModal);
-
-            // Fermer en cliquant sur l'arrière-plan de la modale
-            modal.addEventListener('click', (e) => {
-                if (e.target === modal) closeModal();
-            });
-
-            // Fermer avec la touche Échap
-            document.addEventListener('keydown', (e) => {
-                if (e.key === 'Escape' && !modal.classList.contains('hidden')) {
-                    closeModal();
-                }
-            });
-
-            // Gestion du formulaire de code de test (Messages harmonisés en Jaune et Rouge)
-            betaForm.addEventListener('submit', (e) => {
-                e.preventDefault();
-                const code = betaInput.value.trim();
-                betaFeedback.classList.remove(
-                    'hidden',
-                    'border-red-500/40', 'bg-red-950/40', 'text-red-200',
-                    'border-yellow-400/40', 'bg-yellow-950/30', 'text-yellow-200',
-                    'border-blue-500/50', 'bg-blue-950/60'
-                );
-
-                if (!code) {
-                    betaFeedback.classList.add('border-yellow-400/40', 'bg-yellow-950/30', 'text-yellow-200');
-                    betaFeedback.textContent = "L'accès public à la version de test sera activé très prochainement. Merci de votre patience !";
-                } else if (code.toLowerCase() === 'lsf-asso') {
-                    betaFeedback.classList.add('border-yellow-400/70', 'bg-blue-950/60', 'text-yellow-300');
-                    betaFeedback.textContent = "Code « LSF-asso » validé ! Redirection vers l'environnement de test d'Ensemble en Signes Comminges...";
-                } else {
-                    betaFeedback.classList.add('border-red-500/40', 'bg-red-950/40', 'text-red-200');
-                    betaFeedback.textContent = `Le code « ${code} » n'est pas valide pour la version de test.`;
-                }
-            });
+            }, 1000);
         });
     </script>
 </body>
