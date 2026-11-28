@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Site Editor</title>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Site Editor</title><link rel="icon" href="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSntcIZi831DAGL26PnrtU6gKqt2PoI5VvW7k0-bqtwTA&amp;s=10">
 <style>
 *{box-sizing:border-box}[hidden]{display:none!important}
 body{margin:0;font:13px system-ui,sans-serif;display:grid;grid-template:46px 1fr/150px 1fr 310px;height:100vh;color:#111;background:#e5e7eb}
@@ -21,8 +21,12 @@ label span{text-transform:capitalize}.x{padding:1px 0;color:#888}aside textarea{
 #lf{background:#fff;padding:26px;border-radius:14px;width:min(420px,92vw);display:grid;gap:10px}
 #lf h2{margin:0}#lf label{display:grid;gap:3px;font-weight:600}#lf .two{display:grid;gap:8px}#lf .ck{display:flex;gap:6px;font-weight:400}
 #lf button{padding:10px;font-size:15px}#err{color:#b91c1c;min-height:1em}#lf small{color:#555;line-height:1.4}
+#cm{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:8;display:grid;place-items:center}
+#cp{background:#fff;border-radius:12px;padding:16px;width:min(900px,95vw);max-height:88vh;overflow:auto}
+.ch{display:flex;gap:8px;align-items:center;justify-content:space-between}.ch h3{margin:0}.ch span{color:#777;font-size:12px;margin-right:auto}
+.cb{border:1px solid #ddd;border-radius:8px;padding:8px;margin-bottom:10px}.cb textarea{width:100%;height:200px;font:12px/1.4 monospace;tab-size:2;white-space:pre;margin-top:6px}.cb input{width:100%;margin-top:6px}
 </style></head><body>
-<div id="login"><form id="lf"><h2>✏️ Site Editor</h2>
+<div id="login"><form id="lf"><h2><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSntcIZi831DAGL26PnrtU6gKqt2PoI5VvW7k0-bqtwTA&amp;s=10" alt="" style="height:56px;border-radius:10px;vertical-align:middle;margin-right:10px" onerror="this.remove()">Site Editor</h2>
 <div>Enter your GitHub token to edit your site visually. Every save is committed to your repository.</div>
 <label>GitHub token<input id="tok" type="password" autocomplete="current-password" required></label>
 <label>Repository<input id="repo" value="progra31/ensemble-en-signes"></label>
@@ -30,10 +34,13 @@ label span{text-transform:capitalize}.x{padding:1px 0;color:#888}aside textarea{
 <label class="ck"><input type="checkbox" id="rem" checked> Remember on this browser</label>
 <button class="p">Connect</button><div id="err"></div>
 <small>Create a token: GitHub → Settings → Developer settings → Fine-grained tokens → select only this repo → Permission “Contents: Read and write”.</small></form></div>
-<header><b>✏️ Site Editor</b><select id="files"></select>
+<header><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSntcIZi831DAGL26PnrtU6gKqt2PoI5VvW7k0-bqtwTA&amp;s=10" alt="" style="height:32px;border-radius:6px" onerror="this.remove()"><b>Site Editor</b><select id="files"></select>
 <button data-w="100%" title="Desktop view">🖥</button><button data-w="820px" title="Tablet view">▭</button><button data-w="390px" title="Phone view">📱</button>
-<button id="undo" title="Undo (Ctrl+Z)">↶</button><button id="redo" title="Redo (Ctrl+Y)">↷</button><button id="prev">👁 Preview</button><button id="help">? Help</button>
+<button id="undo" title="Undo (Ctrl+Z)">↶</button><button id="redo" title="Redo (Ctrl+Y)">↷</button><button id="prev">👁 Preview</button><button id="code" title="Edit styles and scripts">&lt;/&gt; Code</button><button id="help">? Help</button>
 <span id="st"></span><input id="msg" value="Update via site editor" title="Commit message"><button id="save" class="p">💾 Save to GitHub</button><button id="out" title="Log out &amp; forget token">⏻</button></header>
+<div id="cm" hidden><div id="cp"><div class="ch"><h3>&lt;/&gt; Site code: styles &amp; scripts</h3><button id="cclose">✕ Close</button></div>
+<p class="h">CSS changes show live and everything is saved with the page. Scripts do not run while editing. Tab key indents.</p>
+<div class="row"><button id="addcss">＋ New &lt;style&gt;</button><button id="addjs">＋ New &lt;script&gt;</button><select id="snip"></select></div><div id="cbody"></div></div></div>
 <nav id="pal"><h4>Add elements</h4></nav>
 <main id="cv"><iframe id="fr" sandbox="allow-same-origin" title="page"></iframe></main>
 <aside><div id="el"></div><div id="pg"></div></aside>
@@ -131,7 +138,7 @@ const ud=()=>swap(undo,redo),rd=()=>swap(redo,undo);
 $('undo').onclick=ud;$('redo').onclick=rd;
 $('prev').onclick=()=>{prev=!prev;$('prev').style.background=prev?'#fbcfe8':'';pick(null);if(doc.querySelector('[data-admin]')){let s=doc.getElementById('pv');if(!s){s=doc.createElement('style');s.id='pv';s.setAttribute('data-admin','');doc.head.append(s)}s.textContent=prev?'*{outline:none!important}':''}};
 document.querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>$('fr').style.width=b.dataset.w);
-$('help').onclick=()=>alert('HOW TO USE\n\n• Click an element to select it; its tools appear on the right.\n• Double-click text to type (select words, then use B / I / U / 🔗).\n• Add blocks from the left: click, or drag them onto the page.\n• Drag a selected element to move it (pink line = drop position).\n• Breadcrumb at the top of the right panel selects parent elements.\n• Panels: Text, Background, Size & spacing, Layout, Advanced (CSS / HTML).\n• 🖥 ▭ 📱 preview different screen sizes. 👁 hides editing outlines.\n• Shortcuts: Ctrl+Z undo, Ctrl+Y redo, Ctrl+D duplicate, Del delete, Ctrl+S save, Esc deselect.\n• 💾 Save commits the page (and uploaded images) to GitHub.\n\nNote: the site\'s own scripts are disabled while editing.');
+$('help').onclick=()=>alert('HOW TO USE\n\n• Click an element to select it; its tools appear on the right.\n• Double-click text to type (select words, then use B / I / U / 🔗).\n• Add blocks from the left: click, or drag them onto the page.\n• Drag a selected element to move it (pink line = drop position).\n• Breadcrumb at the top of the right panel selects parent elements.\n• Panels: Text, Background, Size & spacing, Layout, Advanced (CSS / HTML).\n• 🖥 ▭ 📱 preview different screen sizes. 👁 hides editing outlines.\n• Code button: edit CSS and JavaScript blocks, add new ones, or insert ready-made snippets.\n• Shortcuts: Ctrl+Z undo, Ctrl+Y redo, Ctrl+D duplicate, Del delete, Ctrl+S save, Esc deselect.\n• 💾 Save commits the page (and uploaded images) to GitHub.\n\nNote: the site\'s own scripts are disabled while editing.');
 function key(e){
  if(!doc)return;const t=e.target,ty=(t.matches&&t.matches('input,textarea,select'))||t.isContentEditable,c=e.ctrlKey||e.metaKey,k=e.key.toLowerCase();
  if(c&&k=='s'){e.preventDefault();save()}
@@ -139,7 +146,7 @@ function key(e){
  else if(c&&k=='y'&&!ty){e.preventDefault();rd()}
  else if(c&&k=='d'&&!ty&&sel){e.preventDefault();struct('dup')}
  else if(e.key=='Delete'&&!ty&&sel)struct('del');
- else if(e.key=='Escape'){doc.activeElement&&doc.activeElement.blur&&doc.activeElement.blur();pick(null)}
+ else if(e.key=='Escape'){$('cm').hidden=true;doc.activeElement&&doc.activeElement.blur&&doc.activeElement.blur();pick(null)}
 }
 document.addEventListener('keydown',key);
 onbeforeunload=e=>{if(dirty){e.preventDefault();return''}};
@@ -239,6 +246,42 @@ function struct(s){
  if(s=='del'){sel.remove();return pick(null)}
  if(s=='wrap'){const w=doc.createElement('div');sel.before(w);w.append(sel);return pick(w)}
 }
+/* ---- code (style / script) ---- */
+let CODE=[];
+const SN={'CSS · Hover effect':['style','.X{transition:.2s}\n.X:hover{transform:scale(1.05);box-shadow:0 8px 24px rgba(0,0,0,.25)}'],
+'CSS · Mobile layout':['style','@media (max-width:600px){\n  .X{display:block;padding:12px}\n}'],
+'CSS · Fade-in animation':['style','@keyframes fadeIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}\n.X{animation:fadeIn .6s ease both}'],
+'CSS · Color variables':['style',':root{\n  --main:#7c3aed;\n  --accent:#db2777;\n}'],
+'JS · On click':['script',"document.querySelector('.X').addEventListener('click',()=>{\n  alert('Clicked!');\n});"],
+'JS · When page is ready':['script',"document.addEventListener('DOMContentLoaded',()=>{\n  // your code here\n});"],
+'JS · Show / hide on click':['script',"document.querySelector('.X').addEventListener('click',()=>{\n  const el=document.querySelector('.X');\n  el.style.display=el.style.display==='none'?'':'none';\n});"],
+'JS · Smooth scroll':['script',"document.querySelectorAll('a[href^=\"#\"]').forEach(a=>a.addEventListener('click',e=>{\n  const t=document.querySelector(a.getAttribute('href'));\n  if(t){e.preventDefault();t.scrollIntoView({behavior:'smooth'})}\n}));"]};
+$('snip').innerHTML='<option value="">＋ Insert a snippet…</option>'+Object.keys(SN).map(k=>`<option>${k}</option>`).join('');
+const kind=e=>e.tagName=='STYLE'?'Style (CSS)':e.tagName=='SCRIPT'?(e.hasAttribute('src')?'Script file':'Script (JS)'):'CSS file';
+function codeRender(){
+ CODE=[...doc.querySelectorAll('style,script,link[rel=stylesheet]')].filter(x=>!x.hasAttribute('data-admin'));
+ $('cbody').innerHTML=CODE.length?CODE.map((e,i)=>{
+  const ext=e.tagName=='LINK'||(e.tagName=='SCRIPT'&&e.hasAttribute('src'));
+  return `<div class="cb"><div class="ch"><b>${kind(e)}</b><span>${e.closest('body')?'in body':'in head'}</span><button data-d="${i}">🗑 Delete</button></div>${ext?`<input type="text" data-i="${i}" value="${esc(e.getAttribute(e.tagName=='LINK'?'href':'src'))}">`:`<textarea data-i="${i}" spellcheck="false">${esc(e.textContent)}</textarea>`}</div>`}).join(''):'<p class="h">No style or script in this page yet. Add one above.</p>';
+}
+function addBlock(type,txt){
+ const el=doc.createElement(type);el.textContent=txt;type=='style'?doc.head.append(el):doc.body.append(el);
+ dirty=true;ui();codeRender();const f=$('cbody').querySelector(`[data-i="${CODE.indexOf(el)}"]`);if(f){f.scrollIntoView({block:'center'});f.focus()}
+}
+$('code').onclick=()=>{if(!doc)return;codeRender();$('cm').hidden=false};
+$('cclose').onclick=()=>$('cm').hidden=true;
+$('cm').onmousedown=e=>{if(e.target.id=='cm')$('cm').hidden=true};
+$('addcss').onclick=()=>addBlock('style','/* Your CSS */\n');
+$('addjs').onclick=()=>addBlock('script','// Your JavaScript\n');
+$('snip').onchange=()=>{
+ const sn=SN[$('snip').value];$('snip').value='';if(!sn)return;
+ let c=sel&&(sel.classList[0]);
+ if(sel&&!c){snap();c='custom-'+(Date.now()%100000);sel.classList.add(c)}
+ addBlock(sn[0],sn[1].replace(/\.X\b/g,'.'+(c||'my-class'))+'\n');
+};
+$('cbody').oninput=e=>{const t=e.target,el=CODE[t.dataset.i];if(!el)return;t.tagName=='TEXTAREA'?el.textContent=t.value:el.setAttribute(el.tagName=='LINK'?'href':'src',t.value);dirty=true;ui()};
+$('cbody').onkeydown=e=>{if(e.key=='Tab'&&e.target.tagName=='TEXTAREA'){e.preventDefault();const t=e.target;t.setRangeText('  ',t.selectionStart,t.selectionEnd,'end');t.dispatchEvent(new Event('input',{bubbles:true}))}};
+$('cbody').onclick=e=>{const d=e.target.dataset.d;if(d!=null&&confirm('Delete this block?')){CODE[d].remove();dirty=true;ui();codeRender()}};
 /* ---- page settings ---- */
 function pg(){
  const m=doc.querySelector('meta[name=description]');
