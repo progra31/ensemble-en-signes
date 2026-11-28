@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Soon... - Ensemble en Signes Comminges</title>
+    <title>CforCode wating screen</title>
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Fira+Code:wght@400;700&display=swap" rel="stylesheet">
     <style>
         :root {
@@ -138,9 +138,37 @@
             line-height: 1.6;
         }
 
-        /* Bouton Stylé Bleu/Jaune/Rouge */
-        .btn-test {
+        /* Zone pour le bouton et son indicateur d'attente */
+        .action-area {
+            min-height: 80px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
             margin-top: 1rem;
+        }
+
+        .waiting-indicator {
+            font-size: 0.95rem;
+            color: var(--text-muted);
+            font-family: 'Fira Code', monospace;
+            display: flex;
+            align-items: center;
+            gap: 0.5r em;
+            animation: fadeInOut 1.5s ease-in-out infinite alternate;
+        }
+
+        @keyframes fadeInOut {
+            0% { opacity: 0.4; }
+            100% { opacity: 1; }
+        }
+
+        .waiting-indicator span {
+            color: var(--yellow);
+        }
+
+        /* Bouton masqué par défaut avec transition d'apparition */
+        .btn-test {
             background: linear-gradient(135deg, var(--blue-dark), #0f172a);
             color: var(--text-main);
             border: 2px solid var(--yellow);
@@ -149,7 +177,7 @@
             font-weight: 600;
             border-radius: 12px;
             cursor: pointer;
-            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
             box-shadow: 0 4px 20px rgba(30, 58, 138, 0.5);
             display: inline-flex;
             align-items: center;
@@ -157,6 +185,15 @@
             text-decoration: none;
             position: relative;
             overflow: hidden;
+            opacity: 0;
+            transform: translateY(15px) scale(0.95);
+            pointer-events: none;
+        }
+
+        .btn-test.visible {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+            pointer-events: auto;
         }
 
         .btn-test::before {
@@ -175,75 +212,8 @@
         .btn-test:hover {
             border-color: var(--red);
             background: linear-gradient(135deg, #1e293b, var(--blue-dark));
-            transform: translateY(-3px);
+            transform: translateY(-3px) scale(1.02);
             box-shadow: 0 8px 25px rgba(239, 68, 68, 0.4);
-        }
-
-        /* Écran de compte à rebours (overlay) */
-        .countdown-overlay {
-            position: fixed;
-            top: 0; left: 0; width: 100%; height: 100%;
-            background: rgba(5, 5, 8, 0.95);
-            backdrop-filter: blur(10px);
-            z-index: 100;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            gap: 1.5rem;
-            opacity: 0;
-            pointer-events: none;
-            transition: opacity 0.4s ease;
-        }
-
-        .countdown-overlay.active {
-            opacity: 1;
-            pointer-events: auto;
-        }
-
-        .timer-circle {
-            width: 140px;
-            height: 140px;
-            border-radius: 50%;
-            border: 4px solid var(--blue-dark);
-            border-top: 4px solid var(--yellow);
-            border-right: 4px solid var(--red);
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            font-size: 3rem;
-            font-weight: 800;
-            font-family: 'Fira Code', monospace;
-            color: var(--yellow);
-            animation: spinTimer 1s linear infinite;
-            box-shadow: 0 0 30px rgba(59, 130, 246, 0.3);
-        }
-
-        @keyframes spinTimer {
-            0% { transform: rotate(0deg); }
-            100% { transform: rotate(360deg); }
-        }
-
-        /* Ajustement interne pour stopper la rotation du texte du timer */
-        .timer-text {
-            animation: counterSpin 1s linear infinite;
-        }
-        @keyframes counterSpin {
-            0% { transform: rotate(0deg); }
-            100% { transform: rotate(-360deg); }
-        }
-
-        .countdown-message {
-            font-size: 1.25rem;
-            color: var(--text-main);
-            text-align: center;
-            max-width: 450px;
-            line-height: 1.5;
-        }
-
-        .countdown-message span {
-            color: var(--yellow);
-            font-weight: 700;
         }
 
         footer {
@@ -284,27 +254,25 @@
         <h1>Ouverture du site de Ensemble en Signes Comminges bientôt</h1>
         <p class="subtitle">Découvrez prochainement notre espace dédié à la Langue des Signes Française et au partage dans le Comminges.</p>
         
-        <button class="btn-test" id="testBtn">
-            <span>Accéder a la version de test</span>
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-        </button>
-    </main>
+        <div class="action-area">
+            <!-- Indicateur d'attente (15s) -->
+            <div class="waiting-indicator" id="waitingIndicator">
+                Préparation de l'accès... <span id="countdownTimer">15s</span>
+            </div>
 
-    <!-- Overlay de Compte à Rebours (15 secondes) -->
-    <div class="countdown-overlay" id="countdownOverlay">
-        <div class="timer-circle">
-            <div class="timer-text" id="timerNumber">15</div>
+            <!-- Bouton masqué au départ -->
+            <a href="https://ensemble-en-signes.comminges.workers.dev/beta" class="btn-test" id="testBtn">
+                <span>Accéder a la version de test</span>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </a>
         </div>
-        <div class="countdown-message">
-            Préparation de l'accès à la version de test...<br>Redirection dans <span id="secondsText">15</span> secondes.
-        </div>
-    </div>
+    </main>
 
     <footer>
         &copy; 2026 Ensemble en Signes Comminges - Tous droits réservés
     </footer>
 
-    <!-- Script pour le code flottant et la redirection différée de 15s -->
+    <!-- Script pour le code flottant et l'apparition du bouton après 15 secondes -->
     <script>
         // Génération dynamique de lignes de code en arrière-plan
         const codeSnippets = [
@@ -330,33 +298,22 @@
             canvas.appendChild(div);
         }
 
-        // Logique du bouton et du compte à rebours de 15 secondes
+        // Logique d'attente de 15 secondes avant l'affichage du bouton
+        let secondsLeft = 15;
+        const countdownTimer = document.getElementById('countdownTimer');
+        const waitingIndicator = document.getElementById('waitingIndicator');
         const testBtn = document.getElementById('testBtn');
-        const countdownOverlay = document.getElementById('countdownOverlay');
-        const timerNumber = document.getElementById('timerNumber');
-        const secondsText = document.getElementById('secondsText');
-        const targetUrl = 'https://ensemble-en-signes.comminges.workers.dev/beta';
 
-        let countdownInterval;
+        const timer = setInterval(() => {
+            secondsLeft--;
+            countdownTimer.innerText = secondsLeft + 's';
 
-        testBtn.addEventListener('click', () => {
-            let timeLeft = 15;
-            timerNumber.innerText = timeLeft;
-            secondsText.innerText = timeLeft;
-            countdownOverlay.classList.add('active');
-
-            clearInterval(countdownInterval);
-            countdownInterval = setInterval(() => {
-                timeLeft--;
-                timerNumber.innerText = timeLeft;
-                secondsText.innerText = timeLeft;
-
-                if (timeLeft <= 0) {
-                    clearInterval(countdownInterval);
-                    window.location.href = targetUrl;
-                }
-            }, 1000);
-        });
+            if (secondsLeft <= 0) {
+                clearInterval(timer);
+                waitingIndicator.style.display = 'none';
+                testBtn.classList.add('visible');
+            }
+        }, 1000);
     </script>
 </body>
 </html>
