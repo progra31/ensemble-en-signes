@@ -1,1 +1,351 @@
-a
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ensemble en Signes Comminges — Maquette</title>
+    <!-- Chargement de Tailwind CSS pour la mise en page responsive et les utilitaires -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Chargement de la police Plus Jakarta Sans & Inter depuis Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        bgCream: '#FAFAFA',
+                        inkDark: '#1A1A1A',
+                        sageSoft: '#7D9B8B',
+                        sageLight: '#EEF2F0',
+                        blueSoft: '#6E8CA0',
+                        placeholderBorder: '#D4D4D8',
+                        placeholderBg: '#F4F4F5',
+                        placeholderText: '#A1A1AA'
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-bgCream text-inkDark antialiased selection:bg-sageLight selection:text-inkDark">
+
+    <!-- 1. EN-TÊTE (HEADER) -->
+    <header class="sticky top-0 z-50 bg-bgCream/90 backdrop-blur-md border-b border-zinc-200/70">
+        <div class="max-w-6xl mx-auto px-6 h-20 flex items-center justify-between">
+            <!-- Logo / Nom de l'association -->
+            <a href="#" class="flex items-center gap-3 group focus:outline-none">
+                <!-- Emplacement minimaliste pour le futur logotype -->
+                <div class="w-9 h-9 rounded-xl border border-dashed border-sageSoft/70 bg-sageLight/50 flex items-center justify-center text-[10px] text-sageSoft font-medium transition-colors group-hover:bg-sageLight">
+                    Logo
+                </div>
+                <span class="font-semibold text-base sm:text-lg tracking-tight text-inkDark">
+                    Ensemble en Signes Comminges
+                </span>
+            </a>
+
+            <!-- Navigation minimale desktop -->
+            <nav aria-label="Navigation principale" class="hidden md:flex items-center gap-8 text-sm font-medium text-zinc-600">
+                <a href="#association" class="hover:text-inkDark transition-colors py-2">Présentation</a>
+                <a href="#actions" class="hover:text-inkDark transition-colors py-2">Actions</a>
+                <a href="#agenda" class="hover:text-inkDark transition-colors py-2">Agenda</a>
+                <a href="#contact" class="px-4 py-2 rounded-full border border-sageSoft/50 text-inkDark hover:bg-sageLight/60 transition-colors">
+                    Contact
+                </a>
+            </nav>
+
+            <!-- Bouton menu mobile -->
+            <button id="mobile-menu-btn" aria-label="Ouvrir le menu" class="md:hidden p-2.5 rounded-xl border border-zinc-200 text-zinc-700 hover:bg-zinc-100 focus:outline-none">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 7h16M4 12h16M4 17h16"></path>
+                </svg>
+            </button>
+        </div>
+
+        <!-- Menu mobile déroulant -->
+        <div id="mobile-menu" class="hidden md:hidden border-t border-zinc-200/70 bg-bgCream px-6 py-4 space-y-2">
+            <a href="#association" class="block py-2.5 text-sm font-medium text-zinc-700 hover:text-inkDark">Présentation</a>
+            <a href="#actions" class="block py-2.5 text-sm font-medium text-zinc-700 hover:text-inkDark">Actions</a>
+            <a href="#agenda" class="block py-2.5 text-sm font-medium text-zinc-700 hover:text-inkDark">Agenda</a>
+            <a href="#contact" class="block py-2.5 text-sm font-medium text-sageSoft">Contact</a>
+        </div>
+    </header>
+
+    <main class="max-w-6xl mx-auto px-6">
+
+        <!-- 2. SECTION HÉRO -->
+        <section class="pt-14 pb-20 md:pt-20 md:pb-28">
+            <div class="max-w-3xl mx-auto text-center space-y-6">
+                <!-- Pastille discrète d'accent -->
+                <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-sageLight/80 border border-sageSoft/20">
+                    <span class="w-1.5 h-1.5 rounded-full bg-sageSoft"></span>
+                    <span class="text-xs font-medium tracking-wide text-zinc-500 uppercase">[ Rubrique / Accroche courte ]</span>
+                </div>
+
+                <!-- Titre Principal -->
+                <h1 class="text-3xl sm:text-5xl md:text-6xl font-semibold tracking-tight text-inkDark leading-[1.15]">
+                    Ensemble en Signes Comminges
+                </h1>
+
+                <!-- Encart vide pour le sous-titre / slogan -->
+                <div class="max-w-xl mx-auto min-h-[76px] rounded-2xl border border-dashed border-placeholderBorder bg-placeholderBg/60 flex items-center justify-center p-4">
+                    <span class="text-xs sm:text-sm font-normal tracking-wide text-placeholderText">
+                        [ Espace sous-titre / Slogan de l'association ]
+                    </span>
+                </div>
+            </div>
+
+            <!-- Grand cadre vide pour le visuel principal -->
+            <div class="mt-12 md:mt-16 w-full h-[260px] sm:h-[380px] md:h-[460px] rounded-3xl border border-dashed border-placeholderBorder bg-placeholderBg/70 flex flex-col items-center justify-center gap-2 p-6 transition-colors hover:border-sageSoft/60">
+                <svg class="w-7 h-7 text-placeholderText/80" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.25" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+                </svg>
+                <span class="text-xs sm:text-sm font-normal tracking-wide text-placeholderText">
+                    [ Espace visuel principal / Photo de couverture ]
+                </span>
+            </div>
+        </section>
+
+        <!-- Séparateur subtil -->
+        <hr class="border-zinc-200/70">
+
+        <!-- 3. SECTION "L'ASSOCIATION" -->
+        <section id="association" class="py-20 md:py-28 scroll-mt-16">
+            <div class="mb-10 md:mb-14">
+                <span class="block text-xs font-medium uppercase tracking-widest text-sageSoft mb-2">01</span>
+                <h2 class="text-2xl sm:text-3xl font-semibold tracking-tight text-inkDark">
+                    L'Association
+                </h2>
+            </div>
+
+            <!-- Grille à 2 colonnes -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12 items-stretch">
+                <!-- Colonne gauche : Espace visuel vide -->
+                <div class="min-h-[280px] md:min-h-[360px] rounded-3xl border border-dashed border-placeholderBorder bg-placeholderBg/60 flex flex-col items-center justify-center gap-2 p-6">
+                    <svg class="w-6 h-6 text-placeholderText/80" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.25" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+                    </svg>
+                    <span class="text-xs sm:text-sm text-placeholderText">
+                        [ Espace photo / Illustration ]
+                    </span>
+                </div>
+
+                <!-- Colonne droite : Espace texte vide -->
+                <div class="min-h-[280px] md:min-h-[360px] rounded-3xl border border-dashed border-placeholderBorder bg-white/60 flex flex-col items-center justify-center gap-3 p-8">
+                    <span class="text-xs sm:text-sm text-placeholderText">
+                        [ Espace texte — Présentation, valeurs et mission ]
+                    </span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Séparateur subtil -->
+        <hr class="border-zinc-200/70">
+
+        <!-- 4. SECTION "NOS ACTIONS / ATELIERS" -->
+        <section id="actions" class="py-20 md:py-28 scroll-mt-16">
+            <div class="mb-10 md:mb-14">
+                <span class="block text-xs font-medium uppercase tracking-widest text-sageSoft mb-2">02</span>
+                <h2 class="text-2xl sm:text-3xl font-semibold tracking-tight text-inkDark">
+                    Nos Actions & Ateliers
+                </h2>
+            </div>
+
+            <!-- 3 cartes minimalistes vides -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8">
+                
+                <!-- Carte 1 -->
+                <article class="rounded-3xl border border-zinc-200/80 bg-white p-5 flex flex-col gap-4">
+                    <!-- Emplacement image -->
+                    <div class="h-44 rounded-2xl border border-dashed border-placeholderBorder bg-placeholderBg/60 flex items-center justify-center p-4">
+                        <span class="text-xs text-placeholderText">[ Espace image ]</span>
+                    </div>
+                    <!-- Emplacement titre -->
+                    <div class="h-11 rounded-xl border border-dashed border-placeholderBorder bg-placeholderBg/40 flex items-center justify-center px-4">
+                        <span class="text-xs font-medium text-placeholderText">[ Titre de l'action 1 ]</span>
+                    </div>
+                    <!-- Emplacement description -->
+                    <div class="min-h-[110px] rounded-xl border border-dashed border-placeholderBorder bg-placeholderBg/30 flex items-center justify-center p-4">
+                        <span class="text-xs text-placeholderText">[ Espace description ]</span>
+                    </div>
+                </article>
+
+                <!-- Carte 2 -->
+                <article class="rounded-3xl border border-zinc-200/80 bg-white p-5 flex flex-col gap-4">
+                    <!-- Emplacement image -->
+                    <div class="h-44 rounded-2xl border border-dashed border-placeholderBorder bg-placeholderBg/60 flex items-center justify-center p-4">
+                        <span class="text-xs text-placeholderText">[ Espace image ]</span>
+                    </div>
+                    <!-- Emplacement titre -->
+                    <div class="h-11 rounded-xl border border-dashed border-placeholderBorder bg-placeholderBg/40 flex items-center justify-center px-4">
+                        <span class="text-xs font-medium text-placeholderText">[ Titre de l'action 2 ]</span>
+                    </div>
+                    <!-- Emplacement description -->
+                    <div class="min-h-[110px] rounded-xl border border-dashed border-placeholderBorder bg-placeholderBg/30 flex items-center justify-center p-4">
+                        <span class="text-xs text-placeholderText">[ Espace description ]</span>
+                    </div>
+                </article>
+
+                <!-- Carte 3 -->
+                <article class="rounded-3xl border border-zinc-200/80 bg-white p-5 flex flex-col gap-4">
+                    <!-- Emplacement image -->
+                    <div class="h-44 rounded-2xl border border-dashed border-placeholderBorder bg-placeholderBg/60 flex items-center justify-center p-4">
+                        <span class="text-xs text-placeholderText">[ Espace image ]</span>
+                    </div>
+                    <!-- Emplacement titre -->
+                    <div class="h-11 rounded-xl border border-dashed border-placeholderBorder bg-placeholderBg/40 flex items-center justify-center px-4">
+                        <span class="text-xs font-medium text-placeholderText">[ Titre de l'action 3 ]</span>
+                    </div>
+                    <!-- Emplacement description -->
+                    <div class="min-h-[110px] rounded-xl border border-dashed border-placeholderBorder bg-placeholderBg/30 flex items-center justify-center p-4">
+                        <span class="text-xs text-placeholderText">[ Espace description ]</span>
+                    </div>
+                </article>
+
+            </div>
+        </section>
+
+        <!-- Séparateur subtil -->
+        <hr class="border-zinc-200/70">
+
+        <!-- 5. SECTION "ACTUALITÉS / PROCHAINS RENDEZ-VOUS" -->
+        <section id="agenda" class="py-20 md:py-28 scroll-mt-16">
+            <div class="mb-10 md:mb-14">
+                <span class="block text-xs font-medium uppercase tracking-widest text-sageSoft mb-2">03</span>
+                <h2 class="text-2xl sm:text-3xl font-semibold tracking-tight text-inkDark">
+                    Actualités & Prochains rendez-vous
+                </h2>
+            </div>
+
+            <!-- 3 lignes horizontales épurées -->
+            <div class="space-y-4">
+                
+                <!-- Ligne rendez-vous 1 -->
+                <div class="rounded-2xl border border-zinc-200/80 bg-white p-4 sm:p-5 grid grid-cols-1 md:grid-cols-12 gap-3 md:gap-4 items-center">
+                    <div class="md:col-span-3 h-11 rounded-xl border border-dashed border-sageSoft/50 bg-sageLight/40 flex items-center justify-center px-3">
+                        <span class="text-xs text-sageSoft font-medium">[ Date / Horaire ]</span>
+                    </div>
+                    <div class="md:col-span-6 h-11 rounded-xl border border-dashed border-placeholderBorder bg-placeholderBg/40 flex items-center justify-center px-4">
+                        <span class="text-xs text-placeholderText">[ Titre de l'événement / Actualité ]</span>
+                    </div>
+                    <div class="md:col-span-3 h-11 rounded-xl border border-dashed border-placeholderBorder bg-placeholderBg/40 flex items-center justify-center px-3">
+                        <span class="text-xs text-placeholderText">[ Lieu ]</span>
+                    </div>
+                </div>
+
+                <!-- Ligne rendez-vous 2 -->
+                <div class="rounded-2xl border border-zinc-200/80 bg-white p-4 sm:p-5 grid grid-cols-1 md:grid-cols-12 gap-3 md:gap-4 items-center">
+                    <div class="md:col-span-3 h-11 rounded-xl border border-dashed border-sageSoft/50 bg-sageLight/40 flex items-center justify-center px-3">
+                        <span class="text-xs text-sageSoft font-medium">[ Date / Horaire ]</span>
+                    </div>
+                    <div class="md:col-span-6 h-11 rounded-xl border border-dashed border-placeholderBorder bg-placeholderBg/40 flex items-center justify-center px-4">
+                        <span class="text-xs text-placeholderText">[ Titre de l'événement / Actualité ]</span>
+                    </div>
+                    <div class="md:col-span-3 h-11 rounded-xl border border-dashed border-placeholderBorder bg-placeholderBg/40 flex items-center justify-center px-3">
+                        <span class="text-xs text-placeholderText">[ Lieu ]</span>
+                    </div>
+                </div>
+
+                <!-- Ligne rendez-vous 3 -->
+                <div class="rounded-2xl border border-zinc-200/80 bg-white p-4 sm:p-5 grid grid-cols-1 md:grid-cols-12 gap-3 md:gap-4 items-center">
+                    <div class="md:col-span-3 h-11 rounded-xl border border-dashed border-sageSoft/50 bg-sageLight/40 flex items-center justify-center px-3">
+                        <span class="text-xs text-sageSoft font-medium">[ Date / Horaire ]</span>
+                    </div>
+                    <div class="md:col-span-6 h-11 rounded-xl border border-dashed border-placeholderBorder bg-placeholderBg/40 flex items-center justify-center px-4">
+                        <span class="text-xs text-placeholderText">[ Titre de l'événement / Actualité ]</span>
+                    </div>
+                    <div class="md:col-span-3 h-11 rounded-xl border border-dashed border-placeholderBorder bg-placeholderBg/40 flex items-center justify-center px-3">
+                        <span class="text-xs text-placeholderText">[ Lieu ]</span>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Séparateur subtil -->
+        <hr class="border-zinc-200/70">
+
+        <!-- 6. SECTION "CONTACT & ADHÉSION" -->
+        <section id="contact" class="py-20 md:py-28 scroll-mt-16">
+            <div class="mb-10 md:mb-14">
+                <span class="block text-xs font-medium uppercase tracking-widest text-sageSoft mb-2">04</span>
+                <h2 class="text-2xl sm:text-3xl font-semibold tracking-tight text-inkDark">
+                    Contact & Adhésion
+                </h2>
+            </div>
+
+            <!-- Deux blocs vides côte à côte -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                
+                <!-- Bloc 1 : Coordonnées -->
+                <div class="rounded-3xl border border-zinc-200/80 bg-white p-6 sm:p-8 flex flex-col gap-5">
+                    <h3 class="text-base font-medium text-inkDark">Coordonnées</h3>
+                    <div class="min-h-[220px] rounded-2xl border border-dashed border-placeholderBorder bg-placeholderBg/50 flex items-center justify-center p-6 text-center">
+                        <span class="text-xs sm:text-sm text-placeholderText">
+                            [ Espace informations — Adresse, e-mail, téléphone ]
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Bloc 2 : Formulaire ou lien d'adhésion -->
+                <div class="rounded-3xl border border-zinc-200/80 bg-white p-6 sm:p-8 flex flex-col gap-5">
+                    <h3 class="text-base font-medium text-inkDark">Adhésion & Échanges</h3>
+                    <div class="min-h-[220px] rounded-2xl border border-dashed border-sageSoft/50 bg-sageLight/30 flex items-center justify-center p-6 text-center">
+                        <span class="text-xs sm:text-sm text-placeholderText">
+                            [ Espace formulaire de contact / Lien d'adhésion ]
+                        </span>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <!-- 7. PIED DE PAGE (FOOTER) MINIMAL -->
+    <footer class="border-t border-zinc-200/80 bg-white/50 mt-8">
+        <div class="max-w-6xl mx-auto px-6 py-12 flex flex-col md:flex-row items-center justify-between gap-6">
+            
+            <!-- Nom de l'association -->
+            <div class="text-sm font-semibold text-inkDark">
+                Ensemble en Signes Comminges
+            </div>
+
+            <!-- Emplacements vides pour réseaux sociaux et mentions légales -->
+            <div class="flex flex-wrap items-center justify-center gap-4">
+                <div class="px-4 py-2 rounded-xl border border-dashed border-placeholderBorder bg-placeholderBg/50">
+                    <span class="text-xs text-placeholderText">[ Réseaux sociaux ]</span>
+                </div>
+                <div class="px-4 py-2 rounded-xl border border-dashed border-placeholderBorder bg-placeholderBg/50">
+                    <span class="text-xs text-placeholderText">[ Mentions légales ]</span>
+                </div>
+            </div>
+
+        </div>
+    </footer>
+
+    <!-- Script minimal pour l'ouverture/fermeture du menu mobile -->
+    <script>
+        const menuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        if (menuBtn && mobileMenu) {
+            menuBtn.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+
+            // Fermer le menu mobile au clic sur un lien
+            mobileMenu.querySelectorAll('a').forEach(link => {
+                link.addEventListener('click', () => {
+                    mobileMenu.classList.add('hidden');
+                });
+            });
+        }
+    </script>
+</body>
+</html>
