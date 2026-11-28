@@ -221,7 +221,7 @@
                     <label for="beta-code" class="block text-xs font-medium uppercase tracking-wider text-blue-300 mb-1.5">
                         Code d'invitation (optionnel)
                     </label>
-                    <input id="beta-code" type="text" placeholder="Ex: COMMINGES-2026" class="w-full px-4 py-3 rounded-xl bg-blue-950/40 border border-blue-800/70 text-white placeholder-slate-500 focus:outline-none focus:border-yellow-400 focus:ring-1 focus:ring-yellow-400 font-mono-code text-sm transition-all">
+                    <input id="beta-code" type="text" placeholder="Ex: LSF-asso" class="w-full px-4 py-3 rounded-xl bg-blue-950/40 border border-blue-800/70 text-white placeholder-slate-500 focus:outline-none focus:border-yellow-400 focus:ring-1 focus:ring-yellow-400 font-mono-code text-sm transition-all">
                 </div>
                 <div id="beta-feedback" class="hidden text-xs rounded-xl px-3.5 py-2.5 border"></div>
                 <div class="flex items-center justify-end gap-3 pt-2">
@@ -495,15 +495,19 @@
                 betaFeedback.classList.remove(
                     'hidden',
                     'border-red-500/40', 'bg-red-950/40', 'text-red-200',
-                    'border-yellow-400/40', 'bg-yellow-950/30', 'text-yellow-200'
+                    'border-yellow-400/40', 'bg-yellow-950/30', 'text-yellow-200',
+                    'border-blue-500/50', 'bg-blue-950/60'
                 );
 
                 if (!code) {
                     betaFeedback.classList.add('border-yellow-400/40', 'bg-yellow-950/30', 'text-yellow-200');
                     betaFeedback.textContent = "L'accès public à la version de test sera activé très prochainement. Merci de votre patience !";
+                } else if (code.toLowerCase() === 'lsf-asso') {
+                    betaFeedback.classList.add('border-yellow-400/70', 'bg-blue-950/60', 'text-yellow-300');
+                    betaFeedback.textContent = "Code « LSF-asso » validé ! Redirection vers l'environnement de test d'Ensemble en Signes Comminges...";
                 } else {
                     betaFeedback.classList.add('border-red-500/40', 'bg-red-950/40', 'text-red-200');
-                    betaFeedback.textContent = `Le code « ${code} » n'est pas encore actif ou le serveur de prévisualisation est en maintenance.`;
+                    betaFeedback.textContent = `Le code « ${code} » n'est pas valide pour la version de test.`;
                 }
             });
         });
