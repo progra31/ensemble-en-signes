@@ -1,0 +1,41 @@
+TUTORIEL : UTILISATION DU PANNEAU DE DIFFUSION EN DIRECT (ADMIN-BOARDCAST)
+Association "Ensemble en Signes Comminges" — Saint-Gaudens
+
+1. ACCÈS AU PANNEAU
+------------------
+Ouvrez votre navigateur et rendez-vous à l'adresse sécurisée suivante :
+https://ensemble-en-signes.comminges.workers.dev/admin-boardcast
+
+2. CONNEXION
+------------
+Dès l'ouverture de la page, saisissez votre mot de passe administrateur dans le champ prévu à cet effet (« Mot de passe administrateur »). Ce mot de passe est indispensable pour autoriser l'envoi de messages ou la consultation des retours.
+
+
+3. DIFFUSER UNE ANnonce OU UNE QUESTION AUX VISITEURS
+-----------------------------------------------------
+Le panneau vous permet d'afficher en temps réel un bandeau interactif sur le site public :
+
+* Étiquette : Indiquez le contexte court de l'annonce (par exemple : "En direct", "Info", "Café Signes").
+* Titre de l'annonce / Question : Saisissez le titre principal ou la question posée aux visiteurs (ex: "Début du Café Signes dans 5 minutes" ou "Serez-vous des nôtres ce samedi ?").
+* Message complémentaire : Ajoutez des précisions ou des instructions si nécessaire.
+* Mode interactif (Question Oui / Non) : Cochez la case « Transformer en question interactive (boutons Oui / Non) » pour afficher deux boutons de réponse directement sous le pop-up chez les visiteurs.
+
+Pour valider et publier :
+* Cliquez sur "Diffuser le message" pour l'afficher instantanément sur le site.
+* Cliquez sur "Masquer" pour retirer le bandeau du site public.
+
+
+4. FORCER LE RECHARGEMENT DE LA PAGE CHEZ TOUS LES VISITEURS
+------------------------------------------------------------
+Si vous avez publié une mise à jour importante du site et que vous souhaitez que tous les visiteurs en ligne actualisent automatiquement leur page sans avoir à le faire manuellement :
+* Remplissez votre message d'annonce.
+* Cliquez sur le bouton rouge "Mettre à jour & Forcer le rechargement". 
+Tous les navigateurs connectés rechargeront la page instantanément.
+
+
+5. CONSULTER LES RETOURS DES VISITEURS EN DIRECT
+-----------------------------------------------
+Si vous avez diffusé un pop-up sous forme de question interactive (boutons Oui/Non) :
+* Descendez dans la section « Retours des visiteurs en direct ».
+* Vous y verrez la liste des réponses collectées en temps réel avec l'heure exacte à laquelle elles ont été envoyées.
+* Cliquez sur le bouton "Rafraîchir" si nécessaire pour actualiser la liste des votes.
