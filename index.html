@@ -1,355 +1,967 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="fr" class="scroll-smooth">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Soon... - Ensemble en Signes Comminges</title>
-    <link rel="icon" href="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS3HPPBQLmv3C5r9qWZ-Gugf9Tp2zk3dlPEt9iuKPj83Q&s=10">
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Fira+Code:wght@400;700&display=swap" rel="stylesheet">
-    <style>
-        :root {
-            --bg-color: #050508;
-            --blue-dark: #1e3a8a;
-            --blue-glow: #3b82f6;
-            --yellow: #facc15;
-            --red: #ef4444;
-            --text-main: #f8fafc;
-            --text-muted: #94a3b8;
+    <title>Ensemble en Signes Comminges — Site officiel</title>
+    <meta name="description" content="Site officiel de l'association Ensemble en Signes Comminges à Saint-Gaudens. Cafés signes, tips LSF, dactylologie et culture sourde.">
+    
+    <!-- Chargement de Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Typographies éditoriales : Instrument Serif & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        serif: ['"Instrument Serif"', 'Georgia', 'serif'],
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                    },
+                    colors: {
+                        paper: '#FAF9F6',
+                        night: '#081221',
+                        ink: '#0F2342',
+                        vermilion: '#C81D25',
+                        crimson: '#E03E45',
+                        ochre: '#F4B400',
+                    }
+                }
+            }
         }
-
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-        }
-
-        body {
-            background-color: var(--bg-color);
-            color: var(--text-main);
-            font-family: 'Outfit', sans-serif;
-            min-height: 100vh;
-            overflow: hidden;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            position: relative;
-        }
-
-        /* Animations d'assemblage depuis l'extérieur de l'écran */
-        @keyframes enterFromTop {
-            0% { transform: translateY(-100vh); opacity: 0; }
-            100% { transform: translateY(0); opacity: 1; }
-        }
-
-        @keyframes enterFromLeft {
-            0% { transform: translateX(-100vw); opacity: 0; }
-            100% { transform: translateX(0); opacity: 1; }
-        }
-
-        @keyframes enterFromRight {
-            0% { transform: translateX(100vw); opacity: 0; }
-            100% { transform: translateX(0); opacity: 1; }
-        }
-
-        @keyframes enterFromBottom {
-            0% { transform: translateY(100vh); opacity: 0; }
-            100% { transform: translateY(0); opacity: 1; }
-        }
-
-        /* Arrière-plan animé dynamique */
-        .background-canvas {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            pointer-events: none;
-            z-index: 1;
-            overflow: hidden;
-            opacity: 0.25;
-        }
-
-        .floating-code {
-            position: absolute;
-            font-family: 'Fira Code', monospace;
-            font-size: 0.85rem;
-            color: var(--blue-glow);
-            white-space: nowrap;
-            animation: floatCode 20s linear infinite;
-            opacity: 0.4;
-        }
-
-        @keyframes floatCode {
-            0% { transform: translateY(105vh) translateX(0); opacity: 0; }
-            10% { opacity: 0.6; }
-            90% { opacity: 0.6; }
-            100% { transform: translateY(-10vh) translateX(50px); opacity: 0; }
-        }
-
-        .floating-shape {
-            position: absolute;
-            border-radius: 50%;
-            filter: blur(40px);
-            animation: pulseShape 8s ease-in-out infinite alternate;
-        }
-
-        @keyframes pulseShape {
-            0% { transform: scale(1) translate(0, 0); opacity: 0.3; }
-            100% { transform: scale(1.3) translate(30px, -30px); opacity: 0.6; }
-        }
-
-        .svg-decor {
-            position: absolute;
-            opacity: 0.2;
-        }
-
-        .svg-mountains {
-            animation: enterFromLeft 1.4s cubic-bezier(0.22, 1, 0.36, 1) 0.2s both,
-                       floatSvg 12s ease-in-out 1.6s infinite alternate;
-        }
-
-        .svg-hands {
-            animation: enterFromRight 1.4s cubic-bezier(0.22, 1, 0.36, 1) 0.4s both,
-                       floatSvg 12s ease-in-out 1.8s infinite alternate;
-        }
-
-        @keyframes floatSvg {
-            0% { transform: translateY(0) rotate(0deg); }
-            100% { transform: translateY(-20px) rotate(5deg); }
-        }
-
-        /* Contenu Principal */
-        .container {
-            position: relative;
-            z-index: 10;
-            text-align: center;
-            padding: 2rem;
-            max-width: 900px;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 2rem;
-        }
-
-        .badge {
-            background: linear-gradient(135deg, rgba(30, 58, 138, 0.4), rgba(239, 68, 68, 0.2));
-            border: 1px solid var(--yellow);
-            color: var(--yellow);
-            padding: 0.5rem 1.25rem;
-            border-radius: 50px;
-            font-size: 0.9rem;
-            font-weight: 600;
-            letter-spacing: 1px;
-            text-transform: uppercase;
-            box-shadow: 0 0 15px rgba(250, 204, 21, 0.2);
-            animation: enterFromTop 1s cubic-bezier(0.22, 1, 0.36, 1) 0.1s both,
-                       badgeGlow 3s ease-in-out 1.1s infinite alternate;
-        }
-
-        @keyframes badgeGlow {
-            0% { box-shadow: 0 0 10px rgba(250, 204, 21, 0.2); }
-            100% { box-shadow: 0 0 25px rgba(239, 68, 68, 0.4); }
-        }
-
-        h1 {
-            font-size: clamp(2.2rem, 5vw, 4.2rem);
-            font-weight: 800;
-            line-height: 1.2;
-            letter-spacing: -0.02em;
-            background: linear-gradient(135deg, var(--text-main) 30%, var(--yellow) 70%, var(--red) 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            text-shadow: 0 10px 30px rgba(0,0,0,0.5);
-            animation: enterFromLeft 1.1s cubic-bezier(0.22, 1, 0.36, 1) 0.35s both;
-        }
-
-        p.subtitle {
-            font-size: 1.15rem;
-            color: var(--text-muted);
-            max-width: 600px;
-            line-height: 1.6;
-            animation: enterFromRight 1.1s cubic-bezier(0.22, 1, 0.36, 1) 0.6s both;
-        }
-
-        /* Zone pour le bouton et son indicateur d'attente */
-        .action-area {
-            min-height: 80px;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            margin-top: 1rem;
-            animation: enterFromBottom 1.1s cubic-bezier(0.22, 1, 0.36, 1) 0.85s both;
-        }
-
-        .waiting-indicator {
-            font-size: 0.95rem;
-            color: var(--text-muted);
-            font-family: 'Fira Code', monospace;
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-            animation: fadeInOut 1.5s ease-in-out infinite alternate;
-        }
-
-        @keyframes fadeInOut {
-            0% { opacity: 0.4; }
-            100% { opacity: 1; }
-        }
-
-        .waiting-indicator span {
-            color: var(--yellow);
-        }
-
-        /* Bouton masqué par défaut avec transition d'apparition */
-        .btn-test {
-            background: linear-gradient(135deg, var(--blue-dark), #0f172a);
-            color: var(--text-main);
-            border: 2px solid var(--yellow);
-            padding: 1rem 2.5rem;
-            font-size: 1.1rem;
-            font-weight: 600;
-            border-radius: 12px;
-            cursor: pointer;
-            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
-            box-shadow: 0 4px 20px rgba(30, 58, 138, 0.5);
-            display: inline-flex;
-            align-items: center;
-            gap: 0.75rem;
-            text-decoration: none;
-            position: relative;
-            overflow: hidden;
-            opacity: 0;
-            transform: translateY(15px) scale(0.95);
-            pointer-events: none;
-        }
-
-        .btn-test.visible {
-            opacity: 1;
-            transform: translateY(0) scale(1);
-            pointer-events: auto;
-        }
-
-        .btn-test::before {
-            content: '';
-            position: absolute;
-            top: 0; left: -100%;
-            width: 100%; height: 100%;
-            background: linear-gradient(90deg, transparent, rgba(250, 204, 21, 0.2), transparent);
-            transition: 0.5s;
-        }
-
-        .btn-test:hover::before {
-            left: 100%;
-        }
-
-        .btn-test:hover {
-            border-color: var(--red);
-            background: linear-gradient(135deg, #1e293b, var(--blue-dark));
-            transform: translateY(-3px) scale(1.02);
-            box-shadow: 0 8px 25px rgba(239, 68, 68, 0.4);
-        }
-
-        footer {
-            position: absolute;
-            bottom: 1.5rem;
-            font-size: 0.85rem;
-            color: var(--text-muted);
-            letter-spacing: 0.5px;
-            z-index: 10;
-            animation: enterFromBottom 1s cubic-bezier(0.22, 1, 0.36, 1) 1.1s both;
-        }
-    </style>
+    </script>
+    <script>
+        // Application immédiate du thème : choix manuel sauvegardé ou mode automatique selon l'heure locale (sombre de 20h à 06h59, clair de 07h à 19h59)
+        (function () {
+            try {
+                const savedTheme = localStorage.getItem('esc-theme-manual');
+                if (savedTheme === 'dark') {
+                    document.documentElement.classList.add('dark');
+                } else if (savedTheme === 'light') {
+                    document.documentElement.classList.remove('dark');
+                } else {
+                    const hour = new Date().getHours();
+                    const isNight = hour >= 20 || hour < 7;
+                    if (isNight) {
+                        document.documentElement.classList.add('dark');
+                    } else {
+                        document.documentElement.classList.remove('dark');
+                    }
+                }
+            } catch (e) {}
+        })();
+    </script>
 </head>
-<body>
+<body class="bg-paper dark:bg-night text-ink dark:text-paper font-sans antialiased min-h-screen flex flex-col justify-between selection:bg-ochre selection:text-ink transition-colors duration-200">
 
-    <!-- Arrière-plan animé (Formes, Code & Éléments SVG) -->
-    <div class="background-canvas" id="bgCanvas">
-        <!-- Formes lumineuses colorées -->
-        <div class="floating-shape" style="top: 10%; left: 15%; width: 250px; height: 250px; background: var(--blue-dark);"></div>
-        <div class="floating-shape" style="bottom: 20%; right: 15%; width: 300px; height: 300px; background: var(--red); animation-delay: -3s;"></div>
-        <div class="floating-shape" style="top: 50%; right: 30%; width: 200px; height: 200px; background: var(--yellow); animation-delay: -5s; opacity: 0.2;"></div>
-
-        <!-- Illustration Montagnes / Comminges Stylisées -->
-        <svg class="svg-decor svg-mountains" style="bottom: 5%; left: 5%; width: 350px;" viewBox="0 0 500 200" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <path d="M0 200L120 100L200 150L350 50L500 200H0Z" fill="var(--blue-dark)" opacity="0.4"/>
-            <path d="M80 200L220 120L310 170L420 90L500 200H80Z" stroke="var(--yellow)" stroke-width="2" opacity="0.3"/>
-        </svg>
-
-        <!-- Illustration Mains / Signes -->
-        <svg class="svg-decor svg-hands" style="top: 15%; right: 8%; width: 180px;" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <circle cx="100" cy="100" r="80" stroke="var(--red)" stroke-width="3" stroke-dasharray="10 15" opacity="0.5"/>
-            <path d="M60 120C60 90 90 70 110 90C130 110 110 140 90 140C70 140 60 130 60 120Z" fill="var(--blue-glow)" opacity="0.4"/>
-        </svg>
-    </div>
-
-    <!-- Contenu Principal -->
-    <main class="container">
-        <div class="badge">Bientôt disponible</div>
-        <h1>Ouverture du site de Ensemble en Signes Comminges bientôt</h1>
-        <p class="subtitle">Découvrez prochainement notre espace dédié à la Langue des Signes Française et au partage dans le Comminges.</p>
+    <!-- Conteneur éditorial principal -->
+    <div class="w-full max-w-5xl mx-auto px-6 sm:px-12 pt-8 sm:pt-14 pb-16">
         
-        <div class="action-area">
-            <!-- Indicateur d'attente (15s) -->
-            <div class="waiting-indicator" id="waitingIndicator">
-                Préparation de l'accès... <span id="countdownTimer">15s</span>
+        <!-- 1. EN-TÊTE ÉDITORIAL SOBRE & NAVIGATION -->
+        <header class="border-b border-ink dark:border-paper/25 pb-6">
+            <div class="flex flex-wrap items-center justify-between gap-4 pb-5 border-b border-ink/15 dark:border-paper/15">
+                <div class="flex items-center gap-3">
+                    <span class="inline-block w-2.5 h-2.5 bg-vermilion dark:bg-crimson" aria-hidden="true"></span>
+                    <span class="text-xs font-semibold uppercase tracking-[0.2em] text-ink dark:text-paper">
+                        Site officiel • Saint-Gaudens
+                    </span>
+                </div>
+                <div class="flex items-center gap-4">
+                    <span class="hidden sm:inline text-xs font-medium uppercase tracking-[0.18em] text-ink/75 dark:text-paper/75">
+                        Langue des Signes Française (LSF)
+                    </span>
+                    <!-- Bouton de bascule Mode Clair / Mode Sombre -->
+                    <button id="theme-toggle-btn"
+                            type="button"
+                            aria-label="Activer le mode sombre"
+                            class="inline-flex items-center gap-2 px-3 py-1.5 border border-ink dark:border-paper/40 bg-paper dark:bg-ink text-ink dark:text-paper text-[11px] font-semibold uppercase tracking-[0.16em] hover:bg-ochre hover:text-ink hover:border-ink dark:hover:bg-ochre dark:hover:text-ink dark:hover:border-ochre transition-colors focus:outline-none focus:ring-2 focus:ring-ochre">
+                        <span id="theme-indicator" class="w-2 h-2 bg-ink dark:bg-ochre inline-block" aria-hidden="true"></span>
+                        <span id="theme-label">Mode sombre</span>
+                    </button>
+                </div>
             </div>
 
-            <!-- Bouton masqué au départ -->
-            <a href="https://ensemble-en-signes.comminges.workers.dev/beta" class="btn-test" id="testBtn">
-                <span>Accéder a la version de test</span>
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-            </a>
+            <!-- Navigation éditoriale fluide -->
+            <nav aria-label="Navigation principale" class="pt-4 flex flex-wrap items-center gap-x-6 gap-y-2 text-xs font-medium uppercase tracking-[0.15em]">
+                <span class="py-1 font-semibold text-ink dark:text-paper">Cafés signes</span>
+                <span class="text-ink/30 dark:text-paper/30" aria-hidden="true">/</span>
+                <a href="#tips-lsf" class="hover:text-vermilion dark:hover:text-ochre transition-colors py-1">01. Tips LSF</a>
+                <a href="#guide-lsf" class="hover:text-vermilion dark:hover:text-ochre transition-colors py-1">02. Essentiels & Alphabet</a>
+                <a href="#conversations-lsf" class="hover:text-vermilion dark:hover:text-ochre transition-colors py-1">03. Conversations</a>
+                <a href="#culture-sourde" class="hover:text-vermilion dark:hover:text-ochre transition-colors py-1">04. Culture Sourde</a>
+            </nav>
+        </header>
+
+        <!-- HERO ÉDITORIAL : TITRE & REPÈRES -->
+        <section class="pt-14 sm:pt-20 pb-16 border-b border-ink dark:border-paper/25">
+            <h1 class="font-serif text-5xl sm:text-7xl md:text-[5.5rem] leading-[0.96] tracking-tight text-ink dark:text-paper font-normal">
+                Ensemble en Signes<br>
+                <span class="italic">Comminges</span>
+            </h1>
+
+            <!-- Repère géométrique tricolore minimaliste (Bleu foncé / Rouge / Jaune) -->
+            <div class="mt-10 mb-8 flex items-center" aria-hidden="true">
+                <div class="h-[2px] w-28 bg-ink dark:bg-paper"></div>
+                <div class="h-[2px] w-12 bg-vermilion dark:bg-crimson"></div>
+                <div class="h-3 w-3 bg-ochre ml-2"></div>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-x-6 gap-y-2 text-xs font-semibold uppercase tracking-[0.18em] text-ink dark:text-paper">
+                <span>Saint-Gaudens</span>
+                <span class="w-1.5 h-1.5 bg-vermilion dark:bg-crimson inline-block" aria-hidden="true"></span>
+                <span>Cafés signes</span>
+            </div>
+        </section>
+
+        <!-- 1. SECTION TIPS & CONSEILS LSF -->
+        <section id="tips-lsf" class="py-16 border-b border-ink dark:border-paper/25 scroll-mt-6">
+            <div class="mb-10">
+                <span class="text-xs font-semibold uppercase tracking-[0.18em] text-vermilion dark:text-ochre block mb-2">
+                    01 — Bonnes pratiques
+                </span>
+                <h2 class="font-serif text-4xl sm:text-5xl text-ink dark:text-paper font-normal">
+                    Tips & Conseils pour bien signer
+                </h2>
+                <p class="mt-3 text-sm sm:text-base text-ink/80 dark:text-paper/80 max-w-2xl">
+                    La LSF est une langue visuelle et spatiale à part entière. Voici les règles d’or pour communiquer avec naturel et respect.
+                </p>
+            </div>
+
+            <!-- Grille de 6 fiches conseils avec filets nets -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 border-t border-l border-ink dark:border-paper/25">
+                <!-- Tip 1 -->
+                <article class="border-r border-b border-ink dark:border-paper/25 p-6 flex flex-col justify-between hover:bg-ink/[0.02] dark:hover:bg-ink/60 transition-colors">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="text-xs font-bold uppercase tracking-[0.18em] text-vermilion dark:text-ochre">TIP 01</span>
+                            <span class="w-2 h-2 bg-ink dark:bg-paper"></span>
+                        </div>
+                        <h3 class="font-serif text-2xl text-ink dark:text-paper mb-2">Maintenir le contact visuel</h3>
+                        <p class="text-sm leading-relaxed text-ink/85 dark:text-paper/85">
+                            Regardez votre interlocuteur dans les yeux, et non ses mains. La vision périphérique perçoit naturellement les mouvements des mains tandis que le regard capte les nuances du visage.
+                        </p>
+                    </div>
+                </article>
+
+                <!-- Tip 2 -->
+                <article class="border-r border-b border-ink dark:border-paper/25 p-6 flex flex-col justify-between hover:bg-ink/[0.02] dark:hover:bg-ink/60 transition-colors">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="text-xs font-bold uppercase tracking-[0.18em] text-vermilion dark:text-ochre">TIP 02</span>
+                            <span class="w-2 h-2 bg-ochre border border-ink"></span>
+                        </div>
+                        <h3 class="font-serif text-2xl text-ink dark:text-paper mb-2">L’expressivité du visage</h3>
+                        <p class="text-sm leading-relaxed text-ink/85 dark:text-paper/85">
+                            En LSF, les sourcils, le regard et la posture portent la grammaire : sourcils froncés pour une question ouverte (qui, quoi, où), sourcils levés pour une question fermée (oui/non) et intensité de l’émotion.
+                        </p>
+                    </div>
+                </article>
+
+                <!-- Tip 3 -->
+                <article class="border-r border-b border-ink dark:border-paper/25 p-6 flex flex-col justify-between hover:bg-ink/[0.02] dark:hover:bg-ink/60 transition-colors">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="text-xs font-bold uppercase tracking-[0.18em] text-vermilion dark:text-ochre">TIP 03</span>
+                            <span class="w-2 h-2 bg-vermilion dark:bg-crimson"></span>
+                        </div>
+                        <h3 class="font-serif text-2xl text-ink dark:text-paper mb-2">Attirer l’attention visuellement</h3>
+                        <p class="text-sm leading-relaxed text-ink/85 dark:text-paper/85">
+                            Ne criez jamais derrière une personne sourde. Entrez dans son champ de vision, faites un léger signe de la main, tapotez doucement son épaule ou effleurez la table pour créer une vibration légère.
+                        </p>
+                    </div>
+                </article>
+
+                <!-- Tip 4 -->
+                <article class="border-r border-b border-ink dark:border-paper/25 p-6 flex flex-col justify-between hover:bg-ink/[0.02] dark:hover:bg-ink/60 transition-colors">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="text-xs font-bold uppercase tracking-[0.18em] text-vermilion dark:text-ochre">TIP 04</span>
+                            <span class="w-2 h-2 bg-ink dark:bg-paper"></span>
+                        </div>
+                        <h3 class="font-serif text-2xl text-ink dark:text-paper mb-2">Articulation naturelle & sans voix</h3>
+                        <p class="text-sm leading-relaxed text-ink/85 dark:text-paper/85">
+                            Évitez de parler à voix haute en signant ou d’articuler de façon exagérée. Le français et la LSF ont deux syntaxes propres : laissez vos mains et votre visage structurer visuellement le message.
+                        </p>
+                    </div>
+                </article>
+
+                <!-- Tip 5 -->
+                <article class="border-r border-b border-ink dark:border-paper/25 p-6 flex flex-col justify-between hover:bg-ink/[0.02] dark:hover:bg-ink/60 transition-colors">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="text-xs font-bold uppercase tracking-[0.18em] text-vermilion dark:text-ochre">TIP 05</span>
+                            <span class="w-2 h-2 bg-ochre border border-ink"></span>
+                        </div>
+                        <h3 class="font-serif text-2xl text-ink dark:text-paper mb-2">Soigner l’environnement lumineux</h3>
+                        <p class="text-sm leading-relaxed text-ink/85 dark:text-paper/85">
+                            Évitez de vous placer dos à une fenêtre lumineuse (contre-jour) et dégagez l’espace devant votre buste (du haut de la tête jusqu’à la taille) pour que vos signes restent parfaitement lisibles.
+                        </p>
+                    </div>
+                </article>
+
+                <!-- Tip 6 -->
+                <article class="border-r border-b border-ink dark:border-paper/25 p-6 flex flex-col justify-between hover:bg-ink/[0.02] dark:hover:bg-ink/60 transition-colors">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="text-xs font-bold uppercase tracking-[0.18em] text-vermilion dark:text-ochre">TIP 06</span>
+                            <span class="w-2 h-2 bg-vermilion dark:bg-crimson"></span>
+                        </div>
+                        <h3 class="font-serif text-2xl text-ink dark:text-paper mb-2">Ne pas couper ni parler sur un interprète</h3>
+                        <p class="text-sm leading-relaxed text-ink/85 dark:text-paper/85">
+                            En présence d’un interprète LSF, adressez-vous directement à la personne sourde, gardez un rythme posé et veillez à ce qu’une seule personne s’exprime à la fois pour préserver la clarté de l’échange.
+                        </p>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- 2. MINI-GUIDE INTERACTIF : LES ESSENTIELS DE LA LSF & ALPHABET DACTYLOLOGIQUE -->
+        <section id="guide-lsf" class="py-16 border-b border-ink dark:border-paper/25 scroll-mt-6">
+            <div class="mb-10">
+                <span class="text-xs font-semibold uppercase tracking-[0.18em] text-vermilion dark:text-ochre block mb-2">
+                    02 — Pratique interactive
+                </span>
+                <h2 class="font-serif text-4xl sm:text-5xl text-ink dark:text-paper font-normal">
+                    Les essentiels de la LSF
+                </h2>
+                <p class="mt-3 text-sm sm:text-base text-ink/80 dark:text-paper/80 max-w-2xl">
+                    Filtrez les signes courants par situation pour découvrir comment les exécuter, puis entraînez-vous avec l’alphabet dactylologique interactif.
+                </p>
+            </div>
+
+            <!-- Filtres par catégorie -->
+            <div class="flex flex-wrap items-center gap-2 mb-8" role="tablist" aria-label="Catégories de signes LSF">
+                <button type="button" data-category="all" class="lsf-filter-btn px-4 py-2 text-xs font-semibold uppercase tracking-[0.15em] border border-ink dark:border-paper/35 bg-ink dark:bg-ochre text-paper dark:text-ink transition-colors">
+                    Tous les signes (9)
+                </button>
+                <button type="button" data-category="politesse" class="lsf-filter-btn px-4 py-2 text-xs font-semibold uppercase tracking-[0.15em] border border-ink dark:border-paper/35 bg-paper dark:bg-ink text-ink dark:text-paper hover:bg-ochre dark:hover:bg-ochre dark:hover:text-ink transition-colors">
+                    Politesse & Bases
+                </button>
+                <button type="button" data-category="rencontres" class="lsf-filter-btn px-4 py-2 text-xs font-semibold uppercase tracking-[0.15em] border border-ink dark:border-paper/35 bg-paper dark:bg-ink text-ink dark:text-paper hover:bg-ochre dark:hover:bg-ochre dark:hover:text-ink transition-colors">
+                    Rencontres & Échanges
+                </button>
+                <button type="button" data-category="expressions" class="lsf-filter-btn px-4 py-2 text-xs font-semibold uppercase tracking-[0.15em] border border-ink dark:border-paper/35 bg-paper dark:bg-ink text-ink dark:text-paper hover:bg-ochre dark:hover:bg-ochre dark:hover:text-ink transition-colors">
+                    Expressions clés
+                </button>
+            </div>
+
+            <!-- Grille dynamique des signes -->
+            <div id="signs-grid" class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-16">
+                <!-- Injecté via JavaScript -->
+            </div>
+
+            <!-- ALPHABET DACTYLOLOGIQUE INTERACTIF (A-Z) -->
+            <div class="border border-ink dark:border-paper/30 p-6 sm:p-8 bg-paper dark:bg-ink/70">
+                <div class="flex flex-wrap items-baseline justify-between gap-4 border-b border-ink dark:border-paper/25 pb-4 mb-6">
+                    <div>
+                        <span class="text-xs font-semibold uppercase tracking-[0.18em] text-vermilion dark:text-ochre block mb-1">
+                            Dactylologie LSF (à une main)
+                        </span>
+                        <h3 class="font-serif text-3xl text-ink dark:text-paper font-normal">
+                            Alphabet dactylologique & Épellation en direct
+                        </h3>
+                    </div>
+                    <span class="text-xs uppercase tracking-wider text-ink/70 dark:text-paper/70">
+                        Utilisé pour les noms propres et prénoms
+                    </span>
+                </div>
+
+                <!-- Clavier A-Z -->
+                <div id="alphabet-buttons" class="grid grid-cols-7 sm:grid-cols-9 md:grid-cols-13 gap-1.5 mb-8" aria-label="Lettres de l'alphabet LSF">
+                    <!-- Boutons A-Z générés en JS -->
+                </div>
+
+                <!-- Panneau de détail de la lettre sélectionnée + Épeleur de prénom -->
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+                    <!-- Détail lettre active -->
+                    <div class="lg:col-span-6 border border-ink dark:border-paper/30 p-5 bg-ink/[0.02] dark:bg-night/60 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-3">
+                                <span class="text-xs font-semibold uppercase tracking-[0.16em] text-vermilion dark:text-ochre">Configuration de la main</span>
+                                <span id="selected-letter-badge" class="inline-flex items-center justify-center w-9 h-9 bg-ochre border border-ink font-serif text-2xl font-bold text-ink">A</span>
+                            </div>
+                            <h4 id="selected-letter-title" class="font-serif text-2xl text-ink dark:text-paper mb-2">Lettre A</h4>
+                            <p id="selected-letter-desc" class="text-sm leading-relaxed text-ink/90 dark:text-paper/90">
+                                Poing fermé, paume tournée vers l’avant, le pouce est dressé verticalement le long du côté de l’index.
+                            </p>
+                        </div>
+                        <p class="mt-4 pt-3 border-t border-ink/15 dark:border-paper/15 text-xs text-ink/70 dark:text-paper/70">
+                            Astuce : gardez la main stable à hauteur de l’épaule, sans sautiller entre chaque lettre.
+                        </p>
+                    </div>
+
+                    <!-- Épeler un prénom en direct -->
+                    <div class="lg:col-span-6 border border-ink dark:border-paper/30 p-5 bg-paper dark:bg-night/60 flex flex-col justify-between">
+                        <div>
+                            <label for="name-speller-input" class="block text-xs font-semibold uppercase tracking-[0.16em] text-ink dark:text-paper mb-2">
+                                Épelez votre prénom lettre par lettre
+                            </label>
+                            <div class="flex gap-2 mb-4">
+                                <input id="name-speller-input" type="text" maxlength="18" placeholder="Ex : CAMILLE" value="SAINT-GAUDENS"
+                                    class="w-full px-3.5 py-2 border border-ink dark:border-paper/35 bg-paper dark:bg-ink text-sm font-medium uppercase tracking-wider text-ink dark:text-paper focus:outline-none focus:ring-2 focus:ring-ochre">
+                                <button type="button" id="clear-speller-btn" class="px-3 py-2 border border-ink dark:border-paper/35 text-xs font-semibold uppercase tracking-wider text-ink dark:text-paper hover:bg-vermilion hover:text-paper hover:border-vermilion dark:hover:bg-crimson dark:hover:border-crimson transition-colors">
+                                    Effacer
+                                </button>
+                            </div>
+                            <div id="spelled-output" class="space-y-2 max-h-40 overflow-y-auto pr-1 text-xs">
+                                <!-- Décomposition lettre par lettre -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. EXEMPLES DE CONVERSATIONS EN LSF -->
+        <section id="conversations-lsf" class="py-16 border-b border-ink dark:border-paper/25 scroll-mt-6">
+            <div class="mb-10">
+                <span class="text-xs font-semibold uppercase tracking-[0.18em] text-vermilion dark:text-ochre block mb-2">
+                    03 — Mises en situation
+                </span>
+                <h2 class="font-serif text-4xl sm:text-5xl text-ink dark:text-paper font-normal">
+                    Exemples de conversations en LSF
+                </h2>
+                <p class="mt-3 text-sm sm:text-base text-ink/80 dark:text-paper/80 max-w-2xl">
+                    La LSF ne calque pas l’ordre des mots du français : elle pose d’abord le cadre (temps, lieu, sujet), puis l’action et l’intention portée par le visage.
+                </p>
+            </div>
+
+            <!-- Sélecteur d'onglets minimaliste -->
+            <div class="flex flex-wrap items-center gap-2 mb-8" role="tablist" aria-label="Dialogues en LSF">
+                <button type="button" data-dialogue="rencontre" class="dialogue-tab-btn px-4 py-2 text-xs font-semibold uppercase tracking-[0.15em] border border-ink dark:border-paper/35 bg-ink dark:bg-ochre text-paper dark:text-ink transition-colors">
+                    01. Rencontre & Présentation
+                </button>
+                <button type="button" data-dialogue="cafe" class="dialogue-tab-btn px-4 py-2 text-xs font-semibold uppercase tracking-[0.15em] border border-ink dark:border-paper/35 bg-paper dark:bg-ink text-ink dark:text-paper hover:bg-ochre dark:hover:bg-ochre dark:hover:text-ink transition-colors">
+                    02. Commander un café
+                </button>
+                <button type="button" data-dialogue="aide" class="dialogue-tab-btn px-4 py-2 text-xs font-semibold uppercase tracking-[0.15em] border border-ink dark:border-paper/35 bg-paper dark:bg-ink text-ink dark:text-paper hover:bg-ochre dark:hover:bg-ochre dark:hover:text-ink transition-colors">
+                    03. Demander / Proposer de l’aide
+                </button>
+                <button type="button" data-dialogue="nouvelles" class="dialogue-tab-btn px-4 py-2 text-xs font-semibold uppercase tracking-[0.15em] border border-ink dark:border-paper/35 bg-paper dark:bg-ink text-ink dark:text-paper hover:bg-ochre dark:hover:bg-ochre dark:hover:text-ink transition-colors">
+                    04. Prendre des nouvelles & Se quitter
+                </button>
+            </div>
+
+            <!-- Conteneur du dialogue actif -->
+            <div id="dialogue-container" class="border border-ink dark:border-paper/30 bg-paper dark:bg-ink/70">
+                <!-- Injecté dynamiquement en JS -->
+            </div>
+        </section>
+
+        <!-- 4. COMPRENDRE LA CULTURE SOURDE & RESSOURCES -->
+        <section id="culture-sourde" class="py-16 scroll-mt-6">
+            <div class="mb-10">
+                <span class="text-xs font-semibold uppercase tracking-[0.18em] text-vermilion dark:text-ochre block mb-2">
+                    04 — Repères & Histoire
+                </span>
+                <h2 class="font-serif text-4xl sm:text-5xl text-ink dark:text-paper font-normal">
+                    Comprendre la Culture Sourde
+                </h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Repère 1 : Histoire -->
+                <div class="border-t-2 border-ink dark:border-paper pt-5">
+                    <span class="text-xs font-bold uppercase tracking-[0.18em] text-vermilion dark:text-ochre block mb-2">Histoire & Reconnaissance</span>
+                    <h3 class="font-serif text-2xl text-ink dark:text-paper mb-3">De l’Abbé de l’Épée à la loi de 2005</h3>
+                    <p class="text-sm leading-relaxed text-ink/85 dark:text-paper/85">
+                        Dès le XVIIIe siècle, l’Abbé de l’Épée structure l’enseignement par les signes à Paris. Après plus d’un siècle d’interdiction suite au Congrès de Milan (1880), la <strong class="font-semibold text-ink dark:text-paper">loi du 11 février 2005</strong> reconnaît enfin la LSF comme une langue à part entière en France.
+                    </p>
+                </div>
+
+                <!-- Repère 2 : LSF vs Français signé -->
+                <div class="border-t-2 border-vermilion dark:border-crimson pt-5">
+                    <span class="text-xs font-bold uppercase tracking-[0.18em] text-vermilion dark:text-ochre block mb-2">Linguistique</span>
+                    <h3 class="font-serif text-2xl text-ink dark:text-paper mb-3">LSF vs Français signé</h3>
+                    <p class="text-sm leading-relaxed text-ink/85 dark:text-paper/85">
+                        Le <strong class="font-semibold text-ink dark:text-paper">français signé</strong> calque des signes sur l’ordre des mots d’une phrase française parlée. La <strong class="font-semibold text-ink dark:text-paper">LSF</strong> possède sa propre grammaire spatiale (Temps → Lieu → Sujet → Action) et s’exprime en trois dimensions sans dépendre du français.
+                    </p>
+                </div>
+
+                <!-- Repère 3 : Idée reçue -->
+                <div class="border-t-2 border-ochre pt-5">
+                    <span class="text-xs font-bold uppercase tracking-[0.18em] text-vermilion dark:text-ochre block mb-2">Idée reçue démystifiée</span>
+                    <h3 class="font-serif text-2xl text-ink dark:text-paper mb-3">La langue des signes n’est pas universelle</h3>
+                    <p class="text-sm leading-relaxed text-ink/85 dark:text-paper/85">
+                        Chaque pays possède sa propre langue des signes : LSF en France, ASL aux États-Unis, BSL au Royaume-Uni, LSE en Espagne… Il existe toutefois des signes iconiques et une <em>Langue des Signes Internationale (LSI)</em> utilisée lors des rencontres internationales.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. PIED DE PAGE ÉDITORIAL SOBRE -->
+        <footer class="border-t border-ink dark:border-paper/25 pt-8 mt-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
+            <div class="space-y-1">
+                <div class="text-xs font-semibold uppercase tracking-[0.16em] text-ink dark:text-paper">
+                    Ensemble en Signes Comminges — Site officiel
+                </div>
+                <div class="text-xs uppercase tracking-[0.14em] text-ink/70 dark:text-paper/70">
+                    Saint-Gaudens • Cafés signes
+                </div>
+            </div>
+        </footer>
+
+    </div>
+
+    <!-- Bannière / Popup éditoriale en direct (affichée uniquement lorsqu'un message actif est diffusé) -->
+    <aside id="live-popup-banner"
+           role="status"
+           aria-live="polite"
+           class="hidden fixed bottom-6 left-6 right-6 sm:right-auto sm:max-w-md z-40 border-2 border-ink dark:border-paper bg-paper dark:bg-ink text-ink dark:text-paper p-5 shadow-xl">
+        <div class="flex items-start justify-between gap-4 pb-2.5 mb-2.5 border-b border-ink/15 dark:border-paper/15">
+            <div class="flex items-center gap-2">
+                <span class="w-2.5 h-2.5 bg-vermilion dark:bg-crimson inline-block" aria-hidden="true"></span>
+                <span id="live-popup-tag" class="text-[11px] font-bold uppercase tracking-[0.18em] text-vermilion dark:text-ochre">
+                    Annonce en direct
+                </span>
+            </div>
+            <button id="close-live-popup-btn"
+                    type="button"
+                    aria-label="Fermer le message"
+                    class="text-xs font-bold uppercase tracking-wider px-2 py-0.5 border border-ink/30 dark:border-paper/30 hover:bg-ochre hover:text-ink transition-colors">
+                Fermer
+            </button>
         </div>
-    </main>
+        <h3 id="live-popup-title" class="font-serif text-2xl leading-snug mb-1.5"></h3>
+        <p id="live-popup-body" class="text-sm leading-relaxed text-ink/85 dark:text-paper/85"></p>
+    </aside>
 
-    <footer>
-        &copy; 2026 Ensemble en Signes Comminges - Tous droits réservés
-    </footer>
+    <!-- Bouton OPEN BETA : masqué par défaut, toujours visible à l'écran dès qu'il est activé via Ctrl+B (et mémorisé) -->
+    <a id="open-beta-btn"
+       href="https://ensemble-en-signes.comminges.workers.dev/beta/"
+       class="hidden fixed bottom-6 right-6 z-50 inline-flex items-center gap-3 px-5 py-3 bg-ochre text-ink border-2 border-ink dark:border-paper shadow-lg text-xs font-bold uppercase tracking-[0.18em] transition-colors duration-150 hover:bg-vermilion hover:text-paper hover:border-vermilion dark:hover:bg-crimson dark:hover:border-crimson focus:outline-none focus:ring-2 focus:ring-ochre">
+        <span class="w-2 h-2 bg-vermilion dark:bg-ink inline-block" aria-hidden="true"></span>
+        <span>OPEN BETA</span>
+        <span aria-hidden="true">→</span>
+    </a>
 
-    <!-- Script pour le code flottant et l'apparition du bouton après 15 secondes -->
+    <!-- Script interactif : Mode Sombre, Guide LSF, Alphabet Dactylologique & Raccourci Ctrl+B -->
     <script>
-        // Génération dynamique de lignes de code en arrière-plan
-        const codeSnippets = [
-            "import { SignLanguage } from 'comminges.lsf';",
-            "const association = 'Ensemble en Signes';",
-            "function initBetaAccess() { return true; }",
-            "<div class='lsf-comminges'></div>",
-            "git commit -m 'Ouverture imminente 🚀'",
-            "styles.setColor('--yellow', '#facc15');",
-            "const region = 'Haute-Garonne';",
-            "let isReady = false; // Bientôt true"
-        ];
+        document.addEventListener('DOMContentLoaded', () => {
+            // 0A. GESTION DU MODE SOMBRE / CLAIR
+            const themeToggleBtn = document.getElementById('theme-toggle-btn');
+            const themeLabel = document.getElementById('theme-label');
 
-        const canvas = document.getElementById('bgCanvas');
-        for (let i = 0; i < 12; i++) {
-            const div = document.createElement('div');
-            div.className = 'floating-code';
-            div.innerText = codeSnippets[Math.floor(Math.random() * codeSnippets.length)];
-            div.style.left = Math.random() * 85 + 'vw';
-            div.style.top = Math.random() * 100 + 'vh';
-            div.style.animationDuration = (15 + Math.random() * 15) + 's';
-            div.style.animationDelay = (Math.random() * 10) + 's';
-            canvas.appendChild(div);
-        }
-
-        // Logique d'attente de 15 secondes avant l'affichage du bouton
-        let secondsLeft = 15;
-        const countdownTimer = document.getElementById('countdownTimer');
-        const waitingIndicator = document.getElementById('waitingIndicator');
-        const testBtn = document.getElementById('testBtn');
-
-        const timer = setInterval(() => {
-            secondsLeft--;
-            countdownTimer.innerText = secondsLeft + 's';
-
-            if (secondsLeft <= 0) {
-                clearInterval(timer);
-                waitingIndicator.style.display = 'none';
-                testBtn.classList.add('visible');
+            function updateThemeButtonUI() {
+                const isDark = document.documentElement.classList.contains('dark');
+                if (themeLabel && themeToggleBtn) {
+                    themeLabel.textContent = isDark ? 'Mode clair' : 'Mode sombre';
+                    themeToggleBtn.setAttribute('aria-label', isDark ? 'Activer le mode clair' : 'Activer le mode sombre');
+                }
             }
-        }, 1000);
+
+            updateThemeButtonUI();
+
+            if (themeToggleBtn) {
+                themeToggleBtn.addEventListener('click', () => {
+                    const isDark = document.documentElement.classList.toggle('dark');
+                    try {
+                        localStorage.setItem('esc-theme-manual', isDark ? 'dark' : 'light');
+                    } catch (e) {}
+                    updateThemeButtonUI();
+                });
+            }
+
+            // 0B. RACCOURCI CLAVIER (CTRL+B / CMD+B) POUR ACTIVER ET MAINTENIR VISIBLE LE BOUTON OPEN BETA
+            const openBetaBtn = document.getElementById('open-beta-btn');
+
+            function showBetaButton() {
+                if (openBetaBtn) {
+                    openBetaBtn.classList.remove('hidden');
+                }
+                try {
+                    localStorage.setItem('esc-beta-enabled', 'true');
+                } catch (e) {}
+            }
+
+            // Si déjà activé précédemment, le bouton BETA reste toujours visible
+            try {
+                if (localStorage.getItem('esc-beta-enabled') === 'true') {
+                    showBetaButton();
+                }
+            } catch (e) {}
+
+            document.addEventListener('keydown', (e) => {
+                if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'b') {
+                    e.preventDefault();
+                    showBetaButton();
+                }
+            });
+
+            // 1. DONNÉES DU MINI-GUIDE LSF
+            const signsData = [
+                {
+                    word: "Bonjour",
+                    category: "politesse",
+                    categoryLabel: "Politesse & Bases",
+                    handshape: "Main plate, doigts serrés",
+                    execution: "Placez le bout des doigts devant la bouche (paume vers vous) puis éloignez la main vers l'avant en la basculant légèrement vers l'interlocuteur, accompagné d'un sourire.",
+                    tip: "Le contact visuel et le sourire font partie intégrante du signe."
+                },
+                {
+                    word: "Merci",
+                    category: "politesse",
+                    categoryLabel: "Politesse & Bases",
+                    handshape: "Main plate, doigts tendus",
+                    execution: "Posez le bout des doigts sur le menton (ou juste sous les lèvres) et abaissez la main vers l'avant en direction de la personne remerciée.",
+                    tip: "Un léger hochement de tête renforce la sincérité du merci."
+                },
+                {
+                    word: "S'il te plaît",
+                    category: "politesse",
+                    categoryLabel: "Politesse & Bases",
+                    handshape: "Deux mains plates jointes",
+                    execution: "Joignez les paumes des deux mains l'une contre l'autre devant la poitrine (comme pour supplier gentiment) avec un léger mouvement vers l'avant.",
+                    tip: "Accompagnez le geste d'une expression bienveillante et ouverte."
+                },
+                {
+                    word: "Oui / Non",
+                    category: "politesse",
+                    categoryLabel: "Politesse & Bases",
+                    handshape: "Poing fermé (Oui) / Index tendu (Non)",
+                    execution: "Pour « Oui » : poing fermé à hauteur d'épaule qui s'incline de haut en bas comme une tête qui acquiesce. Pour « Non » : index tendu oscillant de gauche à droite.",
+                    tip: "Le mouvement de la tête accompagne toujours naturellement le signe."
+                },
+                {
+                    word: "Café",
+                    category: "rencontres",
+                    categoryLabel: "Rencontres & Échanges",
+                    handshape: "Deux poings fermés (moulin à café)",
+                    execution: "Placez un poing fermé au-dessus de l'autre et faites tourner la main supérieure en cercle comme si vous tourniez la manivelle d'un moulin à café.",
+                    tip: "Un mouvement circulaire net et posé suffit."
+                },
+                {
+                    word: "Signer / LSF",
+                    category: "rencontres",
+                    categoryLabel: "Rencontres & Échanges",
+                    handshape: "Deux mains ouvertes, doigts légèrement écartés",
+                    execution: "Les deux mains face à face devant le buste effectuent de petits cercles alternés vers l'intérieur, illustrant le flux des signes dans l'espace.",
+                    tip: "Permet de proposer : « On discute en signes ? »."
+                },
+                {
+                    word: "Enchanté",
+                    category: "rencontres",
+                    categoryLabel: "Rencontres & Échanges",
+                    handshape: "Main ouverte passant devant le visage",
+                    execution: "Passez la main ouverte verticalement de haut en bas devant le visage tout en affichant un large sourire ravi.",
+                    tip: "Idéal juste après avoir épelé son prénom en dactylologie."
+                },
+                {
+                    word: "Je ne comprends pas",
+                    category: "expressions",
+                    categoryLabel: "Expressions clés",
+                    handshape: "Main en griffe près de la tempe",
+                    execution: "Placez la main près de la tempe et effectuez un mouvement d'ouverture/secousse vers l'extérieur tout en fronçant légèrement les sourcils.",
+                    tip: "Permet de demander naturellement à reformuler."
+                },
+                {
+                    word: "Répéter / Encore",
+                    category: "expressions",
+                    categoryLabel: "Expressions clés",
+                    handshape: "Main courbe pivotant vers l'avant",
+                    execution: "Main semi-ouverte au niveau de l'épaule, effectuez une rotation du poignet vers l'avant (comme pour relancer un mouvement).",
+                    tip: "Accompagné d'un regard interrogateur, cela signifie « Peux-tu répéter ? »."
+                }
+            ];
+
+            const signsGrid = document.getElementById('signs-grid');
+            const filterButtons = document.querySelectorAll('.lsf-filter-btn');
+
+            function renderSigns(category) {
+                const filtered = category === 'all'
+                    ? signsData
+                    : signsData.filter(item => item.category === category);
+
+                signsGrid.innerHTML = filtered.map(sign => `
+                    <article class="border border-ink dark:border-paper/30 p-6 bg-paper dark:bg-ink/70 flex flex-col justify-between hover:border-vermilion dark:hover:border-ochre transition-colors">
+                        <div>
+                            <div class="flex items-center justify-between gap-2 pb-3 mb-4 border-b border-ink/15 dark:border-paper/15">
+                                <span class="text-[11px] font-semibold uppercase tracking-[0.15em] text-vermilion dark:text-ochre">${sign.categoryLabel}</span>
+                                <span class="w-2 h-2 bg-ochre border border-ink"></span>
+                            </div>
+                            <h3 class="font-serif text-3xl text-ink dark:text-paper mb-2">${sign.word}</h3>
+                            <p class="text-xs font-semibold uppercase tracking-wider text-ink/70 dark:text-paper/70 mb-3">
+                                Main : ${sign.handshape}
+                            </p>
+                            <p class="text-sm leading-relaxed text-ink/90 dark:text-paper/90 mb-4">
+                                ${sign.execution}
+                            </p>
+                        </div>
+                        <div class="pt-3 border-t border-ink/15 dark:border-paper/15 text-xs text-ink/75 dark:text-paper/75 italic">
+                            Astuce : ${sign.tip}
+                        </div>
+                    </article>
+                `).join('');
+            }
+
+            filterButtons.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    filterButtons.forEach(b => {
+                        b.classList.remove('bg-ink', 'dark:bg-ochre', 'text-paper', 'dark:text-ink');
+                        b.classList.add('bg-paper', 'dark:bg-ink', 'text-ink', 'dark:text-paper');
+                    });
+                    btn.classList.remove('bg-paper', 'dark:bg-ink', 'text-ink', 'dark:text-paper');
+                    btn.classList.add('bg-ink', 'dark:bg-ochre', 'text-paper', 'dark:text-ink');
+                    renderSigns(btn.dataset.category);
+                });
+            });
+
+            renderSigns('all');
+
+            // 2. ALPHABET DACTYLOLOGIQUE INTERACTIF (A-Z)
+            const alphabetDescriptions = {
+                A: "Poing fermé, paume vers l'avant, pouce dressé verticalement le long du côté de l'index.",
+                B: "Main plate verticale, paume vers l'avant, quatre doigts serrés vers le haut, pouce replié sur la paume.",
+                C: "Tous les doigts et le pouce forment un arc de cercle ouvert sur le côté, dessinant la lettre C.",
+                D: "Index tendu verticalement vers le haut ; le pouce rejoint l'extrémité des trois autres doigts courbés.",
+                E: "Les quatre doigts sont repliés en griffe sur le dessus du pouce replié devant la paume.",
+                F: "Le pouce et l'index se touchent par le bout en cercle ; les trois autres doigts sont tendus et écartés vers le haut.",
+                G: "Poing fermé horizontal, index et pouce parallèles pointés sur le côté (comme pour montrer une petite épaisseur).",
+                H: "Index et majeur tendus et serrés horizontalement sur le côté, pouce posé sur l'annulaire replié.",
+                I: "Poing fermé, paume vers l'avant, seul l'auriculaire (petit doigt) est dressé verticalement.",
+                J: "Même position que le I (auriculaire levé), en dessinant la boucle du J dans l'air vers le bas.",
+                K: "Index dressé verticalement, majeur incliné vers l'avant à 45°, pouce posé entre les deux doigts.",
+                L: "Pouce à l'horizontale et index à la verticale formant un angle droit (L), les autres doigts fermés.",
+                M: "Trois doigts (index, majeur, annulaire) rabattus vers le bas par-dessus le pouce.",
+                N: "Deux doigts (index et majeur) rabattus vers le bas par-dessus le pouce.",
+                O: "Tous les doigts rejoignent le bout du pouce pour former un cercle fermé (O).",
+                P: "Configuration du K orientée vers le bas (index vers le bas, majeur vers l'avant, pouce entre les deux).",
+                Q: "Configuration du G orientée vers le bas (pouce et index parallèles pointant vers le sol).",
+                R: "Index et majeur dressés et croisés l'un sur l'autre, les autres doigts fermés.",
+                S: "Poing fermé, paume vers l'avant, le pouce passe horizontalement devant les doigts repliés.",
+                T: "Poing fermé avec le pouce glissé entre l'index et le majeur repliés.",
+                U: "Index et majeur tendus et serrés verticalement vers le haut, pouce maintenant les autres doigts.",
+                V: "Index et majeur tendus et écartés en V vers le haut, paume vers l'avant.",
+                W: "Index, majeur et annulaire tendus et écartés vers le haut (trois doigts dressés).",
+                X: "Index recourbé en crochet vers l'avant, les autres doigts fermés dans le poing.",
+                Y: "Pouce et auriculaire tendus et écartés sur les côtés, les trois doigts du milieu repliés.",
+                Z: "Index tendu qui trace la forme du Z dans l'espace devant soi."
+            };
+
+            const alphabetButtonsContainer = document.getElementById('alphabet-buttons');
+            const selectedLetterBadge = document.getElementById('selected-letter-badge');
+            const selectedLetterTitle = document.getElementById('selected-letter-title');
+            const selectedLetterDesc = document.getElementById('selected-letter-desc');
+
+            function selectLetter(letter) {
+                const upper = letter.toUpperCase();
+                if (!alphabetDescriptions[upper]) return;
+
+                selectedLetterBadge.textContent = upper;
+                selectedLetterTitle.textContent = `Lettre ${upper}`;
+                selectedLetterDesc.textContent = alphabetDescriptions[upper];
+
+                document.querySelectorAll('.alpha-btn').forEach(btn => {
+                    if (btn.dataset.letter === upper) {
+                        btn.classList.add('bg-ochre', 'text-ink', 'font-bold');
+                        btn.classList.remove('bg-paper', 'dark:bg-night', 'dark:text-paper');
+                    } else {
+                        btn.classList.remove('bg-ochre', 'text-ink', 'font-bold');
+                        btn.classList.add('bg-paper', 'dark:bg-night', 'dark:text-paper');
+                    }
+                });
+            }
+
+            Object.keys(alphabetDescriptions).forEach(letter => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.textContent = letter;
+                btn.dataset.letter = letter;
+                btn.className = 'alpha-btn py-2 border border-ink dark:border-paper/35 bg-paper dark:bg-night text-xs font-semibold text-ink dark:text-paper hover:bg-ochre hover:text-ink dark:hover:bg-ochre dark:hover:text-ink transition-colors focus:outline-none focus:ring-1 focus:ring-ochre';
+                btn.addEventListener('click', () => selectLetter(letter));
+                alphabetButtonsContainer.appendChild(btn);
+            });
+
+            selectLetter('A');
+
+            // Épeleur de prénom en direct
+            const nameInput = document.getElementById('name-speller-input');
+            const spelledOutput = document.getElementById('spelled-output');
+            const clearSpellerBtn = document.getElementById('clear-speller-btn');
+
+            function updateSpeller() {
+                const raw = nameInput.value.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toUpperCase();
+                const chars = raw.split('').filter(c => alphabetDescriptions[c]);
+
+                if (chars.length === 0) {
+                    spelledOutput.innerHTML = `<p class="text-ink/60 dark:text-paper/60 italic">Saisissez des lettres ci-dessus pour afficher chaque configuration de main.</p>`;
+                    return;
+                }
+
+                spelledOutput.innerHTML = chars.map((ch) => `
+                    <div class="flex items-start gap-2.5 border-b border-ink/10 dark:border-paper/10 pb-1.5">
+                        <span class="inline-flex items-center justify-center w-6 h-6 shrink-0 bg-ink dark:bg-ochre text-paper dark:text-ink font-semibold text-[11px]">${ch}</span>
+                        <span class="text-ink/85 dark:text-paper/85 leading-snug">${alphabetDescriptions[ch]}</span>
+                    </div>
+                `).join('');
+            }
+
+            nameInput.addEventListener('input', updateSpeller);
+            clearSpellerBtn.addEventListener('click', () => {
+                nameInput.value = '';
+                updateSpeller();
+                nameInput.focus();
+            });
+            updateSpeller();
+
+            // 3. EXEMPLES DE CONVERSATIONS EN LSF (4 DIALOGUES)
+            const dialoguesData = {
+                rencontre: {
+                    title: "Rencontre et présentation",
+                    context: "Premier échange face à face entre une personne entendante et une personne sourde.",
+                    turns: [
+                        {
+                            speaker: "Personne A",
+                            french: "« Bonjour ! Comment tu t’appelles ? »",
+                            lsfStructure: "BONJOUR — TOI — NOM — QUOI ?",
+                            nonManual: "Sourire accueillant sur BONJOUR, puis sourcils froncés et légère inclinaison de la tête vers l'avant sur QUOI ? (question ouverte)."
+                        },
+                        {
+                            speaker: "Personne B",
+                            french: "« Bonjour, je m’appelle Léa. Et toi ? »",
+                            lsfStructure: "BONJOUR — MOI — NOM — L-É-A — TOI ?",
+                            nonManual: "Main stable à hauteur d'épaule pour épeler L-É-A, puis pointage vers l'interlocuteur avec sourcils levés."
+                        },
+                        {
+                            speaker: "Personne A",
+                            french: "« Moi c’est Thomas. Enchanté ! J’apprends un peu la LSF. »",
+                            lsfStructure: "MOI — T-H-O-M-A-S — ENCHANTÉ — LSF — APPRENDRE — UN-PEU",
+                            nonManual: "Expression ouverte et bienveillante, léger hochement d'humilité sur UN-PEU (joues légèrement rentrées)."
+                        },
+                        {
+                            speaker: "Personne B",
+                            french: "« Super ! Bienvenue, on peut signer ensemble doucement. »",
+                            lsfStructure: "SUPER — BIENVENUE — NOUS-DEUX — SIGNER — DOUCEMENT",
+                            nonManual: "Sourire encourageant, rythme des mains volontairement posé et fluide."
+                        }
+                    ]
+                },
+                cafe: {
+                    title: "Commander un café",
+                    context: "Au comptoir ou lors d'un moment convivial autour d'une boisson.",
+                    turns: [
+                        {
+                            speaker: "Serveur / Accueil",
+                            french: "« Bonjour, qu’est-ce que tu veux boire ? »",
+                            lsfStructure: "BONJOUR — TOI — BOIRE — VOULOIR — QUOI ?",
+                            nonManual: "Contact visuel direct, sourcils froncés sur QUOI ? pour marquer la question ouverte."
+                        },
+                        {
+                            speaker: "Client",
+                            french: "« Bonjour, je voudrais un café s’il te plaît. »",
+                            lsfStructure: "BONJOUR — MOI — CAFÉ — VOULOIR — S'IL-TE-PLAÎT",
+                            nonManual: "Expression polie et détendue, léger hochement de tête sur S'IL-TE-PLAÎT."
+                        },
+                        {
+                            speaker: "Serveur / Accueil",
+                            french: "« Avec du sucre ? »",
+                            lsfStructure: "SUCRE — AVEC ?",
+                            nonManual: "Sourcils levés et buste légèrement penché vers l'avant (question fermée appelant oui ou non)."
+                        },
+                        {
+                            speaker: "Client",
+                            french: "« Non merci, sans sucre. »",
+                            lsfStructure: "NON — MERCI — SUCRE — SANS",
+                            nonManual: "Secousse douce de la tête de gauche à droite sur NON et SANS, suivie d'un sourire sur MERCI."
+                        }
+                    ]
+                },
+                aide: {
+                    title: "Demander ou proposer de l’aide",
+                    context: "Dans la rue, en gare ou lors d'un événement pour s'orienter.",
+                    turns: [
+                        {
+                            speaker: "Passant A",
+                            french: "« Excuse-moi, tu peux m’aider ? Je cherche la gare. »",
+                            lsfStructure: "PARDON — TOI — AIDER-MOI — POSSIBLE ? — GARE — OÙ ?",
+                            nonManual: "Entrer d'abord dans le champ visuel ; sourcils levés sur POSSIBLE ? puis sourcils froncés sur OÙ ?."
+                        },
+                        {
+                            speaker: "Passant B",
+                            french: "« Oui bien sûr ! La gare est tout droit, puis à gauche. »",
+                            lsfStructure: "OUI — BIEN-SÛR — GARE — TOUT-DROIT — PUIS — GAUCHE",
+                            nonManual: "Regard orienté dans la direction indiquée (l'espace devant soi sert de carte géographique)."
+                        },
+                        {
+                            speaker: "Passant A",
+                            french: "« D’accord, c’est loin à pied ? »",
+                            lsfStructure: "COMPRIS — MARCHER — LOIN ?",
+                            nonManual: "Sourcils levés et regard interrogateur sur LOIN ?."
+                        },
+                        {
+                            speaker: "Passant B",
+                            french: "« Non, c’est tout près, à cinq minutes. »",
+                            lsfStructure: "NON — PROCHE — MINUTES — 5",
+                            nonManual: "Tête qui nie doucement sur NON, puis expression rassurante (épaules détendues) sur PROCHE."
+                        }
+                    ]
+                },
+                nouvelles: {
+                    title: "Prendre des nouvelles et se quitter",
+                    context: "Croiser une connaissance et clore la discussion naturellement.",
+                    turns: [
+                        {
+                            speaker: "Personne A",
+                            french: "« Salut ! Ça va bien ? »",
+                            lsfStructure: "SALUT — ÇA-VA ?",
+                            nonManual: "Sourcils levés et sourire franc sur ÇA-VA ? (deux pouces levés)."
+                        },
+                        {
+                            speaker: "Personne B",
+                            french: "« Oui, ça va très bien merci ! Et toi ? »",
+                            lsfStructure: "OUI — ÇA-VA — BIEN — MERCI — TOI ?",
+                            nonManual: "Acquiescement dynamique de la tête sur OUI et BIEN, puis regard tourné vers l'autre sur TOI ?."
+                        },
+                        {
+                            speaker: "Personne A",
+                            french: "« Moi aussi ! Désolé, je dois partir maintenant. »",
+                            lsfStructure: "MOI — PAREIL — PARDON — MAINTENANT — PARTIR — OBLIGATION",
+                            nonManual: "Expression d'excuse sincère (sourcils légèrement relevés au centre) sur PARDON."
+                        },
+                        {
+                            speaker: "Personne B",
+                            french: "« Pas de souci, à bientôt ! »",
+                            lsfStructure: "PAS-DE-PROBLÈME — À-BIENTÔT — AU-REVOIR",
+                            nonManual: "Geste souple de la main et sourire chaleureux jusqu'à la fin du contact visuel."
+                        }
+                    ]
+                }
+            };
+
+            const dialogueContainer = document.getElementById('dialogue-container');
+            const dialogueTabButtons = document.querySelectorAll('.dialogue-tab-btn');
+
+            function renderDialogue(key) {
+                const data = dialoguesData[key];
+                if (!data || !dialogueContainer) return;
+
+                const turnsHtml = data.turns.map((turn, idx) => `
+                    <div class="p-6 ${idx < data.turns.length - 1 ? 'border-b border-ink/15 dark:border-paper/15' : ''} grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+                        <div class="lg:col-span-4">
+                            <span class="inline-block text-[11px] font-bold uppercase tracking-[0.16em] px-2.5 py-1 mb-2 ${idx % 2 === 0 ? 'bg-ink text-paper dark:bg-ochre dark:text-ink' : 'bg-vermilion text-paper dark:bg-crimson'}">
+                                ${turn.speaker}
+                            </span>
+                            <p class="font-serif text-2xl text-ink dark:text-paper leading-snug">
+                                ${turn.french}
+                            </p>
+                        </div>
+                        <div class="lg:col-span-4 border-l-2 border-ochre pl-4">
+                            <span class="block text-[11px] font-semibold uppercase tracking-[0.15em] text-vermilion dark:text-ochre mb-1">
+                                Structure visuelle LSF
+                            </span>
+                            <p class="text-xs sm:text-sm font-bold tracking-wide text-ink dark:text-paper leading-relaxed">
+                                ${turn.lsfStructure}
+                            </p>
+                        </div>
+                        <div class="lg:col-span-4 border-l border-ink/20 dark:border-paper/20 pl-4">
+                            <span class="block text-[11px] font-semibold uppercase tracking-[0.15em] text-ink/65 dark:text-paper/65 mb-1">
+                                Expression du visage & posture
+                            </span>
+                            <p class="text-xs leading-relaxed text-ink/85 dark:text-paper/85">
+                                ${turn.nonManual}
+                            </p>
+                        </div>
+                    </div>
+                `).join('');
+
+                dialogueContainer.innerHTML = `
+                    <div class="p-6 border-b border-ink dark:border-paper/25 bg-ink/[0.02] dark:bg-night/50 flex flex-wrap items-baseline justify-between gap-4">
+                        <div>
+                            <h3 class="font-serif text-3xl text-ink dark:text-paper font-normal">${data.title}</h3>
+                            <p class="text-xs sm:text-sm text-ink/75 dark:text-paper/75 mt-1">${data.context}</p>
+                        </div>
+                        <span class="text-[11px] font-semibold uppercase tracking-[0.16em] text-vermilion dark:text-ochre">
+                            4 répliques décryptées
+                        </span>
+                    </div>
+                    <div>${turnsHtml}</div>
+                `;
+            }
+
+            dialogueTabButtons.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    dialogueTabButtons.forEach(b => {
+                        b.classList.remove('bg-ink', 'dark:bg-ochre', 'text-paper', 'dark:text-ink');
+                        b.classList.add('bg-paper', 'dark:bg-ink', 'text-ink', 'dark:text-paper');
+                    });
+                    btn.classList.remove('bg-paper', 'dark:bg-ink', 'text-ink', 'dark:text-paper');
+                    btn.classList.add('bg-ink', 'dark:bg-ochre', 'text-paper', 'dark:text-ink');
+                    renderDialogue(btn.dataset.dialogue);
+                });
+            });
+
+            renderDialogue('rencontre');
+
+            // 4. RÉCEPTEUR LÉGER DE MESSAGES POPUP EN DIRECT (localStorage + BroadcastChannel)
+            const POPUP_STORAGE_KEY = 'esc_live_popup_message';
+            const livePopupBanner = document.getElementById('live-popup-banner');
+            const livePopupTag = document.getElementById('live-popup-tag');
+            const livePopupTitle = document.getElementById('live-popup-title');
+            const livePopupBody = document.getElementById('live-popup-body');
+            const closeLivePopupBtn = document.getElementById('close-live-popup-btn');
+            let dismissedPopupId = null;
+
+            function applyLivePopupPayload(payload) {
+                if (!livePopupBanner) return;
+                if (!payload || !payload.active || (!payload.title && !payload.message)) {
+                    livePopupBanner.classList.add('hidden');
+                    return;
+                }
+                const currentId = payload.id || `${payload.title}|${payload.message}`;
+                if (dismissedPopupId === currentId) {
+                    return;
+                }
+                livePopupTag.textContent = payload.tag || 'Information — Saint-Gaudens';
+                livePopupTitle.textContent = payload.title || '';
+                livePopupBody.textContent = payload.message || '';
+                livePopupBanner.dataset.popupId = currentId;
+                livePopupBanner.classList.remove('hidden');
+            }
+
+            function readStoredPopup() {
+                try {
+                    const raw = localStorage.getItem(POPUP_STORAGE_KEY);
+                    if (!raw) {
+                        applyLivePopupPayload(null);
+                        return;
+                    }
+                    applyLivePopupPayload(JSON.parse(raw));
+                } catch (e) {}
+            }
+
+            if (closeLivePopupBtn) {
+                closeLivePopupBtn.addEventListener('click', () => {
+                    dismissedPopupId = livePopupBanner.dataset.popupId || null;
+                    livePopupBanner.classList.add('hidden');
+                });
+            }
+
+            // Écoute inter-onglets (storage) et temps réel (BroadcastChannel)
+            window.addEventListener('storage', (event) => {
+                if (event.key === POPUP_STORAGE_KEY) {
+                    dismissedPopupId = null;
+                    readStoredPopup();
+                }
+            });
+
+            if ('BroadcastChannel' in window) {
+                try {
+                    const escChannel = new BroadcastChannel('esc_live_popup_channel');
+                    escChannel.addEventListener('message', (event) => {
+                        dismissedPopupId = null;
+                        applyLivePopupPayload(event.data);
+                    });
+                } catch (e) {}
+            }
+
+            readStoredPopup();
+        });
     </script>
+
 </body>
 </html>
