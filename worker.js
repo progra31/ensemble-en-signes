@@ -5,7 +5,6 @@ export default {
     const url = new URL(request.url);
     const ADMIN_PASSWORD = rawPassword.trim();
 
-    // 1. API : Gestion des popups, des rechargements et des réponses
     if (url.pathname === "/api/popup") {
       if (request.method === "GET") {
         const data = await env.POPUP_KV.get("active_popup");
@@ -48,7 +47,6 @@ export default {
       }
     }
 
-    // 2. API pour recevoir les réponses des visiteurs
     if (url.pathname === "/api/answer" && request.method === "POST") {
       const body = await request.json();
       const answerRecord = {
@@ -67,7 +65,6 @@ export default {
       });
     }
 
-    // 3. API pour que le panel admin consulte les réponses en direct
     if (url.pathname === "/api/get-answers") {
       const auth = request.headers.get("X-Admin-Password");
       if (!auth || auth !== ADMIN_PASSWORD) {
@@ -77,14 +74,12 @@ export default {
       return new Response(answers, { headers: { "Content-Type": "application/json" } });
     }
 
-    // 4. Page d'administration
     if (url.pathname === "/admin-boardcast" || url.pathname === "/admin-boardcast/") {
       return new Response(ADMIN_HTML, {
         headers: { "Content-Type": "text/html; charset=utf-8" }
       });
     }
 
-    // 5. Site principal
     return new Response(SITE_HTML, {
       headers: { "Content-Type": "text/html; charset=utf-8" }
     });
@@ -194,7 +189,9 @@ const ADMIN_HTML = `<!DOCTYPE html>
         const data = await res.json();
         const box = document.getElementById('answers-list');
         if (data.length === 0) { box.innerHTML = "Aucun retour pour le moment."; return; }
-        box.innerHTML = data.map(a => `<div class="answer-item"><span><strong>${a.answer}</strong></span><span style="color:#526075;">${a.time}</span></div>`).join('');
+        box.innerHTML = data.map(function(a) {
+          return '<div class="answer-item"><span><strong>' + a.answer + '</strong></span><span style="color:#526075;">' + a.time + '</span></div>';
+        }).join('');
       } catch(e) {}
     }
 
