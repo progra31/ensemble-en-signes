@@ -1152,24 +1152,24 @@ const SITE_HTML = `<!DOCTYPE html>
     function renderConversation(key) {
       const conv = conversationsData[key];
       if (!conv) return;
-      convStage.innerHTML = \`
+      convStage.innerHTML = `
         <div class="conv-meta">
-          <span class="conv-context">\${conv.context}</span>
-          <span class="conv-keytip">\${conv.keytip}</span>
+          <span class="conv-context">${conv.context}</span>
+          <span class="conv-keytip">${conv.keytip}</span>
         </div>
         <div class="dialogue-list">
-          \${conv.turns.map(t => \`
-            <div class="dialogue-turn speaker-\${t.side}">
-              <div class="speaker-label">\${t.speaker}</div>
+          ${conv.turns.map(t => `
+            <div class="dialogue-turn speaker-${t.side}">
+              <div class="speaker-label">${t.speaker}</div>
               <div>
-                <div class="turn-fr">\${t.fr}</div>
-                <div class="turn-lsf-order">Ordre LSF : \${t.lsf}</div>
-                <p class="turn-gesture">\${t.gesture}</p>
+                <div class="turn-fr">${t.fr}</div>
+                <div class="turn-lsf-order">Ordre LSF : ${t.lsf}</div>
+                <p class="turn-gesture">${t.gesture}</p>
               </div>
             </div>
-          \`).join('')}
+          `).join('')}
         </div>
-      \`;
+      `;
     }
 
     convTabBtns.forEach(btn => {
@@ -1199,16 +1199,16 @@ const SITE_HTML = `<!DOCTYPE html>
 
     function renderSigns(filter) {
       const items = filter === 'all' ? signsData : signsData.filter(s => s.category === filter);
-      lexiconGrid.innerHTML = items.map(s => \`
+      lexiconGrid.innerHTML = items.map(s => `
         <article class="sign-card">
           <div class="sign-card-top">
-            <span class="sign-word">\${s.word}</span>
-            <span class="sign-cat">\${s.category}</span>
+            <span class="sign-word">${s.word}</span>
+            <span class="sign-cat">${s.category}</span>
           </div>
-          <p class="sign-desc">\${s.desc}</p>
-          <span class="sign-param">\${s.param}</span>
+          <p class="sign-desc">${s.desc}</p>
+          <span class="sign-param">${s.param}</span>
         </article>
-      \`).join('');
+      `).join('');
     }
 
     filterBtns.forEach(btn => {
@@ -1262,7 +1262,7 @@ const SITE_HTML = `<!DOCTYPE html>
       btn.addEventListener('click', () => {
         document.querySelectorAll('.letter-btn').forEach(b => b.classList.remove('active'));
         btn.classList.add('active');
-        letterDetail.innerHTML = \`<strong>Lettre \${letter} :</strong> \${alphabetDescriptions[letter]}\`;
+        letterDetail.innerHTML = `<strong>Lettre ${letter} :</strong> ${alphabetDescriptions[letter]}`;
       });
       alphabetStrip.appendChild(btn);
     });
@@ -1276,8 +1276,8 @@ const SITE_HTML = `<!DOCTYPE html>
         letterDetail.textContent = "Sélectionnez une lettre ou saisissez un prénom pour afficher la configuration de la main.";
         return;
       }
-      const steps = cleaned.split('').map(ch => \`<strong>\${ch}</strong> (\${alphabetDescriptions[ch]})\`).join(' &rarr; ');
-      letterDetail.innerHTML = \`Épellation : \${steps}\`;
+      const steps = cleaned.split('').map(ch => `<strong>${ch}</strong> (${alphabetDescriptions[ch]})`).join(' &rarr; ');
+      letterDetail.innerHTML = `Épellation : ${steps}`;
     });
 
     const popupBanner = document.getElementById('live-popup-banner');
@@ -1325,5 +1325,4 @@ const SITE_HTML = `<!DOCTYPE html>
     setInterval(pollLivePopup, 10000);
   </script>
 </body>
-</html>\`;
-`;
+</html>`;
