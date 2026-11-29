@@ -5,6 +5,7 @@ export default {
     const url = new URL(request.url);
     const ADMIN_PASSWORD = rawPassword.trim();
 
+    // 1. API : Gestion des popups, des rechargements et des réponses
     if (url.pathname === "/api/popup") {
       if (request.method === "GET") {
         const data = await env.POPUP_KV.get("active_popup");
@@ -33,9 +34,11 @@ export default {
         const payload = {
           active: true,
           id: Date.now().toString(),
-          badge: body.badge || "En direct",
+          badge: body.badge || "Annonce",
           title: body.title || "",
-          message: body.message || ""
+          message: body.message || "",
+          reload: !!body.reload,
+          isQuestion: !!body.isQuestion
         };
 
         await env.POPUP_KV.put("active_popup", JSON.stringify(payload));
@@ -45,12 +48,44 @@ export default {
       }
     }
 
+    // 2. API pour recevoir les réponses des visiteurs
+    if (url.pathname === "/api/answer" && request.method === "POST") {
+      const body = await request.json();
+      const answerRecord = {
+        id: Date.now().toString(),
+        answer: body.answer || "",
+        time: new Date().toLocaleTimeString('fr-FR')
+      };
+      
+      // On récupère la liste des réponses existantes et on ajoute la nouvelle
+      let answers = JSON.parse(await env.POPUP_KV.get("popup_answers") || "[]");
+      answers.unshift(answerRecord); // Plus récent en premier
+      if (answers.length > 50) answers = answers.slice(0, 50); // Garder les 50 dernières
+      
+      await env.POPUP_KV.put("popup_answers", JSON.stringify(answers));
+      return new Response(JSON.stringify({ ok: true }), {
+        headers: { "Content-Type": "application/json" }
+      });
+    }
+
+    // 3. API pour que le panel admin consulte les réponses en direct
+    if (url.pathname === "/api/get-answers") {
+      const auth = request.headers.get("X-Admin-Password");
+      if (!auth || auth !== ADMIN_PASSWORD) {
+        return new Response(JSON.stringify({ error: "Non autorisé" }), { status: 401 });
+      }
+      const answers = await env.POPUP_KV.get("popup_answers") || "[]";
+      return new Response(answers, { headers: { "Content-Type": "application/json" } });
+    }
+
+    // 4. Page d'administration
     if (url.pathname === "/admin-boardcast" || url.pathname === "/admin-boardcast/") {
       return new Response(ADMIN_HTML, {
         headers: { "Content-Type": "text/html; charset=utf-8" }
       });
     }
 
+    // 5. Site principal
     return new Response(SITE_HTML, {
       headers: { "Content-Type": "text/html; charset=utf-8" }
     });
@@ -62,46 +97,73 @@ const ADMIN_HTML = `<!DOCTYPE html>
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Diffusion en direct — Ensemble en Signes Comminges</title>
+  <title>Administration & Diffusion — Ensemble en Signes Comminges</title>
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
   <style>
-    body { font-family: 'Inter', sans-serif; background: #FAF9F6; color: #0F2342; max-width: 560px; margin: 4rem auto; padding: 0 1.5rem; }
+    body { font-family: 'Inter', sans-serif; background: #FAF9F6; color: #0F2342; max-width: 650px; margin: 3rem auto; padding: 0 1.5rem; }
     h1 { font-family: 'Instrument Serif', serif; font-size: 2.4rem; font-weight: 400; margin-bottom: 0.25rem; }
-    .sub { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.14em; color: #526075; margin-bottom: 2.5rem; }
-    label { display: block; font-size: 0.75rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.1em; margin: 1.25rem 0 0.4rem; }
+    .sub { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.14em; color: #526075; margin-bottom: 2rem; }
+    .card { background: #FFFFFF; border: 1px solid #0F2342; padding: 1.5rem; margin-bottom: 1.5rem; }
+    label { display: block; font-size: 0.75rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.1em; margin: 1rem 0 0.4rem; }
     input, textarea { width: 100%; box-sizing: border-box; padding: 0.75rem; border: 1px solid #0F2342; background: #FFFFFF; color: #0F2342; font-family: inherit; font-size: 0.95rem; }
-    textarea { min-height: 110px; resize: vertical; }
-    .actions { display: flex; gap: 0.75rem; margin-top: 1.75rem; }
+    textarea { min-height: 90px; resize: vertical; }
+    .checkbox-wrap { display: flex; align-items: center; gap: 0.5rem; margin-top: 1rem; font-size: 0.85rem; font-weight: 500; cursor: pointer; }
+    .checkbox-wrap input { width: auto; }
+    .actions { display: flex; gap: 0.75rem; margin-top: 1.5rem; }
     button { flex: 1; padding: 0.85rem 1rem; font-size: 0.78rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.12em; cursor: pointer; border: 1px solid #0F2342; }
     .btn-pub { background: #0F2342; color: #FAF9F6; }
     .btn-pub:hover { background: #C81D25; border-color: #C81D25; }
     .btn-stop { background: transparent; color: #0F2342; }
     .btn-stop:hover { background: #F4B400; }
-    #status { margin-top: 1.25rem; font-size: 0.85rem; min-height: 1.4rem; }
+    .btn-reload { background: #C81D25; color: #FAF9F6; border-color: #C81D25; }
+    #status { margin-top: 1rem; font-size: 0.85rem; min-height: 1.4rem; }
+    .answers-box { background: #F3F1EC; padding: 1rem; max-height: 200px; overflow-y: auto; font-size: 0.85rem; border: 1px solid #0F2342; }
+    .answer-item { padding: 0.35rem 0; border-bottom: 1px solid rgba(15,35,66,0.1); display: flex; justify-content: space-between; }
   </style>
 </head>
 <body>
-  <h1>Diffusion en direct</h1>
+  <h1>Panneau d'administration</h1>
   <div class="sub">Ensemble en Signes Comminges — Saint-Gaudens</div>
-  <label for="pwd">Mot de passe administrateur</label>
-  <input type="password" id="pwd" placeholder="Entrez le mot de passe" />
-  <label for="badge">Étiquette</label>
-  <input type="text" id="badge" value="En direct" />
-  <label for="title">Titre de l'annonce</label>
-  <input type="text" id="title" placeholder="Ex. Café Signes en cours" />
-  <label for="message">Message</label>
-  <textarea id="message" placeholder="Écrivez votre message..."></textarea>
-  <div class="actions">
-    <button class="btn-pub" onclick="sendPopup(true)">Diffuser maintenant</button>
-    <button class="btn-stop" onclick="sendPopup(false)">Retirer le popup</button>
+
+  <div class="card">
+    <label for="pwd">Mot de passe administrateur</label>
+    <input type="password" id="pwd" placeholder="Entrez le mot de passe" />
+
+    <label for="badge">Étiquette</label>
+    <input type="text" id="badge" value="En direct" />
+
+    <label for="title">Titre de l'annonce / Question</label>
+    <input type="text" id="title" placeholder="Ex. Êtes-vous présent au Café Signes ?" />
+
+    <label for="message">Message complémentaire</label>
+    <textarea id="message" placeholder="Détails de l'annonce ou instructions..."></textarea>
+
+    <label class="checkbox-wrap">
+      <input type="type" type="checkbox" id="isQuestion" /> Transformer en question interactive (boutons Oui / Non)
+    </label>
+
+    <div class="actions">
+      <button class="btn-pub" onclick="sendPopup(true)">Diffuser le message</button>
+      <button class="btn-reload" onclick="sendPopup(true, true)">Mettre à jour & Forcer le rechargement</button>
+      <button class="btn-stop" onclick="sendPopup(false)">Masquer</button>
+    </div>
+    <div id="status"></div>
   </div>
-  <div id="status"></div>
+
+  <div class="card">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.75rem;">
+      <h3 style="font-size: 1rem; font-weight: 600;">Retours des visiteurs en direct</h3>
+      <button onclick="fetchAnswers()" style="flex:0; padding: 0.3rem 0.6rem; font-size:0.7rem;">Rafraîchir</button>
+    </div>
+    <div class="answers-box" id="answers-list">Aucun retour pour le moment.</div>
+  </div>
+
   <script>
-    async function sendPopup(active) {
+    async function sendPopup(active, forceReload = false) {
       const status = document.getElementById('status');
       const password = document.getElementById('pwd').value.trim();
       if (!password) { status.textContent = "Veuillez saisir le mot de passe."; status.style.color = "#C81D25"; return; }
-      status.textContent = "Envoi...";
+
       try {
         const res = await fetch('/api/popup', {
           method: 'POST',
@@ -110,15 +172,34 @@ const ADMIN_HTML = `<!DOCTYPE html>
             active,
             badge: document.getElementById('badge').value.trim(),
             title: document.getElementById('title').value.trim(),
-            message: document.getElementById('message').value.trim()
+            message: document.getElementById('message').value.trim(),
+            reload: forceReload,
+            isQuestion: document.getElementById('isQuestion').checked
           })
         });
         const data = await res.json();
         if (!res.ok) { status.textContent = data.error || "Erreur."; status.style.color = "#C81D25"; return; }
-        status.textContent = active ? "Popup publié !" : "Popup retiré.";
+        status.textContent = forceReload ? "Mise à jour envoyée : tous les navigateurs vont recharger." : (active ? "Popup publié !" : "Popup masqué.");
         status.style.color = "#0F2342";
       } catch (e) { status.textContent = "Erreur réseau."; status.style.color = "#C81D25"; }
     }
+
+    async function fetchAnswers() {
+      const password = document.getElementById('pwd').value.trim();
+      if (!password) return;
+      try {
+        const res = await fetch('/api/get-answers', {
+          headers: { 'X-Admin-Password': password }
+        });
+        if (!res.ok) return;
+        const data = await res.json();
+        const box = document.getElementById('answers-list');
+        if (data.length === 0) { box.innerHTML = "Aucun retour pour le moment."; return; }
+        box.innerHTML = data.map(a => \`<div class="answer-item"><span><strong>\${a.answer}</strong></span><span style="color:#526075;">\${a.time}</span></div>\`).join('');
+      } catch(e) {}
+    }
+
+    setInterval(fetchAnswers, 5000);
   </script>
 </body>
 </html>`;
@@ -206,7 +287,10 @@ const SITE_HTML = `<!DOCTYPE html>
     .live-popup-badge { font-size: 0.68rem; font-weight: 600; text-transform: uppercase; color: var(--red); }
     .live-popup-close { background: transparent; border: none; color: var(--muted); font-size: 1rem; cursor: pointer; }
     .live-popup-title { font-size: 0.95rem; font-weight: 600; color: var(--navy); margin-bottom: 0.25rem; }
-    .live-popup-body { font-size: 0.85rem; color: var(--muted); }
+    .live-popup-body { font-size: 0.85rem; color: var(--muted); margin-bottom: 0.75rem; }
+    .popup-actions-flex { display: flex; gap: 0.5rem; }
+    .popup-btn-ans { flex: 1; padding: 0.5rem; background: var(--navy); color: var(--bg); border: none; font-weight: 600; font-size: 0.8rem; cursor: pointer; }
+    .popup-btn-ans:hover { background: var(--red); }
   </style>
 </head>
 <body>
@@ -282,6 +366,10 @@ const SITE_HTML = `<!DOCTYPE html>
     <div class="live-popup-head"><span class="live-popup-badge" id="live-popup-badge">Annonce</span><button type="button" class="live-popup-close" id="live-popup-close">&times;</button></div>
     <div class="live-popup-title" id="live-popup-title"></div>
     <div class="live-popup-body" id="live-popup-body"></div>
+    <div id="popup-actions" class="popup-actions-flex" style="display:none;">
+      <button class="popup-btn-ans" onclick="sendAnswer('Oui')">Oui</button>
+      <button class="popup-btn-ans" onclick="sendAnswer('Non')">Non</button>
+    </div>
   </div>
   <a href="https://ensemble-en-signes.comminges.workers.dev/beta/" id="beta-btn" class="beta-floating beta-hidden">OPEN BETA</a>
   <script>
@@ -316,20 +404,50 @@ const SITE_HTML = `<!DOCTYPE html>
       });
     });
     renderConv('accueil');
+
+    let currentPopupId = null;
     async function poll() {
       try {
         const res = await fetch('/api/popup', { cache: 'no-store' });
         const data = await res.json();
         if (data && data.active && data.message) {
+          // Si l'admin a demandé un rechargement forcé de la page
+          if (data.reload && data.id !== localStorage.getItem('last_reloaded')) {
+            localStorage.setItem('last_reloaded', data.id);
+            location.reload();
+            return;
+          }
+
           document.getElementById('live-popup-badge').textContent = data.badge || 'Annonce';
           document.getElementById('live-popup-title').textContent = data.title || '';
           document.getElementById('live-popup-body').textContent = data.message;
+          
+          const actionsDiv = document.getElementById('popup-actions');
+          if (data.isQuestion) {
+            actionsDiv.style.display = 'flex';
+          } else {
+            actionsDiv.style.display = 'none';
+          }
+
           document.getElementById('live-popup-banner').classList.add('visible');
         } else {
           document.getElementById('live-popup-banner').classList.remove('visible');
         }
       } catch(e) {}
     }
+
+    async function sendAnswer(ans) {
+      try {
+        await fetch('/api/answer', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ answer: ans })
+        });
+        document.getElementById('live-popup-banner').classList.remove('visible');
+        alert("Merci pour votre réponse !");
+      } catch(e) {}
+    }
+
     document.getElementById('live-popup-close').addEventListener('click', () => {
       document.getElementById('live-popup-banner').classList.remove('visible');
     });
