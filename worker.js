@@ -156,7 +156,7 @@ const ADMIN_HTML = `<!DOCTYPE html>
 </body>
 </html>`;
 
-const SITE_HTML = \`<!DOCTYPE html>
+const SITE_HTML = `<!DOCTYPE html>
 <html lang="fr">
 <head>
   <meta charset="UTF-8" />
