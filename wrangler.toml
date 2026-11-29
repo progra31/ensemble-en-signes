@@ -5,3 +5,8 @@ compatibility_date = "2026-01-01"
 [[kv_namespaces]]
 binding = "POPUP_KV"
 namespace_id = "POPUP_STORE"
+
+[[rules]]
+type = "Text"
+globs = ["**/*.txt"]
+fallthrough = true
