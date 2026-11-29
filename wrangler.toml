@@ -4,4 +4,4 @@ compatibility_date = "2026-01-01"
 
 [[kv_namespaces]]
 binding = "POPUP_KV"
-namespace_id = "VOTRE_ID_DE_NAMESPACE_KV"
+namespace_id = "POPUP_STORE"
