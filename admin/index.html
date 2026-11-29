@@ -1,69 +1,164 @@
 <!DOCTYPE html>
-<html lang="fr" class="dark">
+<html lang="fr">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Pannel Admin Indisponible</title>
-    <!-- Chargement de Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Chargement de la police Inter -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
-    <script>
-        tailwind.config = {
-            darkMode: 'class',
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['Inter', 'sans-serif'],
-                    },
-                    colors: {
-                        obsidian: '#0a0a0a',
-                    }
-                }
-            }
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
         }
-    </script>
+
+        body {
+            background-color: #0a0a0a;
+            color: #ffffff;
+            font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Lignes de code animées en arrière-plan */
+        .code-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            z-index: 1;
+            opacity: 0.15;
+            pointer-events: none;
+            font-family: monospace;
+            font-size: 14px;
+            color: #00ff66;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-around;
+        }
+
+        .code-line {
+            white-space: nowrap;
+            animation: fadeInOut 4s infinite alternate;
+        }
+
+        .code-line:nth-child(odd) {
+            animation-duration: 3s;
+            animation-delay: 0.5s;
+        }
+
+        .code-line:nth-child(even) {
+            animation-duration: 5s;
+            animation-delay: 1s;
+        }
+
+        @keyframes fadeInOut {
+            0% { opacity: 0.05; transform: translateX(-10px); }
+            50% { opacity: 0.3; transform: translateX(10px); }
+            100% { opacity: 0.05; transform: translateX(-5px); }
+        }
+
+        .card {
+            position: relative;
+            z-index: 2;
+            background: rgba(20, 20, 20, 0.75);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            padding: 40px 50px;
+            border-radius: 16px;
+            text-align: center;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6);
+            max-width: 450px;
+            width: 90%;
+        }
+
+        .icon-container {
+            width: 64px;
+            height: 64px;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 24px auto;
+        }
+
+        .icon-container svg {
+            width: 28px;
+            height: 28px;
+            fill: #a1a1aa;
+        }
+
+        h1 {
+            font-size: 1.5rem;
+            font-weight: 600;
+            letter-spacing: -0.025em;
+            color: #f4f4f5;
+            margin-bottom: 12px;
+        }
+
+        p {
+            font-size: 0.95rem;
+            color: #a1a1aa;
+            line-height: 1.5;
+        }
+
+        .badge {
+            display: inline-block;
+            margin-top: 24px;
+            padding: 6px 12px;
+            background: rgba(239, 68, 68, 0.1);
+            border: 1px solid rgba(239, 68, 68, 0.2);
+            color: #f87171;
+            font-size: 0.75rem;
+            font-weight: 500;
+            border-radius: 20px;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+    </style>
 </head>
-<body class="bg-obsidian text-zinc-100 font-sans antialiased min-h-screen flex flex-col items-center justify-center p-6 selection:bg-zinc-800 selection:text-zinc-200 overflow-hidden relative">
+<body>
 
-    <!-- Halo lumineux subtil en arrière-plan -->
-    <div class="pointer-events-none absolute inset-0 flex items-center justify-center">
-        <div class="w-[300px] h-[300px] sm:w-[450px] sm:h-[450px] bg-zinc-800/10 rounded-full blur-3xl"></div>
-    </div>
+    <!-- Arrière-plan avec lignes de code dynamiques -->
+    <div class="code-bg" id="codeBackground"></div>
 
-    <!-- Conteneur principal centré -->
-    <main class="relative z-10 flex flex-col items-center text-center max-w-md w-full px-6 py-10 rounded-2xl border border-zinc-900/80 bg-zinc-950/50 backdrop-blur-sm shadow-2xl">
-        
-        <!-- Icône de cadenas minimaliste -->
-        <div class="mb-6 p-3.5 rounded-xl bg-zinc-900/90 border border-zinc-800/80 text-zinc-400 shadow-inner">
-            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="w-6 h-6">
-                <rect width="18" height="11" x="3" y="11" rx="2" ry="2"/>
-                <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+    <div class="card">
+        <div class="icon-container">
+            <svg viewBox="0 0 24 24">
+                <path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z"/>
             </svg>
         </div>
+        <h1>Pannel Admin Indisponible</h1>
+        <p>L'accès à cette interface est actuellement restreint ou hors ligne. Veuillez contacter l'administrateur système.</p>
+        <div class="badge">Erreur 503</div>
+    </div>
 
-        <!-- Titre principal demandé -->
-        <h1 class="text-xl sm:text-2xl font-medium tracking-tight text-zinc-100 mb-2">
-            Pannel Admin Indisponible
-        </h1>
+    <script>
+        // Génération dynamique de lignes de code en arrière-plan avec l'image intégrée
+        const codeSnippets = [
+            "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wCEAAkGBwgHBgkIBwgKCgkLDRYPDQwMDRsU...",
+            "GET /admin/api/v1/status HTTP/1.1 -> 503 Service Unavailable",
+            "AUTH_TOKEN_EXPIRED = true; // Connection dropped",
+            "SECURE_LAYER_HANDSHAKE: failed with code 0x80070005",
+            "FIREWALL_RULE_MATCH: blocked incoming request from origin",
+            "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wCEAAkGBwgHBgkIBwgKCgkL..."
+        ];
 
-        <!-- Sous-texte discret et indicateur de statut -->
-        <p class="text-sm text-zinc-500 font-normal leading-relaxed">
-            L'accès à l'interface d'administration est temporairement restreint ou en cours de maintenance.
-        </p>
-
-        <!-- Ligne de séparation et statut -->
-        <div class="mt-8 pt-5 border-t border-zinc-900 w-full flex items-center justify-center gap-2 text-xs text-zinc-600">
-            <span class="relative flex h-2 w-2">
-                <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-zinc-500 opacity-40"></span>
-                <span class="relative inline-flex rounded-full h-2 w-2 bg-zinc-600"></span>
-            </span>
-            <span>Accès verrouillé</span>
-        </div>
-
-    </main>
-
+        const container = document.getElementById('codeBackground');
+        for (let i = 0; i < 15; i++) {
+            const div = document.createElement('div');
+            div.className = 'code-line';
+            div.textContent = codeSnippets[Math.floor(Math.random() * codeSnippets.length)];
+            div.style.animationDelay = (Math.random() * 3) + 's';
+            container.appendChild(div);
+        }
+    </script>
 </body>
 </html>
