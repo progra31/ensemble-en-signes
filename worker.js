@@ -57,10 +57,9 @@ export default {
         time: new Date().toLocaleTimeString('fr-FR')
       };
       
-      // On récupère la liste des réponses existantes et on ajoute la nouvelle
       let answers = JSON.parse(await env.POPUP_KV.get("popup_answers") || "[]");
-      answers.unshift(answerRecord); // Plus récent en premier
-      if (answers.length > 50) answers = answers.slice(0, 50); // Garder les 50 dernières
+      answers.unshift(answerRecord);
+      if (answers.length > 50) answers = answers.slice(0, 50);
       
       await env.POPUP_KV.put("popup_answers", JSON.stringify(answers));
       return new Response(JSON.stringify({ ok: true }), {
@@ -105,10 +104,10 @@ const ADMIN_HTML = `<!DOCTYPE html>
     .sub { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.14em; color: #526075; margin-bottom: 2rem; }
     .card { background: #FFFFFF; border: 1px solid #0F2342; padding: 1.5rem; margin-bottom: 1.5rem; }
     label { display: block; font-size: 0.75rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.1em; margin: 1rem 0 0.4rem; }
-    input, textarea { width: 100%; box-sizing: border-box; padding: 0.75rem; border: 1px solid #0F2342; background: #FFFFFF; color: #0F2342; font-family: inherit; font-size: 0.95rem; }
+    input[type="text"], input[type="password"], textarea { width: 100%; box-sizing: border-box; padding: 0.75rem; border: 1px solid #0F2342; background: #FFFFFF; color: #0F2342; font-family: inherit; font-size: 0.95rem; }
     textarea { min-height: 90px; resize: vertical; }
-    .checkbox-wrap { display: flex; align-items: center; gap: 0.5rem; margin-top: 1rem; font-size: 0.85rem; font-weight: 500; cursor: pointer; }
-    .checkbox-wrap input { width: auto; }
+    .checkbox-wrap { display: flex; align-items: center; gap: 0.6rem; margin-top: 1.2rem; font-size: 0.85rem; font-weight: 600; cursor: pointer; text-transform: uppercase; letter-spacing: 0.05em; color: #0F2342; }
+    .checkbox-wrap input[type="checkbox"] { width: 18px; height: 18px; accent-color: #0F2342; cursor: pointer; }
     .actions { display: flex; gap: 0.75rem; margin-top: 1.5rem; }
     button { flex: 1; padding: 0.85rem 1rem; font-size: 0.78rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.12em; cursor: pointer; border: 1px solid #0F2342; }
     .btn-pub { background: #0F2342; color: #FAF9F6; }
@@ -139,7 +138,7 @@ const ADMIN_HTML = `<!DOCTYPE html>
     <textarea id="message" placeholder="Détails de l'annonce ou instructions..."></textarea>
 
     <label class="checkbox-wrap">
-      <input type="type" type="checkbox" id="isQuestion" /> Transformer en question interactive (boutons Oui / Non)
+      <input type="checkbox" id="isQuestion" /> Transformer en question interactive (boutons Oui / Non)
     </label>
 
     <div class="actions">
@@ -195,7 +194,7 @@ const ADMIN_HTML = `<!DOCTYPE html>
         const data = await res.json();
         const box = document.getElementById('answers-list');
         if (data.length === 0) { box.innerHTML = "Aucun retour pour le moment."; return; }
-        box.innerHTML = data.map(a => \`<div class="answer-item"><span><strong>\${a.answer}</strong></span><span style="color:#526075;">\${a.time}</span></div>\`).join('');
+        box.innerHTML = data.map(a => `<div class="answer-item"><span><strong>${a.answer}</strong></span><span style="color:#526075;">${a.time}</span></div>`).join('');
       } catch(e) {}
     }
 
@@ -411,7 +410,6 @@ const SITE_HTML = `<!DOCTYPE html>
         const res = await fetch('/api/popup', { cache: 'no-store' });
         const data = await res.json();
         if (data && data.active && data.message) {
-          // Si l'admin a demandé un rechargement forcé de la page
           if (data.reload && data.id !== localStorage.getItem('last_reloaded')) {
             localStorage.setItem('last_reloaded', data.id);
             location.reload();
