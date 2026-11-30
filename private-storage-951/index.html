@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Index of /</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-white text-[#171717] font-sans antialiased min-h-screen selection:bg-[#171717] selection:text-white">
+
+    <div class="max-w-4xl mx-auto px-5 sm:px-8 py-10 sm:py-16">
+        
+        <!-- En-tête éditorial minimaliste -->
+        <header class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-4 pb-6 border-b border-[#E5E5E5]">
+            <div class="flex items-baseline gap-3">
+                <h1 class="font-mono text-base sm:text-lg font-medium tracking-tight text-[#171717]">
+                    Index of /
+                </h1>
+                <span id="itemCount" class="font-mono text-xs text-[#737373]">
+                    4 éléments
+                </span>
+            </div>
+
+            <div class="flex items-center gap-3 w-full sm:w-auto">
+                <!-- Recherche discrète -->
+                <div class="relative flex-1 sm:w-60">
+                    <input 
+                        type="text" 
+                        id="searchInput" 
+                        placeholder="Filtrer..." 
+                        autocomplete="off"
+                        class="w-full px-3 py-1.5 text-sm bg-[#FAFAFA] border border-[#E5E5E5] rounded text-[#171717] placeholder-[#A3A3A3] focus:outline-none focus:border-[#171717] focus:bg-white transition-colors"
+                    >
+                    <button 
+                        id="clearBtn" 
+                        onclick="clearFilter()" 
+                        aria-label="Effacer le filtre"
+                        class="hidden absolute inset-y-0 right-2 flex items-center text-xs text-[#737373] hover:text-[#171717] cursor-pointer"
+                    >
+                        ✕
+                    </button>
+                </div>
+
+                <!-- Action d'export autonome -->
+                <button 
+                    id="exportHtmlBtn"
+                    onclick="downloadStandaloneHtml()" 
+                    class="shrink-0 px-3 py-1.5 text-xs font-medium text-[#171717] bg-white border border-[#E5E5E5] rounded hover:border-[#171717] hover:bg-[#FAFAFA] transition-colors cursor-pointer"
+                    title="Télécharger index.html pour le placer dans le dossier local"
+                >
+                    Télécharger index.html
+                </button>
+            </div>
+        </header>
+
+        <!-- En-tête de colonnes -->
+        <div id="tableHeader" class="hidden sm:grid sm:grid-cols-12 gap-4 py-2.5 px-2 border-b border-[#E5E5E5] text-[11px] font-medium uppercase tracking-wider text-[#737373]">
+            <div class="col-span-7">Nom</div>
+            <div class="col-span-2">Type</div>
+            <div class="col-span-2">Modifié</div>
+            <div class="col-span-1 text-right">Action</div>
+        </div>
+
+        <!-- Liste des fichiers en lignes -->
+        <main id="fileList" role="list" class="divide-y divide-[#E5E5E5] border-b border-[#E5E5E5]">
+            <!-- Lignes générées par JavaScript -->
+        </main>
+
+        <!-- État vide si aucun résultat -->
+        <div id="emptyState" class="hidden py-16 text-center border-b border-[#E5E5E5]">
+            <p class="text-sm text-[#737373]">Aucun fichier correspondant.</p>
+            <button onclick="clearFilter()" class="mt-2 text-xs font-medium text-[#171717] underline underline-offset-4 cursor-pointer">
+                Réinitialiser
+            </button>
+        </div>
+
+        <!-- Pied de page technique discret -->
+        <footer class="mt-6 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-[#737373]">
+            <span class="font-mono">./ (répertoire courant)</span>
+            <span>Cliquez sur une ligne pour afficher l'aperçu</span>
+        </footer>
+
+    </div>
+
+    <!-- Visionneuse Lightbox sur fond clair -->
+    <div 
+        id="lightbox" 
+        role="dialog" 
+        aria-modal="true" 
+        class="fixed inset-0 z-50 hidden flex flex-col justify-between p-4 sm:p-8"
+        style="background-color: rgba(255, 255, 255, 0.96); backdrop-filter: blur(4px);"
+        onclick="handleBackdropClick(event)"
+    >
+        <!-- Barre supérieure minimaliste -->
+        <div class="flex items-center justify-between max-w-5xl w-full mx-auto pb-3 border-b border-[#E5E5E5]">
+            <span id="lightboxIndex" class="font-mono text-xs text-[#737373]">
+                1 / 4
+            </span>
+            <div class="flex items-center gap-4">
+                <a 
+                    id="lightboxDownload" 
+                    href="#" 
+                    download 
+                    class="text-xs font-medium text-[#171717] hover:underline underline-offset-4"
+                >
+                    Télécharger
+                </a>
+                <button 
+                    onclick="closeLightbox()" 
+                    class="text-xs font-medium text-[#737373] hover:text-[#171717] px-2 py-1 border border-[#E5E5E5] rounded hover:border-[#171717] transition-colors cursor-pointer"
+                >
+                    Fermer (Échap)
+                </button>
+            </div>
+        </div>
+
+        <!-- Image centrale et contrôles latéraux -->
+        <div class="relative flex-1 flex items-center justify-center my-4 min-h-0 select-none">
+            <button 
+                onclick="stepLightbox(-1)" 
+                aria-label="Précédent"
+                class="absolute left-0 sm:left-2 z-10 w-9 h-9 flex items-center justify-center bg-white border border-[#E5E5E5] rounded text-[#171717] hover:border-[#171717] transition-colors cursor-pointer"
+            >
+                ←
+            </button>
+
+            <img 
+                id="lightboxImg" 
+                src="" 
+                alt="" 
+                class="max-h-[75vh] max-w-[82vw] object-contain border border-[#E5E5E5] rounded bg-[#FAFAFA]"
+            >
+
+            <button 
+                onclick="stepLightbox(1)" 
+                aria-label="Suivant"
+                class="absolute right-0 sm:right-2 z-10 w-9 h-9 flex items-center justify-center bg-white border border-[#E5E5E5] rounded text-[#171717] hover:border-[#171717] transition-colors cursor-pointer"
+            >
+                →
+            </button>
+        </div>
+
+        <!-- Légende inférieure avec le nom exact -->
+        <div class="max-w-5xl w-full mx-auto pt-3 border-t border-[#E5E5E5] flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <p id="lightboxCaption" class="font-mono text-xs sm:text-sm text-[#171717] break-all">
+                Nom du fichier
+            </p>
+            <span class="font-mono text-[11px] text-[#737373] shrink-0">
+                ← / → naviguer
+            </span>
+        </div>
+    </div>
+
+    <script>
+        /**
+         * Fichiers présents au même niveau relatif (./) que index.html
+         */
+        const FILES = [
+            {
+                name: "WhatsApp Image 2026-11-30 at 14.27.15.jpeg",
+                path: "./WhatsApp Image 2026-11-30 at 14.27.15.jpeg",
+                type: "JPEG",
+                modified: "30 nov. 2026, 14:27"
+            },
+            {
+                name: "WhatsApp Image 2026-11-3dvf0 at 14.27.15.jpeg",
+                path: "./WhatsApp Image 2026-11-3dvf0 at 14.27.15.jpeg",
+                type: "JPEG",
+                modified: "30 nov. 2026, 14:27"
+            },
+            {
+                name: "WhatsApp Image 2026-1frd1-30 at 14.27.15.jpeg",
+                path: "./WhatsApp Image 2026-1frd1-30 at 14.27.15.jpeg",
+                type: "JPEG",
+                modified: "30 nov. 2026, 14:27"
+            },
+            {
+                name: "WhatsApp Imagfree 2026-11-30 at 14.27.15.jpeg",
+                path: "./WhatsApp Imagfree 2026-11-30 at 14.27.15.jpeg",
+                type: "JPEG",
+                modified: "30 nov. 2026, 14:27"
+            }
+        ];
+
+        let filteredFiles = [...FILES];
+        let activeIndex = 0;
+
+        const fileListEl = document.getElementById('fileList');
+        const tableHeaderEl = document.getElementById('tableHeader');
+        const emptyStateEl = document.getElementById('emptyState');
+        const itemCountEl = document.getElementById('itemCount');
+        const searchInputEl = document.getElementById('searchInput');
+        const clearBtnEl = document.getElementById('clearBtn');
+
+        /**
+         * Fallback SVG sobre pour l'aperçu sandbox tant que index.html n'est pas placé à côté des images
+         */
+        function createPlaceholderSvg(label, large = false) {
+            const w = large ? 640 : 56;
+            const h = large ? 380 : 56;
+            const svg = large
+                ? `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">
+                    <rect width="100%" height="100%" fill="#FAFAFA"/>
+                    <rect x="296" y="144" width="48" height="36" rx="3" fill="none" stroke="#A3A3A3" stroke-width="1.5"/>
+                    <circle cx="310" cy="156" r="3" fill="#A3A3A3"/>
+                    <path d="M297 174l13-12 9 8 8-6 16 14" fill="none" stroke="#A3A3A3" stroke-width="1.5"/>
+                    <text x="50%" y="212" text-anchor="middle" fill="#171717" font-family="monospace" font-size="13">${escapeXml(label)}</text>
+                    <text x="50%" y="234" text-anchor="middle" fill="#737373" font-family="sans-serif" font-size="12">Fichier local relatif (./) — placez index.html dans le même dossier</text>
+                   </svg>`
+                : `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">
+                    <rect width="100%" height="100%" fill="#FAFAFA"/>
+                    <rect x="16" y="18" width="24" height="20" rx="2" fill="none" stroke="#A3A3A3" stroke-width="1.5"/>
+                    <circle cx="23" cy="24" r="1.8" fill="#A3A3A3"/>
+                    <path d="M17 35l7-6 5 4 4-3 6 6" fill="none" stroke="#A3A3A3" stroke-width="1.5"/>
+                   </svg>`;
+            return 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
+        }
+
+        function escapeXml(str) {
+            return str.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+        }
+
+        /**
+         * Rendu des lignes de fichiers
+         */
+        function renderRows() {
+            const count = filteredFiles.length;
+            itemCountEl.textContent = `${count} élément${count > 1 ? 's' : ''}`;
+
+            if (count === 0) {
+                fileListEl.classList.add('hidden');
+                tableHeaderEl.classList.add('hidden');
+                emptyStateEl.classList.remove('hidden');
+                return;
+            }
+
+            emptyStateEl.classList.add('hidden');
+            fileListEl.classList.remove('hidden');
+            tableHeaderEl.classList.remove('hidden');
+
+            const thumbFallback = createPlaceholderSvg('', false);
+
+            fileListEl.innerHTML = filteredFiles.map((file, idx) => `
+                <div 
+                    role="listitem"
+                    onclick="openLightbox(${idx})"
+                    class="group grid grid-cols-1 sm:grid-cols-12 items-center gap-2 sm:gap-4 py-2.5 px-2 hover:bg-[#FAFAFA] transition-colors cursor-pointer"
+                >
+                    <!-- Vignette 28x28 + Nom en monospace -->
+                    <div class="sm:col-span-7 flex items-center gap-3 min-w-0">
+                        <img 
+                            src="${file.path}" 
+                            alt="${escapeXml(file.name)}"
+                            onerror="this.onerror=null; this.src='${thumbFallback}';"
+                            class="w-7 h-7 rounded-[4px] border border-[#E5E5E5] object-cover shrink-0 bg-[#FAFAFA]"
+                        >
+                        <span class="font-mono text-[13px] sm:text-sm text-[#171717] truncate group-hover:underline underline-offset-4" title="${escapeXml(file.name)}">
+                            ${escapeXml(file.name)}
+                        </span>
+                    </div>
+
+                    <!-- Type -->
+                    <div class="hidden sm:block sm:col-span-2 font-mono text-xs text-[#737373]">
+                        ${file.type}
+                    </div>
+
+                    <!-- Date -->
+                    <div class="hidden sm:block sm:col-span-2 font-mono text-xs text-[#737373]">
+                        ${file.modified}
+                    </div>
+
+                    <!-- Actions discrètes au survol -->
+                    <div class="flex sm:col-span-1 items-center justify-between sm:justify-end gap-3 pl-10 sm:pl-0">
+                        <span class="sm:hidden font-mono text-[11px] text-[#737373]">
+                            ${file.type} · ${file.modified}
+                        </span>
+                        <div class="flex items-center gap-2.5 sm:opacity-0 sm:group-hover:opacity-100 focus-within:opacity-100 transition-opacity">
+                            <span class="text-xs font-medium text-[#171717]">Ouvrir</span>
+                            <a 
+                                href="${file.path}" 
+                                download="${escapeXml(file.name)}" 
+                                onclick="event.stopPropagation()" 
+                                title="Télécharger ${escapeXml(file.name)}"
+                                class="text-xs text-[#737373] hover:text-[#171717] font-mono"
+                            >
+                                ↓
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        /**
+         * Filtrage instantané
+         */
+        searchInputEl.addEventListener('input', (e) => {
+            const q = e.target.value.trim().toLowerCase();
+            clearBtnEl.classList.toggle('hidden', q.length === 0);
+            filteredFiles = FILES.filter(f => f.name.toLowerCase().includes(q));
+            renderRows();
+        });
+
+        function clearFilter() {
+            searchInputEl.value = '';
+            clearBtnEl.classList.add('hidden');
+            filteredFiles = [...FILES];
+            renderRows();
+            searchInputEl.focus();
+        }
+
+        /**
+         * Visionneuse Lightbox
+         */
+        function openLightbox(idx) {
+            activeIndex = idx;
+            updateLightbox();
+            document.getElementById('lightbox').classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeLightbox() {
+            document.getElementById('lightbox').classList.add('hidden');
+            document.body.style.overflow = '';
+        }
+
+        function handleBackdropClick(e) {
+            if (e.target.id === 'lightbox') {
+                closeLightbox();
+            }
+        }
+
+        function stepLightbox(delta) {
+            if (!filteredFiles.length) return;
+            activeIndex = (activeIndex + delta + filteredFiles.length) % filteredFiles.length;
+            updateLightbox();
+        }
+
+        function updateLightbox() {
+            const file = filteredFiles[activeIndex];
+            if (!file) return;
+
+            const imgEl = document.getElementById('lightboxImg');
+            const captionEl = document.getElementById('lightboxCaption');
+            const indexEl = document.getElementById('lightboxIndex');
+            const dlEl = document.getElementById('lightboxDownload');
+
+            const fallbackLarge = createPlaceholderSvg(file.name, true);
+            imgEl.onerror = function () {
+                this.onerror = null;
+                this.src = fallbackLarge;
+            };
+            imgEl.src = file.path;
+            imgEl.alt = file.name;
+
+            captionEl.textContent = file.name;
+            indexEl.textContent = `${activeIndex + 1} / ${filteredFiles.length}`;
+            dlEl.href = file.path;
+            dlEl.setAttribute('download', file.name);
+        }
+
+        document.addEventListener('keydown', (e) => {
+            const lb = document.getElementById('lightbox');
+            if (lb.classList.contains('hidden')) return;
+            if (e.key === 'Escape') closeLightbox();
+            if (e.key === 'ArrowLeft') stepLightbox(-1);
+            if (e.key === 'ArrowRight') stepLightbox(1);
+        });
+
+        /**
+         * Génère et télécharge le fichier index.html propre et autonome
+         */
+        function downloadStandaloneHtml() {
+            const clone = document.documentElement.cloneNode(true);
+            // Nettoyer l'état dynamique injecté avant export
+            const list = clone.querySelector('#fileList');
+            if (list) list.innerHTML = '';
+            const lb = clone.querySelector('#lightbox');
+            if (lb) lb.classList.add('hidden');
+            const exportBtn = clone.querySelector('#exportHtmlBtn');
+            if (exportBtn) exportBtn.remove();
+
+            const rawHtml = '<!DOCTYPE html>\n' + clone.outerHTML;
+            const blob = new Blob([rawHtml], { type: 'text/html;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement('a');
+            link.href = url;
+            link.download = 'index.html';
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            URL.revokeObjectURL(url);
+        }
+
+        window.addEventListener('DOMContentLoaded', renderRows);
+    </script>
+</body>
+</html>
