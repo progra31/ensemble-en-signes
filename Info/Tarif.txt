@@ -5,5 +5,5 @@ minimal : 5€
 
 conditions :
 normal : pas de condition 
-réduit : ?
+réduit : étudiant, chômage 
 minimal : ?
