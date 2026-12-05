@@ -1,0 +1,9 @@
+prix :
+normal : 15€
+réduit : 10€
+minimal : 5€
+
+conditions :
+normal : pas de condition 
+réduit : ?
+minimal : ?
