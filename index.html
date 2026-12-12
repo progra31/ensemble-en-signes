@@ -22,6 +22,9 @@
       --tag-bg: rgba(15, 35, 66, 0.05);
       --btn-primary-bg: #0F2342;
       --btn-primary-fg: #FAF9F6;
+      --dbg-font-scale: 1;
+      --dbg-section-pad: 4rem;
+      --dbg-radius: 0px;
     }
 
     [data-theme="dark"] {
@@ -41,7 +44,7 @@
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
+    html { scroll-behavior: smooth; font-size: calc(16px * var(--dbg-font-scale, 1)); }
 
     body {
       background-color: var(--bg);
@@ -80,18 +83,18 @@
       z-index: 9995;
     }
 
-    body.debug-active .debug-flag-bar {
+    body.debug-active:not(.debug-flags-hidden) .debug-flag-bar {
       display: block;
     }
 
-    body.debug-active .debug-flag-bottom {
+    body.debug-active:not(.debug-flags-hidden) .debug-flag-bottom {
       position: fixed;
       left: 0;
       right: 0;
       bottom: 0;
     }
 
-    body.debug-active {
+    body.debug-active:not(.debug-flags-hidden) {
       padding-bottom: 1.8rem;
     }
 
@@ -131,6 +134,7 @@
       height: 7px;
       background-color: var(--red);
       display: inline-block;
+      border-radius: var(--dbg-radius, 0px);
     }
 
     .nav-actions {
@@ -171,6 +175,7 @@
       letter-spacing: 0.1em;
       text-transform: uppercase;
       cursor: pointer;
+      border-radius: var(--dbg-radius, 0px);
       transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
     }
 
@@ -230,10 +235,11 @@
       height: 8px;
       background: var(--yellow);
       display: inline-block;
+      border-radius: var(--dbg-radius, 0px);
     }
 
     section.editorial-section {
-      padding: 4rem 0;
+      padding: var(--dbg-section-pad, 4rem) 0;
       border-bottom: 1px solid var(--border);
     }
 
@@ -282,6 +288,7 @@
       border-right: 1px solid var(--border);
       border-bottom: 1px solid var(--border);
       background: var(--surface);
+      border-radius: var(--dbg-radius, 0px);
       transition: background-color 0.25s ease;
     }
 
@@ -294,6 +301,7 @@
       padding: 0.15rem 0.45rem;
       background: var(--yellow);
       margin-bottom: 0.9rem;
+      border-radius: var(--dbg-radius, 0px);
     }
     [data-theme="dark"] .tip-num { color: #081221; }
 
@@ -322,6 +330,7 @@
       font-size: 0.78rem;
       font-weight: 500;
       cursor: pointer;
+      border-radius: var(--dbg-radius, 0px);
       transition: all 0.15s ease;
     }
 
@@ -337,6 +346,7 @@
       background: var(--surface);
       border: 1px solid var(--border);
       padding: 1.75rem;
+      border-radius: var(--dbg-radius, 0px);
     }
 
     .conv-meta {
@@ -376,6 +386,7 @@
       padding: 1rem 1.15rem;
       background: var(--surface-alt);
       border-left: 3px solid var(--navy);
+      border-radius: var(--dbg-radius, 0px);
     }
 
     .dialogue-turn.speaker-b { border-left-color: var(--red); }
@@ -431,6 +442,7 @@
       font-weight: 500;
       letter-spacing: 0.04em;
       cursor: pointer;
+      border-radius: var(--dbg-radius, 0px);
       transition: all 0.15s ease;
     }
 
@@ -451,6 +463,7 @@
       background: var(--surface);
       border: 1px solid var(--border);
       padding: 1.25rem;
+      border-radius: var(--dbg-radius, 0px);
       transition: background-color 0.25s ease;
     }
 
@@ -486,6 +499,7 @@
       background: var(--surface);
       border: 1px solid var(--border);
       padding: 1.75rem;
+      border-radius: var(--dbg-radius, 0px);
       transition: background-color 0.25s ease;
     }
 
@@ -510,6 +524,7 @@
       color: var(--ink);
       background: var(--bg);
       width: 190px;
+      border-radius: var(--dbg-radius, 0px);
     }
 
     .alphabet-strip {
@@ -528,6 +543,7 @@
       font-size: 0.8rem;
       font-weight: 600;
       cursor: pointer;
+      border-radius: var(--dbg-radius, 0px);
       transition: all 0.12s ease;
     }
 
@@ -545,11 +561,11 @@
       border-left: 3px solid var(--red);
     }
 
-    /* Zone Dictionnaire Elix */
     .elix-box {
       background: var(--surface);
       border: 1px solid var(--border);
       padding: 1.75rem;
+      border-radius: var(--dbg-radius, 0px);
     }
 
     .elix-form {
@@ -569,6 +585,7 @@
       padding: 0.55rem 0.8rem;
       font-family: inherit;
       font-size: 0.9rem;
+      border-radius: var(--dbg-radius, 0px);
     }
 
     .elix-submit {
@@ -582,6 +599,7 @@
       letter-spacing: 0.08em;
       text-transform: uppercase;
       cursor: pointer;
+      border-radius: var(--dbg-radius, 0px);
     }
 
     .elix-error {
@@ -609,6 +627,7 @@
       color: var(--navy);
       word-break: break-all;
       margin-bottom: 0.9rem;
+      border-radius: var(--dbg-radius, 0px);
     }
 
     .elix-frame-wrap {
@@ -617,6 +636,7 @@
       border: 1px solid var(--border-strong);
       background: var(--surface-alt);
       overflow: hidden;
+      border-radius: var(--dbg-radius, 0px);
     }
 
     .elix-frame-wrap iframe {
@@ -645,6 +665,7 @@
       padding: 0.2rem;
       border: 1px solid var(--border);
       background: var(--surface-alt);
+      border-radius: var(--dbg-radius, 0px);
     }
 
     .elix-credit a:hover {
@@ -706,6 +727,7 @@
       border: 1px solid #0F2342;
       padding: 0.72rem 1.2rem;
       box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
+      border-radius: var(--dbg-radius, 0px);
       transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
     }
 
@@ -831,7 +853,7 @@
       top: 2.2rem;
       left: 1rem;
       z-index: 10000;
-      width: min(450px, calc(100vw - 2rem));
+      width: min(460px, calc(100vw - 2rem));
       max-height: calc(100vh - 4rem);
       overflow-y: auto;
       background: var(--surface);
@@ -939,6 +961,71 @@
       word-break: break-word;
       max-height: 160px;
       overflow-y: auto;
+    }
+
+    /* Sous-menu éditeur CSS simplifié */
+    .css-editor-panel {
+      display: none;
+      margin-top: 0.6rem;
+      padding: 0.75rem;
+      background: var(--surface-alt);
+      border: 1px solid var(--border-strong);
+    }
+
+    .css-editor-panel.open {
+      display: block;
+    }
+
+    .css-control-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 0.55rem;
+      font-size: 0.72rem;
+    }
+
+    .css-control-row input[type="range"] {
+      width: 140px;
+      cursor: pointer;
+    }
+
+    .css-textarea {
+      width: 100%;
+      min-height: 75px;
+      padding: 0.5rem;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.7rem;
+      background: var(--surface);
+      color: var(--ink);
+      border: 1px solid var(--border);
+      resize: vertical;
+      margin-bottom: 0.5rem;
+    }
+
+    .key-gate-row {
+      display: flex;
+      gap: 0.4rem;
+      margin-top: 0.45rem;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .key-gate-input {
+      flex: 1 1 150px;
+      padding: 0.35rem 0.5rem;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.72rem;
+      background: var(--surface);
+      color: var(--ink);
+      border: 1px solid var(--border-strong);
+    }
+
+    .key-gate-msg {
+      font-size: 0.7rem;
+      color: var(--muted);
+      margin-top: 0.35rem;
+      min-height: 1rem;
     }
 
     @media (max-width: 680px) {
@@ -1237,6 +1324,41 @@
     </div>
 
     <div class="debug-group">
+      <span class="debug-label">Éditeur CSS simplifié</span>
+      <div class="debug-row">
+        <button type="button" id="dbg-open-css" class="debug-btn">Ouvrir éditeur CSS</button>
+      </div>
+      <div id="css-editor-panel" class="css-editor-panel">
+        <div class="css-control-row">
+          <span>Taille texte : <strong id="css-font-val">100%</strong></span>
+          <input type="range" id="css-font-scale" min="85" max="125" value="100" />
+        </div>
+        <div class="css-control-row">
+          <span>Espace sections : <strong id="css-pad-val">4.0rem</strong></span>
+          <input type="range" id="css-section-pad" min="2" max="7" step="0.5" value="4" />
+        </div>
+        <div class="css-control-row">
+          <span>Arrondis : <strong id="css-radius-val">0px</strong></span>
+          <input type="range" id="css-radius" min="0" max="16" step="2" value="0" />
+        </div>
+        <textarea id="css-custom-textarea" class="css-textarea" placeholder="CSS personnalisé (ex: h1 { color: #C81D25; })"></textarea>
+        <div class="debug-row">
+          <button type="button" id="css-apply-btn" class="debug-btn">Appliquer CSS</button>
+          <button type="button" id="css-reset-btn" class="debug-btn">Réinitialiser CSS</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="debug-group">
+      <span class="debug-label">Masquer bandeaux DEBUG:enabled (clé requise)</span>
+      <div class="key-gate-row">
+        <input type="password" id="dbg-key-input" class="key-gate-input" placeholder="Entrez le code..." autocomplete="off" />
+        <button type="button" id="dbg-hide-flags-btn" class="debug-btn">Masquer bandeaux</button>
+      </div>
+      <div id="dbg-key-msg" class="key-gate-msg"></div>
+    </div>
+
+    <div class="debug-group">
       <span class="debug-label">Outils &amp; Actions</span>
       <div class="debug-row">
         <button type="button" id="dbg-toggle-beta" class="debug-btn">Toggle OPEN BETA</button>
@@ -1268,9 +1390,12 @@
     </div>
   </aside>
 
+  <style id="dbg-custom-style"></style>
+
   <script>
     const DEFAULT_TITLE = 'Ensemble en Signes Comminges — Site officiel';
     const DEBUG_TITLE = 'DEBUG LSF';
+    const DEBUG_KEY_URL = 'https://ensemble-en-signes.comminges.workers.dev/key-debug-menu.txt';
 
     const themeToggle = document.getElementById('theme-toggle');
     const themeLabel = document.getElementById('theme-label');
@@ -1580,10 +1705,26 @@
       const debugStats = document.getElementById('debug-stats');
       const debugTracker = document.getElementById('debug-tracker');
 
+      const cssEditorPanel = document.getElementById('css-editor-panel');
+      const dbgOpenCss = document.getElementById('dbg-open-css');
+      const cssFontScale = document.getElementById('css-font-scale');
+      const cssFontVal = document.getElementById('css-font-val');
+      const cssSectionPad = document.getElementById('css-section-pad');
+      const cssPadVal = document.getElementById('css-pad-val');
+      const cssRadius = document.getElementById('css-radius');
+      const cssRadiusVal = document.getElementById('css-radius-val');
+      const cssCustomTextarea = document.getElementById('css-custom-textarea');
+      const dbgCustomStyle = document.getElementById('dbg-custom-style');
+
+      const keyInput = document.getElementById('dbg-key-input');
+      const hideFlagsBtn = document.getElementById('dbg-hide-flags-btn');
+      const keyMsg = document.getElementById('dbg-key-msg');
+
       let forcedEvent = 'auto';
       let snowCount = 36;
       let lastMouse = { x: 0, y: 0, click: '—' };
       let lastKey = 'aucune touche';
+      let customCssActive = false;
 
       function createSnowflakes(count = snowCount) {
         if (!snowLayer) return;
@@ -1619,7 +1760,7 @@
         const gridOn = document.body.classList.contains('debug-grid');
         const betaVisible = betaBtn ? !betaBtn.classList.contains('beta-hidden') : false;
         const customSnow = snowCount !== 36;
-        return drawerOpen || eventForced || outlinesOn || gridOn || betaVisible || customSnow;
+        return drawerOpen || eventForced || outlinesOn || gridOn || betaVisible || customSnow || customCssActive;
       }
 
       function syncDebugStatus() {
@@ -1647,6 +1788,35 @@
         syncDebugStatus();
       }
 
+      function applySimplifiedCss() {
+        const scale = cssFontScale ? Number(cssFontScale.value) : 100;
+        const pad = cssSectionPad ? Number(cssSectionPad.value) : 4;
+        const rad = cssRadius ? Number(cssRadius.value) : 0;
+        const extra = cssCustomTextarea ? cssCustomTextarea.value : '';
+
+        document.documentElement.style.setProperty('--dbg-font-scale', String(scale / 100));
+        document.documentElement.style.setProperty('--dbg-section-pad', pad + 'rem');
+        document.documentElement.style.setProperty('--dbg-radius', rad + 'px');
+        if (dbgCustomStyle) {
+          dbgCustomStyle.textContent = extra;
+        }
+
+        if (cssFontVal) cssFontVal.textContent = scale + '%';
+        if (cssPadVal) cssPadVal.textContent = pad.toFixed(1) + 'rem';
+        if (cssRadiusVal) cssRadiusVal.textContent = rad + 'px';
+
+        customCssActive = (scale !== 100 || pad !== 4 || rad !== 0 || extra.trim().length > 0);
+        syncDebugStatus();
+      }
+
+      function resetSimplifiedCss() {
+        if (cssFontScale) cssFontScale.value = '100';
+        if (cssSectionPad) cssSectionPad.value = '4';
+        if (cssRadius) cssRadius.value = '0';
+        if (cssCustomTextarea) cssCustomTextarea.value = '';
+        applySimplifiedCss();
+      }
+
       function renderTracker() {
         if (!debugTracker) return;
         debugTracker.innerHTML = `
@@ -1665,9 +1835,11 @@
           timestamp: new Date().toISOString(),
           url: window.location.href,
           debugEnabled: isAnyDebugFeatureActive(),
+          flagsHidden: document.body.classList.contains('debug-flags-hidden'),
           theme: document.documentElement.getAttribute('data-theme') || 'light',
           forcedEvent,
           snowCount,
+          customCssActive,
           activeEvent: document.body.classList.contains('event-christmas')
             ? 'christmas'
             : document.body.classList.contains('event-halloween')
@@ -1703,7 +1875,9 @@
       function disableAllDebug() {
         forcedEvent = 'auto';
         snowCount = 36;
-        document.body.classList.remove('debug-outlines', 'debug-grid');
+        document.body.classList.remove('debug-outlines', 'debug-grid', 'debug-flags-hidden');
+        if (keyInput) keyInput.value = '';
+        if (keyMsg) keyMsg.textContent = '';
         betaBtn.classList.add('beta-hidden');
         localStorage.removeItem(BETA_STORAGE_KEY);
         document.getElementById('dbg-toggle-outlines')?.classList.remove('active');
@@ -1711,10 +1885,48 @@
         document.querySelectorAll('[data-snow-count]').forEach((b) => {
           b.classList.toggle('active', Number(b.dataset.snowCount) === 36);
         });
+        resetSimplifiedCss();
         applyTheme(getTimeBasedTheme());
         applySeasonalEvent('auto');
         closeDebug();
       }
+
+      dbgOpenCss?.addEventListener('click', () => {
+        const isOpen = cssEditorPanel?.classList.toggle('open');
+        dbgOpenCss.classList.toggle('active', Boolean(isOpen));
+      });
+
+      cssFontScale?.addEventListener('input', applySimplifiedCss);
+      cssSectionPad?.addEventListener('input', applySimplifiedCss);
+      cssRadius?.addEventListener('input', applySimplifiedCss);
+      document.getElementById('css-apply-btn')?.addEventListener('click', applySimplifiedCss);
+      document.getElementById('css-reset-btn')?.addEventListener('click', resetSimplifiedCss);
+
+      hideFlagsBtn?.addEventListener('click', async () => {
+        const entered = keyInput ? keyInput.value.trim() : '';
+        if (!entered) {
+          if (keyMsg) keyMsg.textContent = 'Entrez le code requis.';
+          return;
+        }
+        if (keyMsg) keyMsg.textContent = 'Vérification...';
+        try {
+          const res = await fetch(DEBUG_KEY_URL, { cache: 'no-store' });
+          if (!res.ok) {
+            if (keyMsg) keyMsg.textContent = 'Impossible de vérifier le code.';
+            return;
+          }
+          const remoteKey = (await res.text()).trim();
+          if (entered === remoteKey) {
+            document.body.classList.add('debug-flags-hidden');
+            if (keyMsg) keyMsg.textContent = 'Bandeaux DEBUG:enabled masqués.';
+            updateDebugStats();
+          } else {
+            if (keyMsg) keyMsg.textContent = 'Code incorrect.';
+          }
+        } catch (err) {
+          if (keyMsg) keyMsg.textContent = 'Erreur réseau lors de la vérification.';
+        }
+      });
 
       document.addEventListener('mousemove', (e) => {
         lastMouse.x = e.clientX;
