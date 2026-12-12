@@ -65,6 +65,37 @@
     .tricolor-rule span:nth-child(2) { background: var(--red); }
     .tricolor-rule span:nth-child(3) { background: var(--yellow); }
 
+    /* Indicateurs DEBUG:enabled en haut et en bas */
+    .debug-flag-bar {
+      display: none;
+      width: 100%;
+      padding: 0.3rem 1rem;
+      background: #C81D25;
+      color: #FFFFFF;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-align: center;
+      text-transform: uppercase;
+      z-index: 9995;
+    }
+
+    body.debug-active .debug-flag-bar {
+      display: block;
+    }
+
+    body.debug-active .debug-flag-bottom {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+    }
+
+    body.debug-active {
+      padding-bottom: 1.8rem;
+    }
+
     .container {
       width: 100%;
       max-width: 960px;
@@ -546,7 +577,7 @@
     .beta-floating {
       position: fixed;
       right: 1.5rem;
-      bottom: 1.5rem;
+      bottom: 2.25rem;
       z-index: 9999;
       display: inline-flex;
       align-items: center;
@@ -590,7 +621,7 @@
 
     .beta-hidden { display: none !important; }
 
-    /* Neige de Noël */
+    /* Neige de Noël avec contour visible en thème clair */
     .snow-layer {
       position: fixed;
       inset: 0;
@@ -608,11 +639,19 @@
       position: absolute;
       top: -12px;
       color: #FFFFFF;
-      text-shadow: 0 1px 4px rgba(15, 35, 66, 0.35);
+      -webkit-text-stroke: 1px #0F2342;
+      paint-order: stroke fill;
+      filter: drop-shadow(0 0 2px rgba(15, 35, 66, 0.65));
       user-select: none;
       animation-name: snow-fall;
       animation-timing-function: linear;
       animation-iteration-count: infinite;
+    }
+
+    [data-theme="dark"] .snowflake {
+      color: #FFFFFF;
+      -webkit-text-stroke: 0.6px #081221;
+      filter: drop-shadow(0 0 3px rgba(255, 255, 255, 0.45));
     }
 
     @keyframes snow-fall {
@@ -658,19 +697,32 @@
       border-left-color: #FF6B00;
     }
 
-    /* Mode inspection des contours depuis le panneau DEBUG */
+    /* Mode inspection des contours et grille depuis le panneau DEBUG */
     body.debug-outlines * {
-      outline: 1px dashed rgba(200, 29, 37, 0.45);
+      outline: 1px dashed rgba(200, 29, 37, 0.5);
+    }
+
+    body.debug-grid {
+      background-image:
+        linear-gradient(to right, rgba(15, 35, 66, 0.08) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(15, 35, 66, 0.08) 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+
+    [data-theme="dark"] body.debug-grid {
+      background-image:
+        linear-gradient(to right, rgba(232, 237, 245, 0.08) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(232, 237, 245, 0.08) 1px, transparent 1px);
     }
 
     /* Panneau DEBUG */
     .debug-drawer {
       position: fixed;
-      top: 1rem;
+      top: 2.2rem;
       left: 1rem;
       z-index: 10000;
-      width: min(430px, calc(100vw - 2rem));
-      max-height: calc(100vh - 2rem);
+      width: min(450px, calc(100vw - 2rem));
+      max-height: calc(100vh - 4rem);
       overflow-y: auto;
       background: var(--surface);
       color: var(--ink);
@@ -689,6 +741,7 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 0.5rem;
       padding-bottom: 0.65rem;
       margin-bottom: 0.85rem;
       border-bottom: 1px solid var(--border);
@@ -749,6 +802,22 @@
       border-color: var(--btn-primary-bg);
     }
 
+    .debug-btn-reset {
+      background: #C81D25;
+      color: #FFFFFF;
+      border-color: #C81D25;
+      font-weight: 600;
+    }
+
+    .debug-tracker-box {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      padding: 0.55rem 0.65rem;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.7rem;
+      line-height: 1.5;
+    }
+
     .debug-stats {
       background: var(--surface-alt);
       border: 1px solid var(--border);
@@ -758,7 +827,7 @@
       line-height: 1.45;
       white-space: pre-wrap;
       word-break: break-word;
-      max-height: 170px;
+      max-height: 160px;
       overflow-y: auto;
     }
 
@@ -770,6 +839,8 @@
   </style>
 </head>
 <body>
+
+  <div class="debug-flag-bar debug-flag-top" aria-live="polite">DEBUG:enabled</div>
 
   <div class="tricolor-rule" aria-hidden="true">
     <span></span>
@@ -962,6 +1033,8 @@
     </div>
   </footer>
 
+  <div class="debug-flag-bar debug-flag-bottom" aria-live="polite">DEBUG:enabled</div>
+
   <a href="https://ensemble-en-signes.comminges.workers.dev/beta/" id="beta-btn" class="beta-floating beta-hidden" aria-label="Accéder à la version Open Beta">OPEN BETA</a>
 
   <div id="snow-layer" class="snow-layer" aria-hidden="true"></div>
@@ -983,6 +1056,15 @@
     </div>
 
     <div class="debug-group">
+      <span class="debug-label">Densité de neige</span>
+      <div class="debug-row">
+        <button type="button" class="debug-btn" data-snow-count="15">15</button>
+        <button type="button" class="debug-btn active" data-snow-count="36">36</button>
+        <button type="button" class="debug-btn" data-snow-count="75">75</button>
+      </div>
+    </div>
+
+    <div class="debug-group">
       <span class="debug-label">Thème visuel</span>
       <div class="debug-row">
         <button type="button" id="dbg-theme-auto" class="debug-btn">Auto (heure)</button>
@@ -992,13 +1074,25 @@
     </div>
 
     <div class="debug-group">
+      <span class="debug-label">Tracker Souris &amp; Clavier</span>
+      <div id="debug-tracker" class="debug-tracker-box">
+        <div>Souris : X=0, Y=0 | Clic : —</div>
+        <div>Clavier : aucune touche</div>
+      </div>
+    </div>
+
+    <div class="debug-group">
       <span class="debug-label">Outils &amp; Actions</span>
       <div class="debug-row">
         <button type="button" id="dbg-toggle-beta" class="debug-btn">Toggle OPEN BETA</button>
         <button type="button" id="dbg-toggle-outlines" class="debug-btn">Contours blocs</button>
-        <button type="button" id="dbg-reload" class="debug-btn">Recharger page</button>
+        <button type="button" id="dbg-toggle-grid" class="debug-btn">Grille 24px</button>
+        <button type="button" id="dbg-scroll-top" class="debug-btn">Haut</button>
+        <button type="button" id="dbg-scroll-bottom" class="debug-btn">Bas</button>
+        <button type="button" id="dbg-reload" class="debug-btn">Recharger</button>
         <button type="button" id="dbg-clear-storage" class="debug-btn">Vider localStorage</button>
-        <button type="button" id="dbg-copy-report" class="debug-btn">Copier rapport JSON</button>
+        <button type="button" id="dbg-copy-report" class="debug-btn">Copier JSON</button>
+        <button type="button" id="dbg-disable-all" class="debug-btn debug-btn-reset">Désactiver tout DEBUG</button>
       </div>
     </div>
 
@@ -1019,6 +1113,9 @@
   </aside>
 
   <script>
+    const DEFAULT_TITLE = 'Ensemble en Signes Comminges — Site officiel';
+    const DEBUG_TITLE = 'DEBUG LSF';
+
     const themeToggle = document.getElementById('theme-toggle');
     const themeLabel = document.getElementById('theme-label');
     const themeIcon = document.getElementById('theme-icon');
@@ -1288,19 +1385,24 @@
       const debugDrawer = document.getElementById('debug-drawer');
       const debugClose = document.getElementById('debug-close');
       const debugStats = document.getElementById('debug-stats');
+      const debugTracker = document.getElementById('debug-tracker');
 
       let forcedEvent = 'auto';
+      let snowCount = 36;
+      let lastMouse = { x: 0, y: 0, click: '—' };
+      let lastKey = 'aucune touche';
 
-      function createSnowflakes(count = 36) {
-        if (!snowLayer || snowLayer.childElementCount > 0) return;
+      function createSnowflakes(count = snowCount) {
+        if (!snowLayer) return;
+        snowLayer.innerHTML = '';
         const chars = ['❄', '❅', '•'];
         for (let i = 0; i < count; i++) {
           const flake = document.createElement('span');
           flake.className = 'snowflake';
           flake.textContent = chars[i % chars.length];
           flake.style.left = Math.random() * 100 + '%';
-          flake.style.fontSize = (10 + Math.random() * 12) + 'px';
-          flake.style.opacity = (0.45 + Math.random() * 0.5).toFixed(2);
+          flake.style.fontSize = (11 + Math.random() * 12) + 'px';
+          flake.style.opacity = (0.65 + Math.random() * 0.35).toFixed(2);
           flake.style.animationDuration = (7 + Math.random() * 9) + 's';
           flake.style.animationDelay = (-Math.random() * 10) + 's';
           flake.style.setProperty('--drift', ((Math.random() - 0.5) * 90).toFixed(0) + 'px');
@@ -1317,6 +1419,23 @@
         return 'none';
       }
 
+      function isAnyDebugFeatureActive() {
+        const drawerOpen = debugDrawer ? debugDrawer.classList.contains('open') : false;
+        const eventForced = forcedEvent !== 'auto';
+        const outlinesOn = document.body.classList.contains('debug-outlines');
+        const gridOn = document.body.classList.contains('debug-grid');
+        const betaVisible = betaBtn ? !betaBtn.classList.contains('beta-hidden') : false;
+        const customSnow = snowCount !== 36;
+        return drawerOpen || eventForced || outlinesOn || gridOn || betaVisible || customSnow;
+      }
+
+      function syncDebugStatus() {
+        const active = isAnyDebugFeatureActive();
+        document.body.classList.toggle('debug-active', active);
+        document.title = active ? DEBUG_TITLE : DEFAULT_TITLE;
+        updateDebugStats();
+      }
+
       function applySeasonalEvent(mode = forcedEvent) {
         forcedEvent = mode;
         const activeEvent = mode === 'auto' ? detectCalendarEvent() : mode;
@@ -1324,7 +1443,7 @@
         document.body.classList.remove('event-christmas', 'event-halloween');
         if (activeEvent === 'christmas') {
           document.body.classList.add('event-christmas');
-          createSnowflakes();
+          createSnowflakes(snowCount);
         } else if (activeEvent === 'halloween') {
           document.body.classList.add('event-halloween');
         }
@@ -1332,7 +1451,15 @@
         document.querySelectorAll('[data-debug-event]').forEach((btn) => {
           btn.classList.toggle('active', btn.dataset.debugEvent === mode);
         });
-        updateDebugStats();
+        syncDebugStatus();
+      }
+
+      function renderTracker() {
+        if (!debugTracker) return;
+        debugTracker.innerHTML = `
+          <div>Souris : X=${lastMouse.x}, Y=${lastMouse.y} | Clic : ${lastMouse.click}</div>
+          <div>Clavier : ${lastKey}</div>
+        `;
       }
 
       function getDiagnosticReport() {
@@ -1344,8 +1471,10 @@
         return {
           timestamp: new Date().toISOString(),
           url: window.location.href,
+          debugEnabled: isAnyDebugFeatureActive(),
           theme: document.documentElement.getAttribute('data-theme') || 'light',
           forcedEvent,
+          snowCount,
           activeEvent: document.body.classList.contains('event-christmas')
             ? 'christmas'
             : document.body.classList.contains('event-halloween')
@@ -1353,6 +1482,9 @@
               : 'none',
           betaVisible: betaBtn ? !betaBtn.classList.contains('beta-hidden') : false,
           outlinesEnabled: document.body.classList.contains('debug-outlines'),
+          gridEnabled: document.body.classList.contains('debug-grid'),
+          lastMouse,
+          lastKey,
           viewport: { width: window.innerWidth, height: window.innerHeight },
           localStorage: storageDump
         };
@@ -1366,16 +1498,57 @@
       function openDebug() {
         if (!debugDrawer) return;
         debugDrawer.classList.add('open');
-        updateDebugStats();
+        syncDebugStatus();
       }
 
       function closeDebug() {
         if (!debugDrawer) return;
         debugDrawer.classList.remove('open');
+        syncDebugStatus();
       }
+
+      function disableAllDebug() {
+        forcedEvent = 'auto';
+        snowCount = 36;
+        document.body.classList.remove('debug-outlines', 'debug-grid');
+        betaBtn.classList.add('beta-hidden');
+        localStorage.removeItem(BETA_STORAGE_KEY);
+        document.getElementById('dbg-toggle-outlines')?.classList.remove('active');
+        document.getElementById('dbg-toggle-grid')?.classList.remove('active');
+        document.querySelectorAll('[data-snow-count]').forEach((b) => {
+          b.classList.toggle('active', Number(b.dataset.snowCount) === 36);
+        });
+        applyTheme(getTimeBasedTheme());
+        applySeasonalEvent('auto');
+        closeDebug();
+      }
+
+      document.addEventListener('mousemove', (e) => {
+        lastMouse.x = e.clientX;
+        lastMouse.y = e.clientY;
+        if (debugDrawer && debugDrawer.classList.contains('open')) {
+          renderTracker();
+        }
+      });
+
+      document.addEventListener('click', (e) => {
+        const targetName = e.target && e.target.tagName
+          ? e.target.tagName.toLowerCase() + (e.target.id ? '#' + e.target.id : '')
+          : 'document';
+        lastMouse.click = `bouton ${e.button} sur ${targetName} (${e.clientX},${e.clientY})`;
+        if (debugDrawer && debugDrawer.classList.contains('open')) {
+          renderTracker();
+          updateDebugStats();
+        }
+      });
 
       let keyBuffer = '';
       document.addEventListener('keydown', (e) => {
+        lastKey = `"${e.key}" (code: ${e.code})`;
+        if (debugDrawer && debugDrawer.classList.contains('open')) {
+          renderTracker();
+        }
+
         if (e.key === 'Escape') {
           closeDebug();
           return;
@@ -1405,6 +1578,19 @@
         btn.addEventListener('click', () => applySeasonalEvent(btn.dataset.debugEvent));
       });
 
+      document.querySelectorAll('[data-snow-count]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          snowCount = Number(btn.dataset.snowCount) || 36;
+          document.querySelectorAll('[data-snow-count]').forEach((b) => {
+            b.classList.toggle('active', b === btn);
+          });
+          if (document.body.classList.contains('event-christmas')) {
+            createSnowflakes(snowCount);
+          }
+          syncDebugStatus();
+        });
+      });
+
       const dbgThemeAuto = document.getElementById('dbg-theme-auto');
       const dbgThemeLight = document.getElementById('dbg-theme-light');
       const dbgThemeDark = document.getElementById('dbg-theme-dark');
@@ -1432,7 +1618,7 @@
       if (dbgToggleBeta && betaBtn) {
         dbgToggleBeta.addEventListener('click', () => {
           betaBtn.classList.toggle('beta-hidden');
-          updateDebugStats();
+          syncDebugStatus();
         });
       }
 
@@ -1441,9 +1627,26 @@
         dbgToggleOutlines.addEventListener('click', () => {
           const active = document.body.classList.toggle('debug-outlines');
           dbgToggleOutlines.classList.toggle('active', active);
-          updateDebugStats();
+          syncDebugStatus();
         });
       }
+
+      const dbgToggleGrid = document.getElementById('dbg-toggle-grid');
+      if (dbgToggleGrid) {
+        dbgToggleGrid.addEventListener('click', () => {
+          const active = document.body.classList.toggle('debug-grid');
+          dbgToggleGrid.classList.toggle('active', active);
+          syncDebugStatus();
+        });
+      }
+
+      document.getElementById('dbg-scroll-top')?.addEventListener('click', () => {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+
+      document.getElementById('dbg-scroll-bottom')?.addEventListener('click', () => {
+        window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
+      });
 
       const dbgReload = document.getElementById('dbg-reload');
       if (dbgReload) {
@@ -1465,14 +1668,17 @@
           try {
             await navigator.clipboard.writeText(txt);
             dbgCopyReport.textContent = 'Copié !';
-            setTimeout(() => { dbgCopyReport.textContent = 'Copier rapport JSON'; }, 1200);
+            setTimeout(() => { dbgCopyReport.textContent = 'Copier JSON'; }, 1200);
           } catch (err) {
             updateDebugStats();
           }
         });
       }
 
+      document.getElementById('dbg-disable-all')?.addEventListener('click', disableAllDebug);
+
       window.addEventListener('resize', updateDebugStats);
+      renderTracker();
       applySeasonalEvent('auto');
     })();
   </script>
