@@ -64,7 +64,7 @@
       height: 4px;
       width: 100%;
     }
-    .tricolor-rule span:nth-child(1) { background: #0F2342; }
+    .tricolor-rule span:nth-child(1) { background: var(--navy); }
     .tricolor-rule span:nth-child(2) { background: var(--red); }
     .tricolor-rule span:nth-child(3) { background: var(--yellow); }
 
@@ -848,12 +848,12 @@
         linear-gradient(to bottom, rgba(232, 237, 245, 0.08) 1px, transparent 1px);
     }
 
-    .debug-drawer {
+    .debug-drawer,
+    .css-drawer {
       position: fixed;
       top: 2.2rem;
-      left: 1rem;
       z-index: 10000;
-      width: min(460px, calc(100vw - 2rem));
+      width: min(430px, calc(100vw - 2rem));
       max-height: calc(100vh - 4rem);
       overflow-y: auto;
       background: var(--surface);
@@ -865,7 +865,17 @@
       display: none;
     }
 
-    .debug-drawer.open {
+    .debug-drawer {
+      left: 1rem;
+    }
+
+    .css-drawer {
+      right: 1rem;
+      z-index: 10001;
+    }
+
+    .debug-drawer.open,
+    .css-drawer.open {
       display: block;
     }
 
@@ -963,44 +973,40 @@
       overflow-y: auto;
     }
 
-    /* Sous-menu éditeur CSS simplifié */
-    .css-editor-panel {
-      display: none;
-      margin-top: 0.6rem;
-      padding: 0.75rem;
-      background: var(--surface-alt);
-      border: 1px solid var(--border-strong);
-    }
-
-    .css-editor-panel.open {
-      display: block;
-    }
-
     .css-control-row {
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 0.5rem;
-      margin-bottom: 0.55rem;
-      font-size: 0.72rem;
+      margin-bottom: 0.6rem;
+      font-size: 0.74rem;
     }
 
     .css-control-row input[type="range"] {
-      width: 140px;
+      width: 145px;
       cursor: pointer;
+    }
+
+    .css-control-row input[type="color"] {
+      width: 44px;
+      height: 26px;
+      border: 1px solid var(--border-strong);
+      background: transparent;
+      cursor: pointer;
+      padding: 0;
     }
 
     .css-textarea {
       width: 100%;
-      min-height: 75px;
+      min-height: 80px;
       padding: 0.5rem;
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 0.7rem;
-      background: var(--surface);
+      font-size: 0.72rem;
+      background: var(--surface-alt);
       color: var(--ink);
       border: 1px solid var(--border);
       resize: vertical;
-      margin-bottom: 0.5rem;
+      margin-bottom: 0.55rem;
     }
 
     .key-gate-row {
@@ -1016,7 +1022,7 @@
       padding: 0.35rem 0.5rem;
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
       font-size: 0.72rem;
-      background: var(--surface);
+      background: var(--surface-alt);
       color: var(--ink);
       border: 1px solid var(--border-strong);
     }
@@ -1324,28 +1330,9 @@
     </div>
 
     <div class="debug-group">
-      <span class="debug-label">Éditeur CSS simplifié</span>
+      <span class="debug-label">Éditeur CSS (menu séparé)</span>
       <div class="debug-row">
         <button type="button" id="dbg-open-css" class="debug-btn">Ouvrir éditeur CSS</button>
-      </div>
-      <div id="css-editor-panel" class="css-editor-panel">
-        <div class="css-control-row">
-          <span>Taille texte : <strong id="css-font-val">100%</strong></span>
-          <input type="range" id="css-font-scale" min="85" max="125" value="100" />
-        </div>
-        <div class="css-control-row">
-          <span>Espace sections : <strong id="css-pad-val">4.0rem</strong></span>
-          <input type="range" id="css-section-pad" min="2" max="7" step="0.5" value="4" />
-        </div>
-        <div class="css-control-row">
-          <span>Arrondis : <strong id="css-radius-val">0px</strong></span>
-          <input type="range" id="css-radius" min="0" max="16" step="2" value="0" />
-        </div>
-        <textarea id="css-custom-textarea" class="css-textarea" placeholder="CSS personnalisé (ex: h1 { color: #C81D25; })"></textarea>
-        <div class="debug-row">
-          <button type="button" id="css-apply-btn" class="debug-btn">Appliquer CSS</button>
-          <button type="button" id="css-reset-btn" class="debug-btn">Réinitialiser CSS</button>
-        </div>
       </div>
     </div>
 
@@ -1387,6 +1374,62 @@
     <div class="debug-group" style="margin-bottom:0;">
       <span class="debug-label">État en direct</span>
       <div id="debug-stats" class="debug-stats"></div>
+    </div>
+  </aside>
+
+  <aside id="css-drawer" class="css-drawer" role="dialog" aria-label="Éditeur CSS simplifié">
+    <div class="debug-header">
+      <span class="debug-title">Menu Éditeur CSS</span>
+      <button type="button" id="css-drawer-close" class="debug-close">Fermer</button>
+    </div>
+
+    <div class="debug-group">
+      <span class="debug-label">Couleurs du thème</span>
+      <div class="css-control-row">
+        <span>Fond principal (--bg)</span>
+        <input type="color" id="css-color-bg" value="#faf9f6" />
+      </div>
+      <div class="css-control-row">
+        <span>Cartes / cadres (--surface)</span>
+        <input type="color" id="css-color-surface" value="#ffffff" />
+      </div>
+      <div class="css-control-row">
+        <span>Titres / encre (--navy / --ink)</span>
+        <input type="color" id="css-color-navy" value="#0f2342" />
+      </div>
+      <div class="css-control-row">
+        <span>Accent rouge (--red)</span>
+        <input type="color" id="css-color-red" value="#c81d25" />
+      </div>
+      <div class="css-control-row">
+        <span>Accent jaune (--yellow)</span>
+        <input type="color" id="css-color-yellow" value="#f4b400" />
+      </div>
+    </div>
+
+    <div class="debug-group">
+      <span class="debug-label">Mise en page</span>
+      <div class="css-control-row">
+        <span>Taille texte : <strong id="css-font-val">100%</strong></span>
+        <input type="range" id="css-font-scale" min="85" max="125" value="100" />
+      </div>
+      <div class="css-control-row">
+        <span>Espace sections : <strong id="css-pad-val">4.0rem</strong></span>
+        <input type="range" id="css-section-pad" min="2" max="7" step="0.5" value="4" />
+      </div>
+      <div class="css-control-row">
+        <span>Arrondis : <strong id="css-radius-val">0px</strong></span>
+        <input type="range" id="css-radius" min="0" max="16" step="2" value="0" />
+      </div>
+    </div>
+
+    <div class="debug-group" style="margin-bottom:0;">
+      <span class="debug-label">CSS libre</span>
+      <textarea id="css-custom-textarea" class="css-textarea" placeholder="Ex: h1 { font-style: italic; }"></textarea>
+      <div class="debug-row">
+        <button type="button" id="css-apply-btn" class="debug-btn">Appliquer CSS</button>
+        <button type="button" id="css-reset-btn" class="debug-btn">Réinitialiser CSS</button>
+      </div>
     </div>
   </aside>
 
@@ -1705,8 +1748,14 @@
       const debugStats = document.getElementById('debug-stats');
       const debugTracker = document.getElementById('debug-tracker');
 
-      const cssEditorPanel = document.getElementById('css-editor-panel');
+      const cssDrawer = document.getElementById('css-drawer');
+      const cssDrawerClose = document.getElementById('css-drawer-close');
       const dbgOpenCss = document.getElementById('dbg-open-css');
+      const cssColorBg = document.getElementById('css-color-bg');
+      const cssColorSurface = document.getElementById('css-color-surface');
+      const cssColorNavy = document.getElementById('css-color-navy');
+      const cssColorRed = document.getElementById('css-color-red');
+      const cssColorYellow = document.getElementById('css-color-yellow');
       const cssFontScale = document.getElementById('css-font-scale');
       const cssFontVal = document.getElementById('css-font-val');
       const cssSectionPad = document.getElementById('css-section-pad');
@@ -1725,6 +1774,7 @@
       let lastMouse = { x: 0, y: 0, click: '—' };
       let lastKey = 'aucune touche';
       let customCssActive = false;
+      let customColors = { bg: '', surface: '', navy: '', red: '', yellow: '' };
 
       function createSnowflakes(count = snowCount) {
         if (!snowLayer) return;
@@ -1755,12 +1805,13 @@
 
       function isAnyDebugFeatureActive() {
         const drawerOpen = debugDrawer ? debugDrawer.classList.contains('open') : false;
+        const cssOpen = cssDrawer ? cssDrawer.classList.contains('open') : false;
         const eventForced = forcedEvent !== 'auto';
         const outlinesOn = document.body.classList.contains('debug-outlines');
         const gridOn = document.body.classList.contains('debug-grid');
         const betaVisible = betaBtn ? !betaBtn.classList.contains('beta-hidden') : false;
         const customSnow = snowCount !== 36;
-        return drawerOpen || eventForced || outlinesOn || gridOn || betaVisible || customSnow || customCssActive;
+        return drawerOpen || cssOpen || eventForced || outlinesOn || gridOn || betaVisible || customSnow || customCssActive;
       }
 
       function syncDebugStatus() {
@@ -1788,15 +1839,36 @@
         syncDebugStatus();
       }
 
-      function applySimplifiedCss() {
+      function applySimplifiedCss(trackColors = false) {
         const scale = cssFontScale ? Number(cssFontScale.value) : 100;
         const pad = cssSectionPad ? Number(cssSectionPad.value) : 4;
         const rad = cssRadius ? Number(cssRadius.value) : 0;
         const extra = cssCustomTextarea ? cssCustomTextarea.value : '';
 
-        document.documentElement.style.setProperty('--dbg-font-scale', String(scale / 100));
-        document.documentElement.style.setProperty('--dbg-section-pad', pad + 'rem');
-        document.documentElement.style.setProperty('--dbg-radius', rad + 'px');
+        if (trackColors) {
+          customColors = {
+            bg: cssColorBg ? cssColorBg.value : '',
+            surface: cssColorSurface ? cssColorSurface.value : '',
+            navy: cssColorNavy ? cssColorNavy.value : '',
+            red: cssColorRed ? cssColorRed.value : '',
+            yellow: cssColorYellow ? cssColorYellow.value : ''
+          };
+        }
+
+        const rootEl = document.documentElement;
+        rootEl.style.setProperty('--dbg-font-scale', String(scale / 100));
+        rootEl.style.setProperty('--dbg-section-pad', pad + 'rem');
+        rootEl.style.setProperty('--dbg-radius', rad + 'px');
+
+        if (customColors.bg) rootEl.style.setProperty('--bg', customColors.bg);
+        if (customColors.surface) rootEl.style.setProperty('--surface', customColors.surface);
+        if (customColors.navy) {
+          rootEl.style.setProperty('--navy', customColors.navy);
+          rootEl.style.setProperty('--ink', customColors.navy);
+        }
+        if (customColors.red) rootEl.style.setProperty('--red', customColors.red);
+        if (customColors.yellow) rootEl.style.setProperty('--yellow', customColors.yellow);
+
         if (dbgCustomStyle) {
           dbgCustomStyle.textContent = extra;
         }
@@ -1805,16 +1877,22 @@
         if (cssPadVal) cssPadVal.textContent = pad.toFixed(1) + 'rem';
         if (cssRadiusVal) cssRadiusVal.textContent = rad + 'px';
 
-        customCssActive = (scale !== 100 || pad !== 4 || rad !== 0 || extra.trim().length > 0);
+        const hasColors = Object.values(customColors).some(Boolean);
+        customCssActive = (scale !== 100 || pad !== 4 || rad !== 0 || extra.trim().length > 0 || hasColors);
         syncDebugStatus();
       }
 
       function resetSimplifiedCss() {
+        customColors = { bg: '', surface: '', navy: '', red: '', yellow: '' };
+        const rootEl = document.documentElement;
+        ['--bg', '--surface', '--navy', '--ink', '--red', '--yellow'].forEach((prop) => {
+          rootEl.style.removeProperty(prop);
+        });
         if (cssFontScale) cssFontScale.value = '100';
         if (cssSectionPad) cssSectionPad.value = '4';
         if (cssRadius) cssRadius.value = '0';
         if (cssCustomTextarea) cssCustomTextarea.value = '';
-        applySimplifiedCss();
+        applySimplifiedCss(false);
       }
 
       function renderTracker() {
@@ -1836,10 +1914,12 @@
           url: window.location.href,
           debugEnabled: isAnyDebugFeatureActive(),
           flagsHidden: document.body.classList.contains('debug-flags-hidden'),
+          cssMenuOpen: cssDrawer ? cssDrawer.classList.contains('open') : false,
           theme: document.documentElement.getAttribute('data-theme') || 'light',
           forcedEvent,
           snowCount,
           customCssActive,
+          customColors,
           activeEvent: document.body.classList.contains('event-christmas')
             ? 'christmas'
             : document.body.classList.contains('event-halloween')
@@ -1872,6 +1952,20 @@
         syncDebugStatus();
       }
 
+      function openCssDrawer() {
+        if (!cssDrawer) return;
+        cssDrawer.classList.add('open');
+        dbgOpenCss?.classList.add('active');
+        syncDebugStatus();
+      }
+
+      function closeCssDrawer() {
+        if (!cssDrawer) return;
+        cssDrawer.classList.remove('open');
+        dbgOpenCss?.classList.remove('active');
+        syncDebugStatus();
+      }
+
       function disableAllDebug() {
         forcedEvent = 'auto';
         snowCount = 36;
@@ -1886,20 +1980,30 @@
           b.classList.toggle('active', Number(b.dataset.snowCount) === 36);
         });
         resetSimplifiedCss();
+        closeCssDrawer();
         applyTheme(getTimeBasedTheme());
         applySeasonalEvent('auto');
         closeDebug();
       }
 
       dbgOpenCss?.addEventListener('click', () => {
-        const isOpen = cssEditorPanel?.classList.toggle('open');
-        dbgOpenCss.classList.toggle('active', Boolean(isOpen));
+        if (cssDrawer?.classList.contains('open')) {
+          closeCssDrawer();
+        } else {
+          openCssDrawer();
+        }
       });
 
-      cssFontScale?.addEventListener('input', applySimplifiedCss);
-      cssSectionPad?.addEventListener('input', applySimplifiedCss);
-      cssRadius?.addEventListener('input', applySimplifiedCss);
-      document.getElementById('css-apply-btn')?.addEventListener('click', applySimplifiedCss);
+      cssDrawerClose?.addEventListener('click', closeCssDrawer);
+
+      [cssColorBg, cssColorSurface, cssColorNavy, cssColorRed, cssColorYellow].forEach((picker) => {
+        picker?.addEventListener('input', () => applySimplifiedCss(true));
+      });
+
+      cssFontScale?.addEventListener('input', () => applySimplifiedCss(false));
+      cssSectionPad?.addEventListener('input', () => applySimplifiedCss(false));
+      cssRadius?.addEventListener('input', () => applySimplifiedCss(false));
+      document.getElementById('css-apply-btn')?.addEventListener('click', () => applySimplifiedCss(true));
       document.getElementById('css-reset-btn')?.addEventListener('click', resetSimplifiedCss);
 
       hideFlagsBtn?.addEventListener('click', async () => {
@@ -1955,7 +2059,11 @@
         }
 
         if (e.key === 'Escape') {
-          closeDebug();
+          if (cssDrawer?.classList.contains('open')) {
+            closeCssDrawer();
+          } else {
+            closeDebug();
+          }
           return;
         }
 
