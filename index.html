@@ -65,7 +65,6 @@
     .tricolor-rule span:nth-child(2) { background: var(--red); }
     .tricolor-rule span:nth-child(3) { background: var(--yellow); }
 
-    /* Indicateurs DEBUG:enabled en haut et en bas */
     .debug-flag-bar {
       display: none;
       width: 100%;
@@ -546,6 +545,121 @@
       border-left: 3px solid var(--red);
     }
 
+    /* Zone Dictionnaire Elix */
+    .elix-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 1.75rem;
+    }
+
+    .elix-form {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+      align-items: center;
+      margin-bottom: 0.85rem;
+    }
+
+    .elix-input {
+      flex: 1 1 220px;
+      max-width: 340px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg);
+      color: var(--ink);
+      padding: 0.55rem 0.8rem;
+      font-family: inherit;
+      font-size: 0.9rem;
+    }
+
+    .elix-submit {
+      background: var(--btn-primary-bg);
+      color: var(--btn-primary-fg);
+      border: 1px solid var(--btn-primary-bg);
+      padding: 0.55rem 1.05rem;
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+
+    .elix-error {
+      font-size: 0.82rem;
+      color: var(--red);
+      min-height: 1.2rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .elix-result {
+      display: none;
+      margin-top: 0.75rem;
+    }
+
+    .elix-result.visible {
+      display: block;
+    }
+
+    .elix-url-display {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.8rem;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      padding: 0.55rem 0.75rem;
+      color: var(--navy);
+      word-break: break-all;
+      margin-bottom: 0.9rem;
+    }
+
+    .elix-frame-wrap {
+      width: 100%;
+      height: 520px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface-alt);
+      overflow: hidden;
+    }
+
+    .elix-frame-wrap iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      display: block;
+    }
+
+    .elix-credit {
+      margin-top: 0.85rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-size: 0.86rem;
+      font-weight: 500;
+      color: var(--navy);
+    }
+
+    .elix-credit a {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--navy);
+      text-decoration: none;
+      padding: 0.2rem;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+    }
+
+    .elix-credit a:hover {
+      border-color: var(--navy);
+      color: var(--red);
+    }
+
+    .elix-credit svg {
+      width: 15px;
+      height: 15px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2;
+    }
+
     .culture-list { border-top: 1px solid var(--border); }
 
     .culture-row {
@@ -621,7 +735,6 @@
 
     .beta-hidden { display: none !important; }
 
-    /* Neige de Noël avec contour visible en thème clair */
     .snow-layer {
       position: fixed;
       inset: 0;
@@ -663,7 +776,6 @@
       }
     }
 
-    /* Accentuation orange pour Halloween */
     body.event-halloween {
       --red: #FF6B00;
       --yellow: #FF8C1A;
@@ -697,7 +809,6 @@
       border-left-color: #FF6B00;
     }
 
-    /* Mode inspection des contours et grille depuis le panneau DEBUG */
     body.debug-outlines * {
       outline: 1px dashed rgba(200, 29, 37, 0.5);
     }
@@ -715,7 +826,6 @@
         linear-gradient(to bottom, rgba(232, 237, 245, 0.08) 1px, transparent 1px);
     }
 
-    /* Panneau DEBUG */
     .debug-drawer {
       position: fixed;
       top: 2.2rem;
@@ -859,6 +969,7 @@
           <a href="#tips">Tips LSF</a>
           <a href="#conversations">Conversations</a>
           <a href="#lexique">Mini-guide</a>
+          <a href="#elix">Dictionnaire Elix</a>
           <a href="#culture">Culture Sourde</a>
         </nav>
         <button type="button" id="theme-toggle" class="theme-toggle" aria-label="Changer de thème">
@@ -994,11 +1105,55 @@
       </div>
     </section>
 
+    <section id="elix" class="editorial-section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-index">04 &mdash; Recherche externe</span>
+            <h2>Dictionnaire Elix</h2>
+          </div>
+          <p class="section-note">Entrez un seul mot pour générer l'URL et charger la page correspondante dans le cadre ci-dessous.</p>
+        </div>
+
+        <div class="elix-box">
+          <form id="elix-form" class="elix-form">
+            <input
+              type="text"
+              id="elix-word-input"
+              class="elix-input"
+              placeholder="Entrez 1 seul mot..."
+              aria-label="Entrez 1 seul mot pour le Dictionnaire Elix"
+              autocomplete="off"
+            />
+            <button type="submit" class="elix-submit">Afficher le mot</button>
+          </form>
+
+          <div id="elix-error" class="elix-error" role="alert"></div>
+
+          <div id="elix-result" class="elix-result">
+            <div id="elix-url-display" class="elix-url-display"></div>
+            <div class="elix-frame-wrap">
+              <iframe id="elix-iframe" title="Dictionnaire Elix"></iframe>
+            </div>
+            <div class="elix-credit">
+              <span>Merci au Dictionnaire Elix</span>
+              <a href="https://dico.elix-lsf.fr/" target="_blank" rel="noopener noreferrer" aria-label="Ouvrir le site Dictionnaire Elix">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path>
+                  <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
+                </svg>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <section id="culture" class="editorial-section">
       <div class="container">
         <div class="section-header">
           <div>
-            <span class="section-index">04 &mdash; Repères</span>
+            <span class="section-index">05 &mdash; Repères</span>
             <h2>Culture Sourde &amp; histoire</h2>
           </div>
           <p class="section-note">Une langue à part entière, reconnue officiellement en France par la loi du 11 février 2005.</p>
@@ -1102,6 +1257,7 @@
         <a href="#tips" class="debug-btn" style="text-decoration:none;">#tips</a>
         <a href="#conversations" class="debug-btn" style="text-decoration:none;">#conversations</a>
         <a href="#lexique" class="debug-btn" style="text-decoration:none;">#lexique</a>
+        <a href="#elix" class="debug-btn" style="text-decoration:none;">#elix</a>
         <a href="#culture" class="debug-btn" style="text-decoration:none;">#culture</a>
       </div>
     </div>
@@ -1379,6 +1535,43 @@
       const steps = cleaned.split('').map(ch => `<strong>${ch}</strong> (${alphabetDescriptions[ch]})`).join(' &rarr; ');
       letterDetail.innerHTML = `Épellation : ${steps}`;
     });
+
+    (function initElixDictionary() {
+      const form = document.getElementById('elix-form');
+      const input = document.getElementById('elix-word-input');
+      const errorEl = document.getElementById('elix-error');
+      const resultEl = document.getElementById('elix-result');
+      const urlDisplay = document.getElementById('elix-url-display');
+      const iframeEl = document.getElementById('elix-iframe');
+      if (!form || !input || !errorEl || !resultEl || !urlDisplay || !iframeEl) return;
+
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const raw = input.value.trim();
+        errorEl.textContent = '';
+
+        if (!raw) {
+          resultEl.classList.remove('visible');
+          iframeEl.removeAttribute('src');
+          errorEl.textContent = 'Veuillez entrer un seul mot.';
+          return;
+        }
+
+        if (/\s+/.test(raw)) {
+          resultEl.classList.remove('visible');
+          iframeEl.removeAttribute('src');
+          errorEl.textContent = 'Veuillez entrer un seul mot (sans espace).';
+          return;
+        }
+
+        const encodedWord = encodeURIComponent(raw.toLowerCase());
+        const targetUrl = `https://dico.elix-lsf.fr/dictionnaire/${encodedWord}`;
+
+        urlDisplay.textContent = targetUrl;
+        iframeEl.src = targetUrl;
+        resultEl.classList.add('visible');
+      });
+    })();
 
     (function initEventsAndDebug() {
       const snowLayer = document.getElementById('snow-layer');
