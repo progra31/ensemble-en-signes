@@ -27,22 +27,6 @@
       --dbg-radius: 0px;
     }
 
-    [data-theme="dark"] {
-      --bg: #081221;
-      --surface: #0D1B30;
-      --surface-alt: #12233D;
-      --navy: #E8EDF5;
-      --red: #E63946;
-      --yellow: #F4B400;
-      --ink: #F1F5F9;
-      --muted: #94A3B8;
-      --border: rgba(232, 237, 245, 0.16);
-      --border-strong: rgba(232, 237, 245, 0.45);
-      --tag-bg: rgba(232, 237, 245, 0.08);
-      --btn-primary-bg: #F4B400;
-      --btn-primary-fg: #081221;
-    }
-
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; font-size: calc(16px * var(--dbg-font-scale, 1)); }
 
@@ -55,7 +39,6 @@
       min-height: 100vh;
       display: flex;
       flex-direction: column;
-      transition: background-color 0.25s ease, color 0.25s ease;
     }
 
     .tricolor-rule {
@@ -175,31 +158,6 @@
     nav.top-nav a:hover { color: var(--navy); }
     nav.top-nav a.nav-hidden { display: none; }
 
-    .theme-toggle {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.45rem;
-      background: transparent;
-      border: 1px solid var(--border-strong);
-      color: var(--navy);
-      padding: 0.35rem 0.65rem;
-      font-family: inherit;
-      font-size: 0.7rem;
-      font-weight: 600;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      cursor: pointer;
-      border-radius: var(--dbg-radius, 0px);
-      transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
-    }
-
-    .theme-toggle:hover {
-      background-color: var(--navy);
-      color: var(--bg);
-    }
-
-    .theme-toggle svg { width: 13px; height: 13px; stroke: currentColor; fill: none; stroke-width: 2; }
-
     .hero {
       padding: 4.5rem 0 3.5rem;
       border-bottom: 1px solid var(--border);
@@ -307,7 +265,6 @@
       border-bottom: 1px solid var(--border);
       background: var(--surface);
       border-radius: var(--dbg-radius, 0px);
-      transition: background-color 0.25s ease;
     }
 
     .tip-num {
@@ -321,7 +278,6 @@
       margin-bottom: 0.9rem;
       border-radius: var(--dbg-radius, 0px);
     }
-    [data-theme="dark"] .tip-num { color: #081221; }
 
     .tip-card h3 {
       font-size: 1rem;
@@ -482,7 +438,6 @@
       border: 1px solid var(--border);
       padding: 1.25rem;
       border-radius: var(--dbg-radius, 0px);
-      transition: background-color 0.25s ease;
     }
 
     .sign-card-top {
@@ -518,7 +473,6 @@
       border: 1px solid var(--border);
       padding: 1.75rem;
       border-radius: var(--dbg-radius, 0px);
-      transition: background-color 0.25s ease;
     }
 
     .dactylo-header {
@@ -729,7 +683,6 @@
       flex-direction: column;
       justify-content: space-between;
       gap: 1rem;
-      transition: background-color 0.25s ease;
     }
 
     .contact-label {
@@ -805,6 +758,187 @@
       gap: 1rem;
     }
 
+    .footer-legal-links {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 1.1rem;
+    }
+
+    .footer-legal-btn {
+      background: none;
+      border: none;
+      padding: 0;
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 500;
+      color: var(--navy);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      cursor: pointer;
+    }
+
+    .footer-legal-btn:hover {
+      color: var(--red);
+    }
+
+    .legal-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 10050;
+      background: rgba(15, 35, 66, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1.25rem;
+    }
+
+    .legal-modal-backdrop.open {
+      display: flex;
+    }
+
+    .legal-modal {
+      width: min(760px, 100%);
+      max-height: 85vh;
+      display: flex;
+      flex-direction: column;
+      background: var(--surface);
+      color: var(--ink);
+      border: 2px solid var(--border-strong);
+      border-radius: var(--dbg-radius, 0px);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+    }
+
+    .legal-modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      padding: 1.15rem 1.5rem;
+      border-bottom: 1px solid var(--border);
+      background: var(--surface-alt);
+    }
+
+    .legal-modal-title {
+      font-family: 'Instrument Serif', Georgia, serif;
+      font-size: 1.65rem;
+      font-weight: 400;
+      color: var(--navy);
+      line-height: 1.1;
+    }
+
+    .legal-modal-source {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.72rem;
+      color: var(--muted);
+      margin-top: 0.2rem;
+    }
+
+    .legal-modal-close {
+      background: var(--btn-primary-bg);
+      color: var(--btn-primary-fg);
+      border: 1px solid var(--btn-primary-bg);
+      padding: 0.45rem 0.85rem;
+      font-family: inherit;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      cursor: pointer;
+      border-radius: var(--dbg-radius, 0px);
+    }
+
+    .legal-modal-close:hover {
+      background: var(--red);
+      border-color: var(--red);
+    }
+
+    .legal-modal-body {
+      padding: 1.5rem;
+      overflow-y: auto;
+      font-size: 0.92rem;
+      line-height: 1.65;
+      color: var(--ink);
+    }
+
+    .legal-modal-body h1,
+    .legal-modal-body h2,
+    .legal-modal-body h3,
+    .legal-modal-body h4 {
+      font-family: 'Instrument Serif', Georgia, serif;
+      font-weight: 400;
+      color: var(--navy);
+      margin-top: 1.35rem;
+      margin-bottom: 0.55rem;
+      line-height: 1.2;
+      max-width: none;
+    }
+
+    .legal-modal-body h1:first-child,
+    .legal-modal-body h2:first-child,
+    .legal-modal-body h3:first-child {
+      margin-top: 0;
+    }
+
+    .legal-modal-body h1 { font-size: 1.9rem; }
+    .legal-modal-body h2 { font-size: 1.5rem; border-bottom: 1px solid var(--border); padding-bottom: 0.25rem; }
+    .legal-modal-body h3 { font-size: 1.25rem; }
+
+    .legal-modal-body p {
+      margin-bottom: 0.85rem;
+      color: var(--ink);
+    }
+
+    .legal-modal-body ul,
+    .legal-modal-body ol {
+      margin: 0.4rem 0 0.95rem 1.35rem;
+    }
+
+    .legal-modal-body li {
+      margin-bottom: 0.35rem;
+    }
+
+    .legal-modal-body a {
+      color: var(--red);
+      text-decoration: underline;
+    }
+
+    .legal-modal-body code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.84em;
+      background: var(--surface-alt);
+      padding: 0.12rem 0.35rem;
+      border: 1px solid var(--border);
+    }
+
+    .legal-modal-body pre {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      padding: 0.85rem;
+      overflow-x: auto;
+      margin-bottom: 0.95rem;
+    }
+
+    .legal-modal-body pre code {
+      border: none;
+      padding: 0;
+      background: transparent;
+    }
+
+    .legal-modal-body blockquote {
+      border-left: 3px solid var(--red);
+      background: var(--surface-alt);
+      padding: 0.65rem 1rem;
+      margin-bottom: 0.95rem;
+      color: var(--muted);
+    }
+
+    .legal-modal-body hr {
+      border: 0;
+      border-top: 1px solid var(--border);
+      margin: 1.25rem 0;
+    }
+
     .beta-floating {
       position: fixed;
       right: 1.5rem;
@@ -827,12 +961,6 @@
       transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
     }
 
-    [data-theme="dark"] .beta-floating {
-      background-color: #F4B400;
-      color: #081221;
-      border-color: #F4B400;
-    }
-
     .beta-floating::before {
       content: "";
       width: 6px;
@@ -840,8 +968,6 @@
       background-color: var(--yellow);
       display: inline-block;
     }
-
-    [data-theme="dark"] .beta-floating::before { background-color: #C81D25; }
 
     .beta-floating:hover {
       background-color: var(--red);
@@ -862,12 +988,6 @@
         linear-gradient(to right, rgba(15, 35, 66, 0.08) 1px, transparent 1px),
         linear-gradient(to bottom, rgba(15, 35, 66, 0.08) 1px, transparent 1px);
       background-size: 24px 24px;
-    }
-
-    [data-theme="dark"] body.debug-grid {
-      background-image:
-        linear-gradient(to right, rgba(232, 237, 245, 0.08) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(232, 237, 245, 0.08) 1px, transparent 1px);
     }
 
     .debug-drawer,
@@ -1128,12 +1248,6 @@
           <a href="#culture" data-nav-cat="culture">Culture Sourde</a>
           <a href="#contact" data-nav-cat="contact">Contact</a>
         </nav>
-        <button type="button" id="theme-toggle" class="theme-toggle" aria-label="Changer de thème">
-          <svg id="theme-icon" viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
-          </svg>
-          <span id="theme-label">Sombre</span>
-        </button>
       </div>
     </div>
   </header>
@@ -1389,9 +1503,27 @@
   <footer>
     <div class="container footer-inner">
       <span>Ensemble en Signes Comminges &mdash; Saint-Gaudens &mdash; Site officiel</span>
-      <span>Langue des Signes Française</span>
+      <div class="footer-legal-links">
+        <button type="button" class="footer-legal-btn" data-legal-doc="legalmention">Mentions légales</button>
+        <button type="button" class="footer-legal-btn" data-legal-doc="polconf">Politique de confidentialité</button>
+        <span>Langue des Signes Française</span>
+      </div>
     </div>
   </footer>
+
+  <!-- Popup Mentions légales & Politique de confidentialité -->
+  <div id="legal-modal-backdrop" class="legal-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="legal-modal-title">
+    <div class="legal-modal">
+      <div class="legal-modal-header">
+        <div>
+          <h2 id="legal-modal-title" class="legal-modal-title">Document</h2>
+          <div id="legal-modal-source" class="legal-modal-source"></div>
+        </div>
+        <button type="button" id="legal-modal-close" class="legal-modal-close">Fermer</button>
+      </div>
+      <div id="legal-modal-body" class="legal-modal-body"></div>
+    </div>
+  </div>
 
   <div class="debug-flag-bar debug-flag-bottom" aria-live="polite">DEBUG:enabled</div>
 
@@ -1401,15 +1533,6 @@
     <div class="debug-header">
       <span class="debug-title">Console DEBUG — Ensemble en Signes</span>
       <button type="button" id="debug-close" class="debug-close">Fermer (Esc)</button>
-    </div>
-
-    <div class="debug-group">
-      <span class="debug-label">Thème visuel</span>
-      <div class="debug-row">
-        <button type="button" id="dbg-theme-auto" class="debug-btn">Auto (heure)</button>
-        <button type="button" id="dbg-theme-light" class="debug-btn">Clair</button>
-        <button type="button" id="dbg-theme-dark" class="debug-btn">Sombre</button>
-      </div>
     </div>
 
     <div class="debug-group">
@@ -1559,33 +1682,6 @@
     const DEBUG_KEY_URL = 'https://ensemble-en-signes.comminges.workers.dev/key-debug-menu.txt';
     const DEFAULT_ICON_URL = 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRH-SNi0j2Wz7hI4ut2wKMcXyDIo9hB73AhAbIqt7a9Iw&s=10';
 
-    const themeToggle = document.getElementById('theme-toggle');
-    const themeLabel = document.getElementById('theme-label');
-    const themeIcon = document.getElementById('theme-icon');
-
-    function getTimeBasedTheme() {
-      const hour = new Date().getHours();
-      return (hour >= 20 || hour < 7) ? 'dark' : 'light';
-    }
-
-    function applyTheme(theme) {
-      document.documentElement.setAttribute('data-theme', theme);
-      if (theme === 'dark') {
-        themeLabel.textContent = 'Clair';
-        themeIcon.innerHTML = '<circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>';
-      } else {
-        themeLabel.textContent = 'Sombre';
-        themeIcon.innerHTML = '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>';
-      }
-    }
-
-    applyTheme(getTimeBasedTheme());
-
-    themeToggle.addEventListener('click', () => {
-      const current = document.documentElement.getAttribute('data-theme');
-      applyTheme(current === 'dark' ? 'light' : 'dark');
-    });
-
     const betaBtn = document.getElementById('beta-btn');
     const BETA_STORAGE_KEY = 'esc_beta_unlocked';
 
@@ -1610,6 +1706,181 @@
         copyMailBtn.textContent = mail;
       }
     });
+
+    (function initLegalPopups() {
+      const backdrop = document.getElementById('legal-modal-backdrop');
+      const titleEl = document.getElementById('legal-modal-title');
+      const sourceEl = document.getElementById('legal-modal-source');
+      const bodyEl = document.getElementById('legal-modal-body');
+      const closeBtn = document.getElementById('legal-modal-close');
+      const triggers = document.querySelectorAll('[data-legal-doc]');
+
+      const docsConfig = {
+        legalmention: {
+          title: 'Mentions légales',
+          path: '/legalmention.md'
+        },
+        polconf: {
+          title: 'Politique de confidentialité',
+          path: '/polconf.md'
+        }
+      };
+
+      const mdCache = {};
+
+      function escapeHtml(str) {
+        return str
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function renderInlineMarkdown(text) {
+        let out = escapeHtml(text);
+        out = out.replace(/`([^`]+)`/g, '<code>$1</code>');
+        out = out.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+        out = out.replace(/__([^_]+)__/g, '<strong>$1</strong>');
+        out = out.replace(/\*([^*]+)\*/g, '<em>$1</em>');
+        out = out.replace(/_([^_]+)_/g, '<em>$1</em>');
+        out = out.replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+\vert{}mailto:[^\s)]+\vert{}\/[^\s)]+)\)/g, '<a href="$2" target="_blank" rel="noopener noreferrer">$1</a>');
+        return out;
+      }
+
+      function markdownToHtml(md) {
+        const lines = md.replace(/\r\n/g, '\n').split('\n');
+        const html = [];
+        let inUl = false;
+        let inOl = false;
+        let inPre = false;
+        let preLines = [];
+
+        function closeLists() {
+          if (inUl) { html.push('</ul>'); inUl = false; }
+          if (inOl) { html.push('</ol>'); inOl = false; }
+        }
+
+        for (let i = 0; i < lines.length; i++) {
+          const line = lines[i];
+
+          if (line.trim().startsWith('```')) {
+            closeLists();
+            if (!inPre) {
+              inPre = true;
+              preLines = [];
+            } else {
+              html.push(`<pre><code>${escapeHtml(preLines.join('\n'))}</code></pre>`);
+              inPre = false;
+            }
+            continue;
+          }
+
+          if (inPre) {
+            preLines.push(line);
+            continue;
+          }
+
+          const trimmed = line.trim();
+
+          if (!trimmed) {
+            closeLists();
+            continue;
+          }
+
+          if (/^---+$/.test(trimmed) || /^\*\*\*+$/.test(trimmed)) {
+            closeLists();
+            html.push('<hr />');
+            continue;
+          }
+
+          const headingMatch = trimmed.match(/^(#{1,4})\s+(.*)$/);
+          if (headingMatch) {
+            closeLists();
+            const level = headingMatch[1].length;
+            html.push(`<h${level}>${renderInlineMarkdown(headingMatch[2])}</h${level}>`);
+            continue;
+          }
+
+          if (trimmed.startsWith('> ')) {
+            closeLists();
+            html.push(`<blockquote>${renderInlineMarkdown(trimmed.slice(2))}</blockquote>`);
+            continue;
+          }
+
+          const ulMatch = trimmed.match(/^[-*+]\s+(.*)$/);
+          if (ulMatch) {
+            if (inOl) { html.push('</ol>'); inOl = false; }
+            if (!inUl) { html.push('<ul>'); inUl = true; }
+            html.push(`<li>${renderInlineMarkdown(ulMatch[1])}</li>`);
+            continue;
+          }
+
+          const olMatch = trimmed.match(/^\d+\.\s+(.*)$/);
+          if (olMatch) {
+            if (inUl) { html.push('</ul>'); inUl = false; }
+            if (!inOl) { html.push('<ol>'); inOl = true; }
+            html.push(`<li>${renderInlineMarkdown(olMatch[1])}</li>`);
+            continue;
+          }
+
+          closeLists();
+          html.push(`<p>${renderInlineMarkdown(trimmed)}</p>`);
+        }
+
+        if (inPre) {
+          html.push(`<pre><code>${escapeHtml(preLines.join('\n'))}</code></pre>`);
+        }
+        closeLists();
+        return html.join('\n');
+      }
+
+      async function openLegalModal(docKey) {
+        const cfg = docsConfig[docKey];
+        if (!cfg || !backdrop || !titleEl || !sourceEl || !bodyEl) return;
+
+        titleEl.textContent = cfg.title;
+        sourceEl.textContent = cfg.path;
+        bodyEl.innerHTML = '<p>Chargement du document...</p>';
+        backdrop.classList.add('open');
+        bodyEl.scrollTop = 0;
+
+        try {
+          if (!mdCache[docKey]) {
+            const response = await fetch(cfg.path, { cache: 'no-store' });
+            if (!response.ok) {
+              throw new Error(`HTTP ${response.status}`);
+            }
+            mdCache[docKey] = await response.text();
+          }
+          bodyEl.innerHTML = markdownToHtml(mdCache[docKey]);
+        } catch (err) {
+          bodyEl.innerHTML = `<p>Impossible de charger le fichier <code>${escapeHtml(cfg.path)}</code> (${escapeHtml(err.message)}).</p>`;
+        }
+      }
+
+      function closeLegalModal() {
+        backdrop?.classList.remove('open');
+      }
+
+      triggers.forEach((btn) => {
+        btn.addEventListener('click', () => openLegalModal(btn.dataset.legalDoc));
+      });
+
+      closeBtn?.addEventListener('click', closeLegalModal);
+
+      backdrop?.addEventListener('click', (e) => {
+        if (e.target === backdrop) {
+          closeLegalModal();
+        }
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && backdrop?.classList.contains('open')) {
+          closeLegalModal();
+        }
+      });
+    })();
 
     const conversationsData = {
       accueil: {
@@ -1864,7 +2135,7 @@
         }
 
         const encodedWord = encodeURIComponent(raw.toLowerCase());
-        const targetUrl = `https://dico.elix-lsf.fr/dictionnaire/${encodedWord}`;
+        const targetUrl = `[https://dico.elix-lsf.fr/dictionnaire/$](https://dico.elix-lsf.fr/dictionnaire/$){encodedWord}`;
 
         urlDisplay.textContent = targetUrl;
         iframeEl.src = targetUrl;
@@ -2044,7 +2315,6 @@
           cssMenuOpen: cssDrawer ? cssDrawer.classList.contains('open') : false,
           iconMode,
           hiddenCategories: getHiddenCategories(),
-          theme: document.documentElement.getAttribute('data-theme') || 'light',
           customCssActive,
           customColors,
           betaVisible: betaBtn ? !betaBtn.classList.contains('beta-hidden') : false,
@@ -2103,7 +2373,6 @@
         document.getElementById('dbg-toggle-grid')?.classList.remove('active');
         resetSimplifiedCss();
         closeCssDrawer();
-        applyTheme(getTimeBasedTheme());
         closeDebug();
       }
 
@@ -2216,6 +2485,9 @@
         }
 
         if (e.key === 'Escape') {
+          if (document.getElementById('legal-modal-backdrop')?.classList.contains('open')) {
+            return;
+          }
           if (cssDrawer?.classList.contains('open')) {
             closeCssDrawer();
           } else {
@@ -2242,29 +2514,6 @@
 
       if (debugClose) {
         debugClose.addEventListener('click', closeDebug);
-      }
-
-      const dbgThemeAuto = document.getElementById('dbg-theme-auto');
-      const dbgThemeLight = document.getElementById('dbg-theme-light');
-      const dbgThemeDark = document.getElementById('dbg-theme-dark');
-
-      if (dbgThemeAuto) {
-        dbgThemeAuto.addEventListener('click', () => {
-          applyTheme(getTimeBasedTheme());
-          updateDebugStats();
-        });
-      }
-      if (dbgThemeLight) {
-        dbgThemeLight.addEventListener('click', () => {
-          applyTheme('light');
-          updateDebugStats();
-        });
-      }
-      if (dbgThemeDark) {
-        dbgThemeDark.addEventListener('click', () => {
-          applyTheme('dark');
-          updateDebugStats();
-        });
       }
 
       const dbgToggleBeta = document.getElementById('dbg-toggle-beta');
