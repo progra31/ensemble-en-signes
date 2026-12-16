@@ -25,6 +25,7 @@
       --dbg-font-scale: 1;
       --dbg-section-pad: 4rem;
       --dbg-radius: 0px;
+      --btn-radius: 6px;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -39,6 +40,7 @@
       min-height: 100vh;
       display: flex;
       flex-direction: column;
+      padding-bottom: 4.5rem;
     }
 
     .tricolor-rule {
@@ -74,11 +76,11 @@
       position: fixed;
       left: 0;
       right: 0;
-      bottom: 0;
+      bottom: 3.4rem;
     }
 
     body.debug-active:not(.debug-flags-hidden) {
-      padding-bottom: 1.8rem;
+      padding-bottom: 6.2rem;
     }
 
     .container {
@@ -304,7 +306,7 @@
       font-size: 0.78rem;
       font-weight: 500;
       cursor: pointer;
-      border-radius: var(--dbg-radius, 0px);
+      border-radius: var(--btn-radius, 6px);
       transition: all 0.15s ease;
     }
 
@@ -416,7 +418,7 @@
       font-weight: 500;
       letter-spacing: 0.04em;
       cursor: pointer;
-      border-radius: var(--dbg-radius, 0px);
+      border-radius: var(--btn-radius, 6px);
       transition: all 0.15s ease;
     }
 
@@ -496,7 +498,7 @@
       color: var(--ink);
       background: var(--bg);
       width: 190px;
-      border-radius: var(--dbg-radius, 0px);
+      border-radius: var(--btn-radius, 6px);
     }
 
     .alphabet-strip {
@@ -515,7 +517,7 @@
       font-size: 0.8rem;
       font-weight: 600;
       cursor: pointer;
-      border-radius: var(--dbg-radius, 0px);
+      border-radius: var(--btn-radius, 6px);
       transition: all 0.12s ease;
     }
 
@@ -557,7 +559,7 @@
       padding: 0.55rem 0.8rem;
       font-family: inherit;
       font-size: 0.9rem;
-      border-radius: var(--dbg-radius, 0px);
+      border-radius: var(--btn-radius, 6px);
     }
 
     .elix-submit {
@@ -571,7 +573,7 @@
       letter-spacing: 0.08em;
       text-transform: uppercase;
       cursor: pointer;
-      border-radius: var(--dbg-radius, 0px);
+      border-radius: var(--btn-radius, 6px);
     }
 
     .elix-error {
@@ -588,18 +590,6 @@
 
     .elix-result.visible {
       display: block;
-    }
-
-    .elix-url-display {
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 0.8rem;
-      background: var(--surface-alt);
-      border: 1px solid var(--border);
-      padding: 0.55rem 0.75rem;
-      color: var(--navy);
-      word-break: break-all;
-      margin-bottom: 0.9rem;
-      border-radius: var(--dbg-radius, 0px);
     }
 
     .elix-frame-wrap {
@@ -634,10 +624,10 @@
       justify-content: center;
       color: var(--navy);
       text-decoration: none;
-      padding: 0.2rem;
+      padding: 0.25rem;
       border: 1px solid var(--border);
       background: var(--surface-alt);
-      border-radius: var(--dbg-radius, 0px);
+      border-radius: var(--btn-radius, 6px);
     }
 
     .elix-credit a:hover {
@@ -726,7 +716,7 @@
       background: transparent;
       border: 1px solid var(--border-strong);
       color: var(--navy);
-      padding: 0.42rem 0.75rem;
+      padding: 0.45rem 0.85rem;
       font-family: inherit;
       font-size: 0.72rem;
       font-weight: 600;
@@ -734,7 +724,7 @@
       text-transform: uppercase;
       text-decoration: none;
       cursor: pointer;
-      border-radius: var(--dbg-radius, 0px);
+      border-radius: var(--btn-radius, 6px);
       transition: background-color 0.15s ease, color 0.15s ease;
     }
 
@@ -744,8 +734,14 @@
     }
 
     footer {
-      margin-top: auto;
-      padding: 2.5rem 0;
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 9990;
+      background-color: var(--bg);
+      border-top: 1px solid var(--border);
+      padding: 0.9rem 0;
       font-size: 0.78rem;
       color: var(--muted);
     }
@@ -755,20 +751,20 @@
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
-      gap: 1rem;
+      gap: 0.75rem 1.25rem;
     }
 
     .footer-legal-links {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 1.1rem;
+      gap: 0.65rem 1.1rem;
     }
 
     .footer-legal-btn {
       background: none;
       border: none;
-      padding: 0;
+      padding: 0.15rem 0.35rem;
       font-family: inherit;
       font-size: 0.78rem;
       font-weight: 500;
@@ -776,6 +772,7 @@
       text-decoration: underline;
       text-underline-offset: 3px;
       cursor: pointer;
+      border-radius: var(--btn-radius, 6px);
     }
 
     .footer-legal-btn:hover {
@@ -827,25 +824,18 @@
       line-height: 1.1;
     }
 
-    .legal-modal-source {
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 0.72rem;
-      color: var(--muted);
-      margin-top: 0.2rem;
-    }
-
     .legal-modal-close {
       background: var(--btn-primary-bg);
       color: var(--btn-primary-fg);
       border: 1px solid var(--btn-primary-bg);
-      padding: 0.45rem 0.85rem;
+      padding: 0.45rem 0.9rem;
       font-family: inherit;
       font-size: 0.72rem;
       font-weight: 600;
       letter-spacing: 0.08em;
       text-transform: uppercase;
       cursor: pointer;
-      border-radius: var(--dbg-radius, 0px);
+      border-radius: var(--btn-radius, 6px);
     }
 
     .legal-modal-close:hover {
@@ -942,7 +932,7 @@
     .beta-floating {
       position: fixed;
       right: 1.5rem;
-      bottom: 2.25rem;
+      bottom: 4.5rem;
       z-index: 9999;
       display: inline-flex;
       align-items: center;
@@ -957,7 +947,7 @@
       border: 1px solid #0F2342;
       padding: 0.72rem 1.2rem;
       box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
-      border-radius: var(--dbg-radius, 0px);
+      border-radius: var(--btn-radius, 6px);
       transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
     }
 
@@ -967,6 +957,7 @@
       height: 6px;
       background-color: var(--yellow);
       display: inline-block;
+      border-radius: 50%;
     }
 
     .beta-floating:hover {
@@ -996,7 +987,7 @@
       top: 2.2rem;
       z-index: 10000;
       width: min(430px, calc(100vw - 2rem));
-      max-height: calc(100vh - 4rem);
+      max-height: calc(100vh - 6.5rem);
       overflow-y: auto;
       background: var(--surface);
       color: var(--ink);
@@ -1043,9 +1034,10 @@
       background: transparent;
       border: 1px solid var(--border);
       color: var(--ink);
-      padding: 0.2rem 0.5rem;
+      padding: 0.25rem 0.55rem;
       font-size: 0.75rem;
       cursor: pointer;
+      border-radius: var(--btn-radius, 6px);
     }
 
     .debug-group {
@@ -1072,11 +1064,12 @@
       background: var(--surface-alt);
       color: var(--ink);
       border: 1px solid var(--border);
-      padding: 0.38rem 0.6rem;
+      padding: 0.38rem 0.65rem;
       font-family: inherit;
       font-size: 0.72rem;
       font-weight: 500;
       cursor: pointer;
+      border-radius: var(--btn-radius, 6px);
     }
 
     .debug-btn:hover,
@@ -1166,6 +1159,7 @@
       background: var(--surface-alt);
       color: var(--ink);
       border: 1px solid var(--border-strong);
+      border-radius: var(--btn-radius, 6px);
     }
 
     .cat-checks {
@@ -1201,6 +1195,7 @@
       background: var(--surface-alt);
       color: var(--ink);
       border: 1px solid var(--border-strong);
+      border-radius: var(--btn-radius, 6px);
     }
 
     .key-gate-msg {
@@ -1214,6 +1209,9 @@
       .culture-row { grid-template-columns: 1fr; gap: 0.4rem; }
       .dialogue-turn { grid-template-columns: 1fr; gap: 0.35rem; }
       .hero { padding: 3rem 0 2.5rem; }
+      body { padding-bottom: 6.2rem; }
+      body.debug-active:not(.debug-flags-hidden) .debug-flag-bottom { bottom: 5.1rem; }
+      .beta-floating { bottom: 6rem; }
     }
   </style>
 </head>
@@ -1382,7 +1380,7 @@
             <span class="section-index">04 &mdash; Recherche externe</span>
             <h2>Dictionnaire Elix</h2>
           </div>
-          <p class="section-note">Entrez un seul mot pour générer l'URL et charger la page correspondante dans le cadre ci-dessous.</p>
+          <p class="section-note">Entrez un seul mot pour charger la page correspondante dans le cadre ci-dessous.</p>
         </div>
 
         <div class="elix-box">
@@ -1401,7 +1399,6 @@
           <div id="elix-error" class="elix-error" role="alert"></div>
 
           <div id="elix-result" class="elix-result">
-            <div id="elix-url-display" class="elix-url-display"></div>
             <div class="elix-frame-wrap">
               <iframe id="elix-iframe" title="Dictionnaire Elix"></iframe>
             </div>
@@ -1515,10 +1512,7 @@
   <div id="legal-modal-backdrop" class="legal-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="legal-modal-title">
     <div class="legal-modal">
       <div class="legal-modal-header">
-        <div>
-          <h2 id="legal-modal-title" class="legal-modal-title">Document</h2>
-          <div id="legal-modal-source" class="legal-modal-source"></div>
-        </div>
+        <h2 id="legal-modal-title" class="legal-modal-title">Document</h2>
         <button type="button" id="legal-modal-close" class="legal-modal-close">Fermer</button>
       </div>
       <div id="legal-modal-body" class="legal-modal-body"></div>
@@ -1659,8 +1653,8 @@
         <input type="range" id="css-section-pad" min="2" max="7" step="0.5" value="4" />
       </div>
       <div class="css-control-row">
-        <span>Arrondis : <strong id="css-radius-val">0px</strong></span>
-        <input type="range" id="css-radius" min="0" max="16" step="2" value="0" />
+        <span>Arrondis : <strong id="css-radius-val">6px</strong></span>
+        <input type="range" id="css-radius" min="0" max="16" step="2" value="6" />
       </div>
     </div>
 
@@ -1710,7 +1704,6 @@
     (function initLegalPopups() {
       const backdrop = document.getElementById('legal-modal-backdrop');
       const titleEl = document.getElementById('legal-modal-title');
-      const sourceEl = document.getElementById('legal-modal-source');
       const bodyEl = document.getElementById('legal-modal-body');
       const closeBtn = document.getElementById('legal-modal-close');
       const triggers = document.querySelectorAll('[data-legal-doc]');
@@ -1837,10 +1830,9 @@
 
       async function openLegalModal(docKey) {
         const cfg = docsConfig[docKey];
-        if (!cfg || !backdrop || !titleEl || !sourceEl || !bodyEl) return;
+        if (!cfg || !backdrop || !titleEl || !bodyEl) return;
 
         titleEl.textContent = cfg.title;
-        sourceEl.textContent = cfg.path;
         bodyEl.innerHTML = '<p>Chargement du document...</p>';
         backdrop.classList.add('open');
         bodyEl.scrollTop = 0;
@@ -1855,7 +1847,7 @@
           }
           bodyEl.innerHTML = markdownToHtml(mdCache[docKey]);
         } catch (err) {
-          bodyEl.innerHTML = `<p>Impossible de charger le fichier <code>${escapeHtml(cfg.path)}</code> (${escapeHtml(err.message)}).</p>`;
+          bodyEl.innerHTML = `<p>Impossible de charger le document (${escapeHtml(err.message)}).</p>`;
         }
       }
 
@@ -2111,9 +2103,8 @@
       const input = document.getElementById('elix-word-input');
       const errorEl = document.getElementById('elix-error');
       const resultEl = document.getElementById('elix-result');
-      const urlDisplay = document.getElementById('elix-url-display');
       const iframeEl = document.getElementById('elix-iframe');
-      if (!form || !input || !errorEl || !resultEl || !urlDisplay || !iframeEl) return;
+      if (!form || !input || !errorEl || !resultEl || !iframeEl) return;
 
       form.addEventListener('submit', (e) => {
         e.preventDefault();
@@ -2137,7 +2128,6 @@
         const encodedWord = encodeURIComponent(raw.toLowerCase());
         const targetUrl = `[https://dico.elix-lsf.fr/dictionnaire/$](https://dico.elix-lsf.fr/dictionnaire/$){encodedWord}`;
 
-        urlDisplay.textContent = targetUrl;
         iframeEl.src = targetUrl;
         resultEl.classList.add('visible');
       });
@@ -2240,7 +2230,7 @@
       function applySimplifiedCss(trackColors = false) {
         const scale = cssFontScale ? Number(cssFontScale.value) : 100;
         const pad = cssSectionPad ? Number(cssSectionPad.value) : 4;
-        const rad = cssRadius ? Number(cssRadius.value) : 0;
+        const rad = cssRadius ? Number(cssRadius.value) : 6;
         const extra = cssCustomTextarea ? cssCustomTextarea.value : '';
 
         if (trackColors) {
@@ -2256,7 +2246,7 @@
         const rootEl = document.documentElement;
         rootEl.style.setProperty('--dbg-font-scale', String(scale / 100));
         rootEl.style.setProperty('--dbg-section-pad', pad + 'rem');
-        rootEl.style.setProperty('--dbg-radius', rad + 'px');
+        rootEl.style.setProperty('--btn-radius', rad + 'px');
 
         if (customColors.bg) rootEl.style.setProperty('--bg', customColors.bg);
         if (customColors.surface) rootEl.style.setProperty('--surface', customColors.surface);
@@ -2276,7 +2266,7 @@
         if (cssRadiusVal) cssRadiusVal.textContent = rad + 'px';
 
         const hasColors = Object.values(customColors).some(Boolean);
-        customCssActive = (scale !== 100 || pad !== 4 || rad !== 0 || extra.trim().length > 0 || hasColors);
+        customCssActive = (scale !== 100 || pad !== 4 || rad !== 6 || extra.trim().length > 0 || hasColors);
         syncDebugStatus();
       }
 
@@ -2288,7 +2278,7 @@
         });
         if (cssFontScale) cssFontScale.value = '100';
         if (cssSectionPad) cssSectionPad.value = '4';
-        if (cssRadius) cssRadius.value = '0';
+        if (cssRadius) cssRadius.value = '6';
         if (cssCustomTextarea) cssCustomTextarea.value = '';
         applySimplifiedCss(false);
       }
