@@ -129,6 +129,19 @@
       color: var(--navy);
     }
 
+    .brand-icon {
+      width: 28px;
+      height: 28px;
+      object-fit: cover;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--dbg-radius, 0px);
+      display: inline-block;
+    }
+
+    .brand-icon.hidden {
+      display: none;
+    }
+
     .dot-accent {
       width: 7px;
       height: 7px;
@@ -160,6 +173,7 @@
     }
 
     nav.top-nav a:hover { color: var(--navy); }
+    nav.top-nav a.nav-hidden { display: none; }
 
     .theme-toggle {
       display: inline-flex;
@@ -241,6 +255,10 @@
     section.editorial-section {
       padding: var(--dbg-section-pad, 4rem) 0;
       border-bottom: 1px solid var(--border);
+    }
+
+    section.editorial-section.category-hidden {
+      display: none;
     }
 
     .section-header {
@@ -757,80 +775,6 @@
 
     .beta-hidden { display: none !important; }
 
-    .snow-layer {
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      z-index: 9990;
-      overflow: hidden;
-      display: none;
-    }
-
-    body.event-christmas .snow-layer {
-      display: block;
-    }
-
-    .snowflake {
-      position: absolute;
-      top: -12px;
-      color: #FFFFFF;
-      -webkit-text-stroke: 1px #0F2342;
-      paint-order: stroke fill;
-      filter: drop-shadow(0 0 2px rgba(15, 35, 66, 0.65));
-      user-select: none;
-      animation-name: snow-fall;
-      animation-timing-function: linear;
-      animation-iteration-count: infinite;
-    }
-
-    [data-theme="dark"] .snowflake {
-      color: #FFFFFF;
-      -webkit-text-stroke: 0.6px #081221;
-      filter: drop-shadow(0 0 3px rgba(255, 255, 255, 0.45));
-    }
-
-    @keyframes snow-fall {
-      0% {
-        transform: translate3d(0, -10px, 0) rotate(0deg);
-      }
-      100% {
-        transform: translate3d(var(--drift, 24px), 105vh, 0) rotate(360deg);
-      }
-    }
-
-    body.event-halloween {
-      --red: #FF6B00;
-      --yellow: #FF8C1A;
-    }
-
-    body.event-halloween .hero-eyebrow,
-    body.event-halloween .section-index,
-    body.event-halloween .sign-cat,
-    body.event-halloween .conv-context {
-      color: #FF6B00;
-    }
-
-    body.event-halloween .tricolor-rule span:nth-child(2) {
-      background: #FF6B00;
-    }
-
-    body.event-halloween .tricolor-rule span:nth-child(3) {
-      background: #FF8C1A;
-    }
-
-    body.event-halloween .tip-num,
-    body.event-halloween .pill-yellow,
-    body.event-halloween .letter-btn:hover,
-    body.event-halloween .letter-btn.active {
-      background: #FF6B00;
-      color: #FFFFFF;
-    }
-
-    body.event-halloween .letter-detail,
-    body.event-halloween .dialogue-turn.speaker-b {
-      border-left-color: #FF6B00;
-    }
-
     body.debug-outlines * {
       outline: 1px dashed rgba(200, 29, 37, 0.5);
     }
@@ -1009,6 +953,40 @@
       margin-bottom: 0.55rem;
     }
 
+    .icon-override-row {
+      display: flex;
+      gap: 0.4rem;
+      margin-bottom: 0.45rem;
+      flex-wrap: wrap;
+    }
+
+    .icon-url-input {
+      flex: 1 1 180px;
+      padding: 0.35rem 0.5rem;
+      font-family: inherit;
+      font-size: 0.72rem;
+      background: var(--surface-alt);
+      color: var(--ink);
+      border: 1px solid var(--border-strong);
+    }
+
+    .cat-checks {
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      padding: 0.55rem 0.65rem;
+      font-size: 0.73rem;
+    }
+
+    .cat-check-item {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      cursor: pointer;
+    }
+
     .key-gate-row {
       display: flex;
       gap: 0.4rem;
@@ -1054,16 +1032,22 @@
   <header class="topbar">
     <div class="container topbar-inner">
       <div class="brand-meta">
+        <img
+          id="brand-icon"
+          class="brand-icon"
+          src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRH-SNi0j2Wz7hI4ut2wKMcXyDIo9hB73AhAbIqt7a9Iw&s=10"
+          alt="Icône Ensemble en Signes Comminges"
+        />
         <span class="dot-accent" aria-hidden="true"></span>
         <span>Site officiel</span>
       </div>
       <div class="nav-actions">
         <nav class="top-nav" aria-label="Navigation principale">
-          <a href="#tips">Tips LSF</a>
-          <a href="#conversations">Conversations</a>
-          <a href="#lexique">Mini-guide</a>
-          <a href="#elix">Dictionnaire Elix</a>
-          <a href="#culture">Culture Sourde</a>
+          <a href="#tips" data-nav-cat="tips">Tips LSF</a>
+          <a href="#conversations" data-nav-cat="conversations">Conversations</a>
+          <a href="#lexique" data-nav-cat="lexique">Mini-guide</a>
+          <a href="#elix" data-nav-cat="elix">Dictionnaire Elix</a>
+          <a href="#culture" data-nav-cat="culture">Culture Sourde</a>
         </nav>
         <button type="button" id="theme-toggle" class="theme-toggle" aria-label="Changer de thème">
           <svg id="theme-icon" viewBox="0 0 24 24" aria-hidden="true">
@@ -1285,31 +1269,10 @@
 
   <a href="https://ensemble-en-signes.comminges.workers.dev/beta/" id="beta-btn" class="beta-floating beta-hidden" aria-label="Accéder à la version Open Beta">OPEN BETA</a>
 
-  <div id="snow-layer" class="snow-layer" aria-hidden="true"></div>
-
   <aside id="debug-drawer" class="debug-drawer" role="dialog" aria-label="Menu de débogage">
     <div class="debug-header">
       <span class="debug-title">Console DEBUG — Ensemble en Signes</span>
       <button type="button" id="debug-close" class="debug-close">Fermer (Esc)</button>
-    </div>
-
-    <div class="debug-group">
-      <span class="debug-label">Événement saisonnier (simulation)</span>
-      <div class="debug-row">
-        <button type="button" class="debug-btn" data-debug-event="auto">Auto (date)</button>
-        <button type="button" class="debug-btn" data-debug-event="christmas">Noël (neige)</button>
-        <button type="button" class="debug-btn" data-debug-event="halloween">Halloween (orange)</button>
-        <button type="button" class="debug-btn" data-debug-event="none">Aucun</button>
-      </div>
-    </div>
-
-    <div class="debug-group">
-      <span class="debug-label">Densité de neige</span>
-      <div class="debug-row">
-        <button type="button" class="debug-btn" data-snow-count="15">15</button>
-        <button type="button" class="debug-btn active" data-snow-count="36">36</button>
-        <button type="button" class="debug-btn" data-snow-count="75">75</button>
-      </div>
     </div>
 
     <div class="debug-group">
@@ -1318,6 +1281,31 @@
         <button type="button" id="dbg-theme-auto" class="debug-btn">Auto (heure)</button>
         <button type="button" id="dbg-theme-light" class="debug-btn">Clair</button>
         <button type="button" id="dbg-theme-dark" class="debug-btn">Sombre</button>
+      </div>
+    </div>
+
+    <div class="debug-group">
+      <span class="debug-label">Override de l'icône</span>
+      <div class="icon-override-row">
+        <input type="text" id="dbg-icon-url" class="icon-url-input" placeholder="URL de l'icône..." />
+        <button type="button" id="dbg-icon-apply-url" class="debug-btn">URL</button>
+      </div>
+      <div class="debug-row">
+        <button type="button" id="dbg-icon-import-btn" class="debug-btn">Importer fichier</button>
+        <button type="button" id="dbg-icon-remove-btn" class="debug-btn">Enlever</button>
+        <button type="button" id="dbg-icon-reset-btn" class="debug-btn">Défaut</button>
+        <input type="file" id="dbg-icon-file" accept="image/*" style="display:none;" />
+      </div>
+    </div>
+
+    <div class="debug-group">
+      <span class="debug-label">Masquer catégories</span>
+      <div class="cat-checks" id="dbg-cat-checks">
+        <label class="cat-check-item"><input type="checkbox" data-hide-cat="tips" /> Masquer Tips LSF</label>
+        <label class="cat-check-item"><input type="checkbox" data-hide-cat="conversations" /> Masquer Conversations</label>
+        <label class="cat-check-item"><input type="checkbox" data-hide-cat="lexique" /> Masquer Mini-guide</label>
+        <label class="cat-check-item"><input type="checkbox" data-hide-cat="elix" /> Masquer Dictionnaire Elix</label>
+        <label class="cat-check-item"><input type="checkbox" data-hide-cat="culture" /> Masquer Culture Sourde</label>
       </div>
     </div>
 
@@ -1439,6 +1427,7 @@
     const DEFAULT_TITLE = 'Ensemble en Signes Comminges — Site officiel';
     const DEBUG_TITLE = 'DEBUG LSF';
     const DEBUG_KEY_URL = 'https://ensemble-en-signes.comminges.workers.dev/key-debug-menu.txt';
+    const DEFAULT_ICON_URL = 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRH-SNi0j2Wz7hI4ut2wKMcXyDIo9hB73AhAbIqt7a9Iw&s=10';
 
     const themeToggle = document.getElementById('theme-toggle');
     const themeLabel = document.getElementById('theme-label');
@@ -1741,12 +1730,20 @@
       });
     })();
 
-    (function initEventsAndDebug() {
-      const snowLayer = document.getElementById('snow-layer');
+    (function initDebugMenu() {
       const debugDrawer = document.getElementById('debug-drawer');
       const debugClose = document.getElementById('debug-close');
       const debugStats = document.getElementById('debug-stats');
       const debugTracker = document.getElementById('debug-tracker');
+
+      const brandIcon = document.getElementById('brand-icon');
+      const iconUrlInput = document.getElementById('dbg-icon-url');
+      const iconApplyUrlBtn = document.getElementById('dbg-icon-apply-url');
+      const iconImportBtn = document.getElementById('dbg-icon-import-btn');
+      const iconFileInput = document.getElementById('dbg-icon-file');
+      const iconRemoveBtn = document.getElementById('dbg-icon-remove-btn');
+      const iconResetBtn = document.getElementById('dbg-icon-reset-btn');
+      const catCheckboxes = document.querySelectorAll('[data-hide-cat]');
 
       const cssDrawer = document.getElementById('css-drawer');
       const cssDrawerClose = document.getElementById('css-drawer-close');
@@ -1769,49 +1766,55 @@
       const hideFlagsBtn = document.getElementById('dbg-hide-flags-btn');
       const keyMsg = document.getElementById('dbg-key-msg');
 
-      let forcedEvent = 'auto';
-      let snowCount = 36;
       let lastMouse = { x: 0, y: 0, click: '—' };
       let lastKey = 'aucune touche';
       let customCssActive = false;
       let customColors = { bg: '', surface: '', navy: '', red: '', yellow: '' };
+      let iconMode = 'default';
 
-      function createSnowflakes(count = snowCount) {
-        if (!snowLayer) return;
-        snowLayer.innerHTML = '';
-        const chars = ['❄', '❅', '•'];
-        for (let i = 0; i < count; i++) {
-          const flake = document.createElement('span');
-          flake.className = 'snowflake';
-          flake.textContent = chars[i % chars.length];
-          flake.style.left = Math.random() * 100 + '%';
-          flake.style.fontSize = (11 + Math.random() * 12) + 'px';
-          flake.style.opacity = (0.65 + Math.random() * 0.35).toFixed(2);
-          flake.style.animationDuration = (7 + Math.random() * 9) + 's';
-          flake.style.animationDelay = (-Math.random() * 10) + 's';
-          flake.style.setProperty('--drift', ((Math.random() - 0.5) * 90).toFixed(0) + 'px');
-          snowLayer.appendChild(flake);
-        }
+      function getHiddenCategories() {
+        return Array.from(catCheckboxes)
+          .filter((cb) => cb.checked)
+          .map((cb) => cb.dataset.hideCat);
       }
 
-      function detectCalendarEvent() {
-        const now = new Date();
-        const month = now.getMonth() + 1;
-        const day = now.getDate();
-        if (month === 12) return 'christmas';
-        if (month === 10 && day >= 24 && day <= 31) return 'halloween';
-        return 'none';
+      function applyHiddenCategories() {
+        const hidden = new Set(getHiddenCategories());
+        document.querySelectorAll('section.editorial-section[id]').forEach((sec) => {
+          sec.classList.toggle('category-hidden', hidden.has(sec.id));
+        });
+        document.querySelectorAll('nav.top-nav a[data-nav-cat]').forEach((link) => {
+          link.classList.toggle('nav-hidden', hidden.has(link.dataset.navCat));
+        });
+        syncDebugStatus();
+      }
+
+      function setIconOverride(mode, src = '') {
+        if (!brandIcon) return;
+        iconMode = mode;
+        if (mode === 'removed') {
+          brandIcon.classList.add('hidden');
+          brandIcon.removeAttribute('src');
+        } else if (mode === 'custom' && src) {
+          brandIcon.classList.remove('hidden');
+          brandIcon.src = src;
+        } else {
+          iconMode = 'default';
+          brandIcon.classList.remove('hidden');
+          brandIcon.src = DEFAULT_ICON_URL;
+        }
+        syncDebugStatus();
       }
 
       function isAnyDebugFeatureActive() {
         const drawerOpen = debugDrawer ? debugDrawer.classList.contains('open') : false;
         const cssOpen = cssDrawer ? cssDrawer.classList.contains('open') : false;
-        const eventForced = forcedEvent !== 'auto';
         const outlinesOn = document.body.classList.contains('debug-outlines');
         const gridOn = document.body.classList.contains('debug-grid');
         const betaVisible = betaBtn ? !betaBtn.classList.contains('beta-hidden') : false;
-        const customSnow = snowCount !== 36;
-        return drawerOpen || cssOpen || eventForced || outlinesOn || gridOn || betaVisible || customSnow || customCssActive;
+        const iconOverridden = iconMode !== 'default';
+        const hasHiddenCats = getHiddenCategories().length > 0;
+        return drawerOpen || cssOpen || outlinesOn || gridOn || betaVisible || customCssActive || iconOverridden || hasHiddenCats;
       }
 
       function syncDebugStatus() {
@@ -1819,24 +1822,6 @@
         document.body.classList.toggle('debug-active', active);
         document.title = active ? DEBUG_TITLE : DEFAULT_TITLE;
         updateDebugStats();
-      }
-
-      function applySeasonalEvent(mode = forcedEvent) {
-        forcedEvent = mode;
-        const activeEvent = mode === 'auto' ? detectCalendarEvent() : mode;
-
-        document.body.classList.remove('event-christmas', 'event-halloween');
-        if (activeEvent === 'christmas') {
-          document.body.classList.add('event-christmas');
-          createSnowflakes(snowCount);
-        } else if (activeEvent === 'halloween') {
-          document.body.classList.add('event-halloween');
-        }
-
-        document.querySelectorAll('[data-debug-event]').forEach((btn) => {
-          btn.classList.toggle('active', btn.dataset.debugEvent === mode);
-        });
-        syncDebugStatus();
       }
 
       function applySimplifiedCss(trackColors = false) {
@@ -1915,16 +1900,11 @@
           debugEnabled: isAnyDebugFeatureActive(),
           flagsHidden: document.body.classList.contains('debug-flags-hidden'),
           cssMenuOpen: cssDrawer ? cssDrawer.classList.contains('open') : false,
+          iconMode,
+          hiddenCategories: getHiddenCategories(),
           theme: document.documentElement.getAttribute('data-theme') || 'light',
-          forcedEvent,
-          snowCount,
           customCssActive,
           customColors,
-          activeEvent: document.body.classList.contains('event-christmas')
-            ? 'christmas'
-            : document.body.classList.contains('event-halloween')
-              ? 'halloween'
-              : 'none',
           betaVisible: betaBtn ? !betaBtn.classList.contains('beta-hidden') : false,
           outlinesEnabled: document.body.classList.contains('debug-outlines'),
           gridEnabled: document.body.classList.contains('debug-grid'),
@@ -1967,24 +1947,59 @@
       }
 
       function disableAllDebug() {
-        forcedEvent = 'auto';
-        snowCount = 36;
         document.body.classList.remove('debug-outlines', 'debug-grid', 'debug-flags-hidden');
         if (keyInput) keyInput.value = '';
         if (keyMsg) keyMsg.textContent = '';
+        if (iconUrlInput) iconUrlInput.value = '';
+        if (iconFileInput) iconFileInput.value = '';
+        setIconOverride('default');
+        catCheckboxes.forEach((cb) => { cb.checked = false; });
+        applyHiddenCategories();
         betaBtn.classList.add('beta-hidden');
         localStorage.removeItem(BETA_STORAGE_KEY);
         document.getElementById('dbg-toggle-outlines')?.classList.remove('active');
         document.getElementById('dbg-toggle-grid')?.classList.remove('active');
-        document.querySelectorAll('[data-snow-count]').forEach((b) => {
-          b.classList.toggle('active', Number(b.dataset.snowCount) === 36);
-        });
         resetSimplifiedCss();
         closeCssDrawer();
         applyTheme(getTimeBasedTheme());
-        applySeasonalEvent('auto');
         closeDebug();
       }
+
+      iconApplyUrlBtn?.addEventListener('click', () => {
+        const u = iconUrlInput ? iconUrlInput.value.trim() : '';
+        if (!u) return;
+        setIconOverride('custom', u);
+      });
+
+      iconImportBtn?.addEventListener('click', () => {
+        iconFileInput?.click();
+      });
+
+      iconFileInput?.addEventListener('change', (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          if (typeof reader.result === 'string') {
+            setIconOverride('custom', reader.result);
+          }
+        };
+        reader.readAsDataURL(file);
+      });
+
+      iconRemoveBtn?.addEventListener('click', () => {
+        setIconOverride('removed');
+      });
+
+      iconResetBtn?.addEventListener('click', () => {
+        if (iconUrlInput) iconUrlInput.value = '';
+        if (iconFileInput) iconFileInput.value = '';
+        setIconOverride('default');
+      });
+
+      catCheckboxes.forEach((cb) => {
+        cb.addEventListener('change', applyHiddenCategories);
+      });
 
       dbgOpenCss?.addEventListener('click', () => {
         if (cssDrawer?.classList.contains('open')) {
@@ -2087,23 +2102,6 @@
         debugClose.addEventListener('click', closeDebug);
       }
 
-      document.querySelectorAll('[data-debug-event]').forEach((btn) => {
-        btn.addEventListener('click', () => applySeasonalEvent(btn.dataset.debugEvent));
-      });
-
-      document.querySelectorAll('[data-snow-count]').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          snowCount = Number(btn.dataset.snowCount) || 36;
-          document.querySelectorAll('[data-snow-count]').forEach((b) => {
-            b.classList.toggle('active', b === btn);
-          });
-          if (document.body.classList.contains('event-christmas')) {
-            createSnowflakes(snowCount);
-          }
-          syncDebugStatus();
-        });
-      });
-
       const dbgThemeAuto = document.getElementById('dbg-theme-auto');
       const dbgThemeLight = document.getElementById('dbg-theme-light');
       const dbgThemeDark = document.getElementById('dbg-theme-dark');
@@ -2192,7 +2190,7 @@
 
       window.addEventListener('resize', updateDebugStats);
       renderTracker();
-      applySeasonalEvent('auto');
+      syncDebugStatus();
     })();
   </script>
 </body>
