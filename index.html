@@ -712,6 +712,84 @@
     .culture-term { font-weight: 600; font-size: 0.95rem; color: var(--navy); }
     .culture-def { font-size: 0.9rem; color: var(--muted); }
 
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      border-top: 1px solid var(--border);
+      border-left: 1px solid var(--border);
+    }
+
+    .contact-card {
+      padding: 1.75rem;
+      border-right: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      background: var(--surface);
+      border-radius: var(--dbg-radius, 0px);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 1rem;
+      transition: background-color 0.25s ease;
+    }
+
+    .contact-label {
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--red);
+      margin-bottom: 0.45rem;
+    }
+
+    .contact-value {
+      font-size: 0.98rem;
+      font-weight: 600;
+      color: var(--navy);
+      word-break: break-word;
+    }
+
+    .contact-value a {
+      color: var(--navy);
+      text-decoration: none;
+      border-bottom: 1px solid var(--border-strong);
+      padding-bottom: 0.1rem;
+    }
+
+    .contact-value a:hover {
+      color: var(--red);
+      border-bottom-color: var(--red);
+    }
+
+    .contact-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .contact-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: transparent;
+      border: 1px solid var(--border-strong);
+      color: var(--navy);
+      padding: 0.42rem 0.75rem;
+      font-family: inherit;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      text-decoration: none;
+      cursor: pointer;
+      border-radius: var(--dbg-radius, 0px);
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .contact-btn:hover {
+      background: var(--navy);
+      color: var(--bg);
+    }
+
     footer {
       margin-top: auto;
       padding: 2.5rem 0;
@@ -1048,6 +1126,7 @@
           <a href="#lexique" data-nav-cat="lexique">Mini-guide</a>
           <a href="#elix" data-nav-cat="elix">Dictionnaire Elix</a>
           <a href="#culture" data-nav-cat="culture">Culture Sourde</a>
+          <a href="#contact" data-nav-cat="contact">Contact</a>
         </nav>
         <button type="button" id="theme-toggle" class="theme-toggle" aria-label="Changer de thème">
           <svg id="theme-icon" viewBox="0 0 24 24" aria-hidden="true">
@@ -1256,6 +1335,55 @@
         </div>
       </div>
     </section>
+
+    <section id="contact" class="editorial-section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-index">06 &mdash; Joindre l'association</span>
+            <h2>Contact</h2>
+          </div>
+          <p class="section-note">Retrouvez Ensemble en Signes Comminges sur Instagram ou écrivez-nous par courriel.</p>
+        </div>
+
+        <div class="contact-grid">
+          <div class="contact-card">
+            <div>
+              <div class="contact-label">Instagram</div>
+              <div class="contact-value">
+                <a href="https://www.instagram.com/ensembleensignes" target="_blank" rel="noopener noreferrer">
+                  https://www.instagram.com/ensembleensignes
+                </a>
+              </div>
+            </div>
+            <div class="contact-actions">
+              <a href="https://www.instagram.com/ensembleensignes" target="_blank" rel="noopener noreferrer" class="contact-btn">
+                Ouvrir Instagram
+              </a>
+            </div>
+          </div>
+
+          <div class="contact-card">
+            <div>
+              <div class="contact-label">Adresse mail</div>
+              <div class="contact-value">
+                <a href="mailto:ensembleensignes.comminges@gmail.com">
+                  ensembleensignes.comminges@gmail.com
+                </a>
+              </div>
+            </div>
+            <div class="contact-actions">
+              <a href="mailto:ensembleensignes.comminges@gmail.com" class="contact-btn">
+                Envoyer un mail
+              </a>
+              <button type="button" id="copy-mail-btn" class="contact-btn">
+                Copier l'adresse
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
 
   <footer>
@@ -1306,6 +1434,7 @@
         <label class="cat-check-item"><input type="checkbox" data-hide-cat="lexique" /> Masquer Mini-guide</label>
         <label class="cat-check-item"><input type="checkbox" data-hide-cat="elix" /> Masquer Dictionnaire Elix</label>
         <label class="cat-check-item"><input type="checkbox" data-hide-cat="culture" /> Masquer Culture Sourde</label>
+        <label class="cat-check-item"><input type="checkbox" data-hide-cat="contact" /> Masquer Contact</label>
       </div>
     </div>
 
@@ -1356,6 +1485,7 @@
         <a href="#lexique" class="debug-btn" style="text-decoration:none;">#lexique</a>
         <a href="#elix" class="debug-btn" style="text-decoration:none;">#elix</a>
         <a href="#culture" class="debug-btn" style="text-decoration:none;">#culture</a>
+        <a href="#contact" class="debug-btn" style="text-decoration:none;">#contact</a>
       </div>
     </div>
 
@@ -1466,6 +1596,18 @@
       if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'b') {
         e.preventDefault();
         betaBtn.classList.toggle('beta-hidden');
+      }
+    });
+
+    const copyMailBtn = document.getElementById('copy-mail-btn');
+    copyMailBtn?.addEventListener('click', async () => {
+      const mail = 'ensembleensignes.comminges@gmail.com';
+      try {
+        await navigator.clipboard.writeText(mail);
+        copyMailBtn.textContent = 'Copié !';
+        setTimeout(() => { copyMailBtn.textContent = "Copier l'adresse"; }, 1400);
+      } catch (err) {
+        copyMailBtn.textContent = mail;
       }
     });
 
