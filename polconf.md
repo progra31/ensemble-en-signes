@@ -1,6 +1,6 @@
 # Politique de confidentialité
 
-En vigueur au [JJ/MM/AAAA]
+En vigueur au 18/12/2026
 
 ## Responsable du traitement
 La présente politique de confidentialité s'applique au site de l'association **Ensemble en Signes Comminges** (Saint-Gaudens, France).
