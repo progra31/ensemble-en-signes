@@ -1,6 +1,6 @@
 # Conditions générales d'utilisation
 
-En vigueur au [JJ/MM/AAAA]
+En vigueur au 18/12/2026
 
 ## Objet du site
 Les présentes conditions générales d'utilisation (CGU) encadrent l'accès et l'utilisation du site **Ensemble en Signes Comminges**, dédié à la sensibilisation à la Langue des Signes Française (LSF), à la culture sourde et à l'information autour des activités de l'association (notamment les Cafés signes à Saint-Gaudens).
