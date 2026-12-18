@@ -1,6 +1,6 @@
 # Mentions légales
 
-En vigueur au [JJ/MM/AAAA]
+En vigueur au 18/12/2026
 
 ## Éditeur du site
 Le site **Ensemble en Signes Comminges** est édité par l'association **Ensemble en Signes Comminges**, association régie par la loi du 1er juillet 1901.
@@ -8,7 +8,7 @@ Le site **Ensemble en Signes Comminges** est édité par l'association **Ensembl
 - **Localité / Zone d'activité :** Saint-Gaudens (31800), Comminges, France
 - **Courriel :** ensembleensignes.comminges@gmail.com
 - **Instagram :** https://www.instagram.com/ensembleensignes
-- **Directeur / Directrice de la publication :** [Prénom Nom, Président(e) de l'association]
+- **Directeur / Directrice de la publication :** Bertrand WANG
 
 ## Hébergement
 Le site est hébergé par :
